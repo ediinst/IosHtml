@@ -59,3 +59,8 @@
 - Tema escuro permanece funcional via tokens CSS. Manter contraste e foco visível.
 - Não alterar persistência, importadores, Sandpack, CodeMirror, preview ou fluxos de projeto ao ajustar estilos.
 - Cache atual do shell: ioshtml-shell-v16.
+
+## Diagnóstico de viewport iOS/PWA — v17
+- Antes de corrigir lacunas no dock do PWA, coletar screen, innerHeight, documentElement.clientHeight, visualViewport, safe-area-inset e getBoundingClientRect de #top/#app/#view/#tabs.
+- A aba Ferramentas contém diagnóstico copiável. Não aplicar compensações fixas de 62 px nem alterar viewport-fit/altura sem comparar medições no Safari e no PWA instalado.
+- Diagnóstico é somente leitura; não acessar nem modificar IndexedDB ou dados dos projetos.
