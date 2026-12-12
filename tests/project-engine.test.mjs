@@ -143,3 +143,11 @@ test("preview local reescreve srcset, fontes de mídia e imports CSS", () => {
   assert.match(html, /<(?:source|video|audio)/);
   assert.match(html, /model\/gltf-binary/);
 });
+
+test("explorador de arquivos filtra caminhos sem reconstruir a tela inteira", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /id="fileSearch"/);
+  assert.match(html, /id="fileTree"/);
+  assert.match(html, /P\.fileQuery=t\.target\.value/);
+  assert.match(html, /paths=Object\.keys\(t\)\.filter/);
+});
