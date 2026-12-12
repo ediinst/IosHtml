@@ -58,7 +58,7 @@
 - A navegação inferior conserva cinco abas, alvos de toque, safe-area e indicador ativo por cor/traço superior.
 - Tema escuro permanece funcional via tokens CSS. Manter contraste e foco visível.
 - Não alterar persistência, importadores, Sandpack, CodeMirror, preview ou fluxos de projeto ao ajustar estilos.
-- Cache atual do shell: ioshtml-shell-v16.
+- Cache atual do shell: ioshtml-shell-v20.
 
 ## Diagnóstico de viewport iOS/PWA — v17
 - Antes de corrigir lacunas no dock do PWA, coletar screen, innerHeight, documentElement.clientHeight, visualViewport, safe-area-inset e getBoundingClientRect de #top/#app/#view/#tabs.
@@ -84,3 +84,12 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - O histórico do repositório contém versão com `black-translucent` (commit `ecb687a0602caa67ce85da3a433ace5636d683e9`); o estado armazenado no shell do PWA não é legível via DOM.
 - Usar `/pwa-diagnostic/no-meta/` como instalação de teste separada; nunca orientar remoção do PWA principal ou limpeza do IndexedDB para este diagnóstico.
 - Interpretar o checker como estimativa do algoritmo público WebKit, não como confirmação do compositor iOS. Exigir comparação real no iPhone e, se disponível, Web Inspector.
+
+
+## Status bar PWA — correção v20
+- Não declarar `apple-mobile-web-app-status-bar-style` no shell principal. A comparação real no iPhone mostrou a variante sem essa meta com faixa superior nítida, enquanto o PWA original continuou com névoa.
+- Não reintroduzir `black-translucent` nem `default` sem evidência e aprovação explícita.
+- Cache atual do shell: `ioshtml-shell-v20` em `sw.js`.
+- Preservar `viewport-fit=cover`, safe areas e CSS do cabeçalho; a correção é deliberadamente restrita à meta e à invalidação de cache.
+- Nunca orientar remoção/reinstalação do PWA principal antes de exportar e validar backup integral dos projetos. Não limpar IndexedDB como procedimento de correção.
+- Diferenciar Preview validado por HTTP da confirmação visual no iPhone; não declarar a névoa resolvida no app principal até o usuário testar a nova instalação.
