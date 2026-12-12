@@ -157,6 +157,7 @@ Defaulting to 2020, but this will stop working in the future.`)),e.ecmaVersion=1
       </div>
     </details>
     <p id="advancedStatus" class="muted home-status" role="status" aria-live="polite" hidden></p>
+    <div id="advancedCancelSlot" class="home-status"></div>
   </section>
   <section class="card home-search"><input type="search" id="q" placeholder="Pesquisar projetos" value="${pt(P.query)}" aria-label="Pesquisar projetos"></section>
   <section class="card"><div class="home-section-head"><h2>Favoritos</h2></div>${e.length?e.map(i=>"<button class=\"item\" data-open=\""+i.id+"\"><span class=\"name\">★ "+pt(i.name)+"</span></button>").join(""):"<div class=\"empty\">Nenhum favorito ainda.</div>"}</section>
