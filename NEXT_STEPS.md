@@ -75,3 +75,10 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 6. Testar pesquisa, favoritos, projetos recentes, editor, CodeMirror, backup e Preview fullscreen.
 7. Validar tema claro e escuro e estados de foco/erro/desabilitado.
 8. Solicitar captura do PWA instalado para validação visual no iPhone; HTTP 200 e validação estática não comprovam o layout físico.
+
+## Diagnóstico de viewport iOS/PWA v17
+1. Atualizar o PWA instalado com internet, fechar e reabrir normalmente; não desinstalar nem limpar dados.
+2. Abrir Ferramentas > Diagnóstico da tela (iPhone/PWA) > Atualizar medições > Copiar diagnóstico.
+3. Colar o JSON completo na conversa.
+4. Se possível, abrir o mesmo site no Safari e coletar o relatório novamente para comparar os dois contextos.
+5. Só então definir se a correção será no viewport, safe area ou contêiner CSS; não aplicar deslocamento fixo especulativo.
