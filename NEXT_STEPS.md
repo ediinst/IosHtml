@@ -41,3 +41,5 @@
 5. Testar CodeMirror com teclado iOS/IME, seleção, autocorreção, rolagem e autosave.
 6. Testar Sandpack com projetos React/Vue/Angular e documentar incompatibilidades.
 7. Avaliar empacotamento local de dependências para operação avançada offline.
+
+8. Testar filtros de segredos e consentimento Sandpack; avaliar Safari iOS/Nodebox beta sem comprometer Preview HTML.
