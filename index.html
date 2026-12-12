@@ -19,9 +19,9 @@ body{min-height:100dvh}
    resolve percentage/dynamic viewport heights short of the physical screen.
    Use the large viewport only in installed/fullscreen mode. */
 
-header.top{position:relative;z-index:6;isolation:isolate;flex:0 0 auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:var(--surface);border-bottom:1px solid var(--line);opacity:1;backdrop-filter:none;-webkit-backdrop-filter:none}
+header.top{position:fixed;top:0;left:0;right:0;z-index:20;width:100%;height:calc(44px + env(safe-area-inset-top,0px));min-height:calc(44px + env(safe-area-inset-top,0px));display:flex;align-items:center;padding:env(safe-area-inset-top,0px) 16px 0;background:var(--surface);border-bottom:1px solid var(--line);opacity:1;backdrop-filter:none;-webkit-backdrop-filter:none}
 header.top h1{margin:0;font-size:22px;font-weight:700}
-main{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px 24px}
+main{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(44px + env(safe-area-inset-top,0px) + 14px) 16px 24px}
 nav.tabs{position:relative;inset:auto;z-index:5;flex:0 0 auto;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(env(safe-area-inset-bottom,0px) + 6px);padding-left:calc(env(safe-area-inset-left,0px) + 4px);padding-right:calc(env(safe-area-inset-right,0px) + 4px)}
 nav.tabs button{background:none;border:0;color:var(--muted);min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;touch-action:manipulation}
 nav.tabs button[aria-current="page"]{color:var(--accent)}
@@ -67,7 +67,7 @@ textarea.code{min-height:52vh;font-size:16px;line-height:1.45;white-space:pre;ov
 .log{font:12px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;max-height:40vh;overflow:auto;background:var(--bg);border-radius:10px;padding:8px}
 .log .exception,.log .error{color:var(--danger)}.log .warn{color:#d97706}
 /* Preview em tela cheia: somente o conteúdo e o botão de retorno */
-body.fs-on #app{display:none}
+body.fs-on #app{display:none}body.fs-on header.top{display:none}
 .ed{display:flex;height:56vh;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
 .gut{flex:0 0 auto;min-width:38px;padding:10px 6px 10px 4px;text-align:right;color:var(--muted);background:var(--bg);font:13px/1.45 ui-monospace,Menlo,monospace;white-space:pre;overflow:hidden;user-select:none}
 .cw{position:relative;flex:1;min-width:0}
@@ -90,8 +90,6 @@ body.fs-on #app{display:none}
 @media (display-mode:standalone), (display-mode:fullscreen){
   html,body{height:100vh;min-height:100vh}
   #app{height:100vh;min-height:100vh}
-  header.top{position:fixed;top:0;left:0;right:0;z-index:20;width:100%;height:calc(44px + env(safe-area-inset-top,0px));min-height:calc(44px + env(safe-area-inset-top,0px));display:flex;align-items:center;padding:env(safe-area-inset-top,0px) 16px 0;background:var(--surface);border-bottom:1px solid var(--line);opacity:1;backdrop-filter:none;-webkit-backdrop-filter:none}
-  main{padding-top:calc(44px + env(safe-area-inset-top,0px) + 14px)}
 }
 </style>
 
@@ -102,8 +100,8 @@ body.fs-on #app{display:none}
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 </head>
 <body>
+<header class="top" id="top"><div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="#2f5fd0"/><path d="M11 9l-5 5 5 5M17 9l5 5-5 5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>IosHtml</h1></div></header>
 <div id="app">
-  <header class="top" id="top"></header>
   <main id="view" aria-live="polite"></main>
   <nav class="tabs" id="tabs" aria-label="Áreas"></nav>
 </div>
