@@ -74,3 +74,12 @@ A conexão/importação GitHub foi retirada da interface e do módulo cliente. A
 - Editor CodeMirror foi alinhado visualmente a 15 px; o token --panel agora está definido para gutters e superfícies de edição.
 - Preview continua imersivo, em tela cheia, com apenas o botão de retorno já existente; não foram alterados iframe, sandbox ou fluxo de navegação.
 - Nenhuma dependência visual externa foi adicionada; os SVGs continuam inline e usam currentColor quando aplicável.
+
+
+## Layout e tela inicial v15
+- CSS consolidado em um único bloco principal; removida a camada visual v14 sobreposta.
+- Shell flexível com correção específica para PWA standalone: o contêiner considera o safe area inferior no limite físico, enquanto a navegação mantém seu próprio padding seguro.
+- Tela inicial reorganizada: ação principal Novo projeto; grade de quatro ações de importação/entrada; ZIP avançado em slot próprio; URL e colagem sob demanda.
+- O botão Colar código agora abre a área de colagem e posiciona o foco no campo. O campo não ocupa mais a tela inicial por padrão.
+- O módulo avançado injeta ZIP avançado em [data-advanced-slot], sem acrescentar um sexto botão dentro da grade de duas colunas.
+- Cache PWA: ioshtml-shell-v15.
