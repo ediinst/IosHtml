@@ -168,3 +168,5 @@ Resolução de recursos no preview:
 - Não é um servidor de módulos: imports de módulos, resolução completa de dependências e builds continuam limitados.
 
 Diagnóstico de viewport e páginas experimentais foram removidos. O service worker agora usa `ioshtml-shell-v23`.
+
+- A busca do explorador mantém o campo montado e atualiza apenas `#fileTree`; a filtragem é por nome/caminho, não por conteúdo.
