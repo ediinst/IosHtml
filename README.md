@@ -158,3 +158,15 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - Execução: `node --experimental-default-type=module --test tests/project-engine.test.mjs`.
 - Resultado no commit `4210f556cab8da39c93413e774e45112fe66840a`: 7 testes aprovados, 0 falhas, 0 ignorados.
 - Cobertura: normalização/traversal de caminhos, identificação Vite/React e scripts, referência ausente em HTML, classificação de assets, arquivos sensíveis, colisões de caminhos e `package.json` inválido.
+
+## Atualização — robustez de importação (12/12/2026)
+
+- HTML individual e pastas passam pela mesma revisão estrutural antes da criação do projeto.
+- ZIP comum usa o leitor ZIP progressivo já utilizado pelo fluxo avançado; backups próprios continuam compatíveis com o leitor legado.
+- O importador de pastas normaliza caminhos relativos, preserva subpastas e rejeita traversal e colisões de nomes.
+- A revisão estrutural agora reconhece referências em `srcset`, imports laterais de JavaScript e imports CSS.
+- O ZIP avançado exibe progresso e permite cancelar antes da criação do projeto.
+- O preview local agora tenta incorporar recursos `src`, `poster`, `srcset`, fontes de mídia e `@import` CSS.
+- O painel e os experimentos de diagnóstico de viewport foram removidos; o cache do PWA foi atualizado para v23.
+
+**Limitações atuais:** o preview `srcdoc` continua não sendo um servidor de desenvolvimento. Imports de módulos complexos, builds/frameworks, backend, CORS e APIs externas podem exigir um runtime específico. A persistência principal ainda mantém conteúdo binário em Base64 no estado legado; o adaptador Dexie existente grava Blob, mas converte na fronteira com o estado da aplicação.
