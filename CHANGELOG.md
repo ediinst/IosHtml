@@ -138,3 +138,15 @@
 - Execução: `node --experimental-default-type=module --test tests/project-engine.test.mjs`.
 - Resultado no commit `4210f556cab8da39c93413e774e45112fe66840a`: 7 testes aprovados, 0 falhas, 0 ignorados.
 - Cobertura: normalização/traversal de caminhos, identificação Vite/React e scripts, referência ausente em HTML, classificação de assets, arquivos sensíveis, colisões de caminhos e `package.json` inválido.
+
+## 2026-12-12 — Importação e limpeza
+
+- Corrigida a ordem dos dispatches de importação para impedir renderização intermediária com seleção anterior.
+- Unificados HTML individual e pasta no fluxo de revisão e criação do projeto.
+- ZIP comum reutiliza o leitor ZIP avançado; backup próprio permanece compatível com o leitor legado.
+- Adicionada normalização segura de arquivos de pasta, preservando hierarquia e rejeitando colisões/traversal.
+- Ampliada a análise de referências para `srcset`, imports CSS e imports laterais/dinâmicos de JavaScript.
+- Adicionados progresso e cancelamento ao ZIP avançado.
+- Ampliado o preview local para recursos de mídia e CSS importado.
+- Removidos o diagnóstico de viewport e os arquivos experimentais de PWA; service worker atualizado para v23.
+- Adicionados testes de regressão do fluxo, scanner, pasta e remoção do diagnóstico.
