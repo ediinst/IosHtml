@@ -156,3 +156,13 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - [ ] Antes de migrar o PWA principal, exportar backup completo e validar quantidade, nomes, caminhos e conteúdo dos projetos.
 - [ ] Após backup validado e procedimento de migração aprovado, testar nova instalação do PWA principal no iPhone; não considerar a correção visual concluída antes desse teste.
 - Produção permanece inalterada nesta etapa.
+
+## Shell de tela inteira — v21 (2026-12-12)
+- [x] Identificada sobreposição estrutural: `header#top` era `position:fixed` fora de `#app`, enquanto `#view` ocupava também a faixa vertical do cabeçalho e tentava compensá-la com padding superior.
+- [x] Movido `header#top` para dentro de `#app` e integrado ao fluxo flex.
+- [x] Removida a compensação duplicada de altura/safe area superior do padding de `#view`.
+- [x] Mantido `#tabs` no fluxo flex, reservando a safe area inferior internamente.
+- [x] Atualizado o cache do Service Worker para `ioshtml-shell-v21`.
+- [x] Preservados manifesto, ícones, IndexedDB, projetos e módulos funcionais.
+- [ ] Validar no iPhone instalado: limites reais de cabeçalho/conteúdo/dock, safe area inferior, teclado, rolagem e orientação.
+- [ ] Confirmar no dispositivo que a parte inferior fica integralmente visível; inspeção estática não substitui teste físico.
