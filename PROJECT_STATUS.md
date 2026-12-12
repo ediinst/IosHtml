@@ -4,9 +4,9 @@
 - Aplicativo principal: index.html; PWA instalado preservado.
 - Repositório: https://github.com/ediinst/IosHtml, branch main.
 - Produção: https://edin-ioshtml.vercel.app.
-- Último deployment de produção: dpl_Hbm7qVnsA8tLkNHLWLRcAEBH8uzc, estado READY (commit `af014ab343ec6261f1be48f00d8d9cf6772e03c0`).
+- Último deployment de produção: dpl_5ajoue1ownKqXvC7k6VBHeH16ooG, estado READY (commit `33c035ef1be578481386d719d2b149ea71f7194c`).
 - Árvore do deployment: 15/15 arquivos, sem truncamento.
-- Service worker: cache ioshtml-shell-v13 (remoção da integração GitHub da interface).
+- Service worker: cache ioshtml-shell-v14 (redesign visual mobile).
 - Manifesto, identidade, ícones, rotas de diagnóstico e esquema IndexedDB preservados.
 - Correção anterior do cabeçalho fixo opaco permanece aplicada; validação visual no iPhone continua pendente.
 
@@ -31,7 +31,7 @@
 ## Validação pendente
 - Testes reais com arquivos ZIP/pastas/HTML/backup fornecidos pelo usuário ou fixtures controladas.
 - Teste de persistência e restauração no PWA instalado em iPhone.
-- Confirmar que o service worker instalado atualizou para v10 após abrir com internet.
+- Confirmar que o service worker instalado atualizou para v14 após abrir com internet.
 - Confirmar visualmente safe area, cabeçalho e preview fullscreen no dispositivo.
 - Testar comportamento de quota real em Safari/iOS; os testes atuais de quota são apenas de lógica, não de quota do aparelho.
 
@@ -67,6 +67,7 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 
 
 ## Redesign visual mobile — v14
+- Produção: HTTP 200 em https://edin-ioshtml.vercel.app; o HTML servido contém o CSS visual v14 e o service worker servido anuncia ioshtml-shell-v14.
 - [x] Tokens de tema claro/escuro refinados para grafite, azul e violeta.
 - [x] Cabeçalho refinado sem alterar sua posição estrutural, opacidade ou ausência de blur.
 - [x] Viewport standalone passa a preferir 100dvh quando suportado; o fallback existente permanece.
