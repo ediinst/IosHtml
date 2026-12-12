@@ -216,3 +216,5 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 **Limitações preservadas**
 - O estado legado ainda representa binários em Base64; o adaptador Dexie existente grava Blob, mas converte para Base64 ao entregar dados ao estado central.
 - Preview `srcdoc` não equivale a Vite/Next/servidor real; ambientes de build/backend continuam limitados ao runtime disponível.
+
+- O explorador agora filtra nomes e caminhos incrementalmente no projeto aberto, sem renderizar novamente a tela inteira.
