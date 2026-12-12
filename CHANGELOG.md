@@ -18,3 +18,7 @@
 - Adicionada análise heurística de tecnologias, contagem de tipos de arquivo e leitura de scripts do package.json raiz após a importação.
 - Reforçada validação de restauração de backup: formato, limites, IDs e caminhos do manifesto.
 - Atualizado cache do service worker de v8 para v9; identidade, manifesto, ícones e esquema IndexedDB preservados.
+
+- Importação por URL passou a consumir a resposta em blocos e cancelar ao ultrapassar 5 MB, em vez de carregar o texto completo antes de verificar o limite.
+- Conversão de binários para Base64 passou a usar blocos.
+- Cache do service worker atualizado para v10.
