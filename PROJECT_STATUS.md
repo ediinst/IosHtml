@@ -4,9 +4,9 @@
 - Aplicativo principal: index.html; PWA instalado preservado.
 - Repositório: https://github.com/ediinst/IosHtml, branch main.
 - Produção: https://edin-ioshtml.vercel.app.
-- Último deployment de produção: dpl_9ZnWCosULskTGfta3bKhJrQXqWBn, estado READY.
+- Último deployment de produção: dpl_Bqp8LNDLLaLZLL4anXrDmxCfX5yn, estado READY.
 - Árvore do deployment: 15/15 arquivos, sem truncamento.
-- Service worker: cache ioshtml-shell-v10.
+- Service worker: cache ioshtml-shell-v11.
 - Manifesto, identidade, ícones, rotas de diagnóstico e esquema IndexedDB preservados.
 - Correção anterior do cabeçalho fixo opaco permanece aplicada; validação visual no iPhone continua pendente.
 
@@ -24,7 +24,7 @@
 - Sintaxe do JavaScript principal e do service worker: compilação estática aprovada.
 - Teste isolado do scanner: reconheceu Vite + React, scripts de build e arquivos TSX/JSX.
 - Teste isolado de caminhos: rejeitou caminho com ../ e aceitou caminho de projeto válido.
-- Teste isolado de classificação: TSX/JSX/Vue/JS reconhecidos como texto; PNG mantido como binário.
+- Teste isolado de classificação: TSX/JSX/Vue/SCSS/LESS/MDX/.env/.gitignore/Dockerfile/Makefile reconhecidos como texto; PNG mantido como binário.
 - Teste isolado do leitor progressivo: resposta em blocos abaixo do limite lida corretamente; corpo acima do limite interrompido.
 - Deployment Vercel READY e árvore completa de 15 arquivos.
 
