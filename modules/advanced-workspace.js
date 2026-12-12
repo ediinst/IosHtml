@@ -1,11 +1,59 @@
-const CDN="https://esm.sh/",S={db:null,Dexie:null,cm:null,zip:null,root:null,view:null,viewHost:null};
+const CDN="https://esm.sh/",S={db:null,Dexie:null,cm:null,zip:null,root:null,view:null,viewHost:null,cancelImport:false};
 const textExt=/\.(html?|css|mjs|cjs|js|jsx|ts|tsx|json|md|mdx|txt|xml|svg|yml|yaml|toml|ini|py|sh|sql|graphql|vue|svelte|astro|php|scss|sass|less|env|gitignore|gitattributes)$/i;
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
-const status=(m,bad=false)=>{const n=document.getElementById("advancedStatus");if(n){n.hidden=!m;n.textContent=m||"";n.style.color=bad?"#b42318":""}};
+const status=(m,bad=false,cancellable=false)=>{const n=document.getElementById("advancedStatus"),slot=document.getElementById("advancedCancelSlot");if(n){n.hidden=!m;n.textContent=m||"";n.style.color=bad?"#b42318":""}if(slot){slot.replaceChildren();if(cancellable){const b=el("button","btn small","Cancelar importação");b.type="button";b.addEventListener("click",()=>{S.cancelImport=true;b.disabled=true;b.textContent="Cancelando…"});slot.append(b)}}};
 const safePath=p=>{p=String(p).replace(/\\/g,"/");return!p.startsWith("/")&&!/^[A-Za-z]:/.test(p)&&p.split("/").every(x=>x&&x!=="."&&x!=="..")?p:null};
 function base64(bytes){let s="";for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(s)}
-async function importZip(file){if(/^ioshtml-backup-/i.test(file.name))return window.IosHtmlBridge.importZipLegacy(file);let reader;try{if(!S.zip)S.zip=await import(CDN+"@zip.js/zip.js@2.25.1?bundle");const z=S.zip;reader=new z.ZipReader(new z.BlobReader(file),{useWebWorkers:false});const entries=await reader.getEntries();if(entries.length>5000)throw Error("ZIP excede 5.000 entradas.");let total=0;for(const e of entries){if(e.directory)continue;if(!safePath(e.filename))throw Error("Caminho inseguro: "+e.filename);const n=Number(e.uncompressedSize)||0;if(n>50*1024*1024)throw Error("Arquivo acima de 50 MB: "+e.filename);total+=n;if(total>200*1024*1024)throw Error("ZIP excede 200 MB após extração.")}const files={},seen=new Set();let done=0;for(const e of entries){if(e.directory)continue;const p=safePath(e.filename);if(seen.has(p.toLowerCase()))throw Error("Caminho duplicado no ZIP: "+p);seen.add(p.toLowerCase());if(textExt.test(p)||/(^|\/)(\.env[^/]*|\.gitignore|\.gitattributes|\.gitmodules|\.npmrc|\.nvmrc|\.editorconfig|\.dockerignore|\.prettierignore|\.eslintignore|\.browserslistrc|\.npmignore|\.yarnrc|Dockerfile|Makefile|Procfile|Gemfile|Rakefile|Justfile)$/i.test(p))files[p]={content:await e.getData(new z.TextWriter()),encoding:"utf8"};else{const b=await e.getData(new z.BlobWriter());files[p]={content:base64(new Uint8Array(await b.arrayBuffer())),encoding:"base64"}}done++;if(done%25===0)status("Extraindo "+done+"/"+entries.length)}const names=Object.keys(files),entry=names.includes("index.html")?"index.html":names.find(x=>/index\.html?$/i.test(x))||names.find(x=>/\.html?$/i.test(x))||null;const engine=await import("./project-engine.js");const accepted=await engine.reviewAndImport(file.name.replace(/\.zip$/i,""),files,entry);status(accepted?"ZIP avançado importado: "+done+" arquivos":"Importação cancelada; nenhum projeto foi criado.")}catch(e){if(/module|fetch/i.test(e.message)){status("zip.js indisponível; usando leitor atual.");return window.IosHtmlBridge.importZipLegacy(file)}status(e.message,true)}finally{if(reader)try{await reader.close()}catch{}}}
-async function getDexie(){if(!S.Dexie){const m=await import(CDN+"dexie@4.4.7?bundle");S.Dexie=m.default||m.Dexie}if(!S.db){S.db=new S.Dexie("ioshtml-dexie-v1");S.db.version(1).stores({projects:"&id,name,updatedAt",files:"&[projectId+path],projectId,path,encoding,size",meta:"&key"});await S.db.open()}return S.db}
+async function importZip(file){
+ if(/^ioshtml-backup-/i.test(file.name))return window.IosHtmlBridge.importZipLegacy(file);
+ let reader;
+ S.cancelImport=false;
+ try{
+  status("Abrindo ZIP e verificando limites…",false,true);
+  if(!S.zip)S.zip=await import(CDN+"@zip.js/zip.js@2.25.1?bundle");
+  const z=S.zip;reader=new z.ZipReader(new z.BlobReader(file),{useWebWorkers:false});
+  const entries=await reader.getEntries();
+  if(entries.length>5000)throw Error("ZIP excede 5.000 entradas.");
+  let total=0;
+  for(const e of entries){
+   if(e.directory)continue;
+   if(!safePath(e.filename))throw Error("Caminho inseguro: "+e.filename);
+   const n=Number(e.uncompressedSize)||0;
+   if(n>50*1024*1024)throw Error("Arquivo acima de 50 MB: "+e.filename);
+   total+=n;if(total>200*1024*1024)throw Error("ZIP excede 200 MB após extração.");
+  }
+  const files={},seen=new Set();let done=0,bytes=0;
+  for(const e of entries){
+   if(S.cancelImport)throw Object.assign(new Error("Importação cancelada pelo usuário."),{name:"AbortError"});
+   if(e.directory)continue;
+   const p=safePath(e.filename),key=p.toLowerCase();
+   if(seen.has(key))throw Error("Caminho duplicado no ZIP: "+p);
+   seen.add(key);
+   if(textExt.test(p)||/(^|\/)(\.env[^/]*|\.gitignore|\.gitattributes|\.gitmodules|\.npmrc|\.nvmrc|\.editorconfig|\.dockerignore|\.prettierignore|\.eslintignore|\.browserslistrc|\.npmignore|\.yarnrc|Dockerfile|Makefile|Procfile|Gemfile|Rakefile|Justfile)$/i.test(p)){
+    files[p]={content:await e.getData(new z.TextWriter()),encoding:"utf8"};
+   }else{
+    const blob=await e.getData(new z.BlobWriter());
+    files[p]={content:base64(new Uint8Array(await blob.arrayBuffer())),encoding:"base64"};
+   }
+   done++;bytes+=Number(e.uncompressedSize)||0;
+   status("Extraindo "+done+"/"+entries.filter(x=>!x.directory).length+" arquivos · "+Math.round(total?bytes/total*100:100)+"%",false,true);
+  }
+  if(S.cancelImport)throw Object.assign(new Error("Importação cancelada pelo usuário."),{name:"AbortError"});
+  const names=Object.keys(files),entry=names.includes("index.html")?"index.html":names.find(x=>/index\.html?$/i.test(x))||names.find(x=>/\.html?$/i.test(x))||null;
+  status("Analisando estrutura do projeto…");
+  const engine=await import("./project-engine.js");
+  const accepted=await engine.reviewAndImport(file.name.replace(/\.zip$/i,""),files,entry);
+  status(accepted?"ZIP importado: "+done+" arquivos":"Importação cancelada; nenhum projeto foi criado.");
+ }catch(e){
+  if(e?.name==="AbortError"||S.cancelImport)status("Importação cancelada; nenhum projeto foi criado.");
+  else if(/module|fetch/i.test(e.message)){status("zip.js indisponível; usando leitor compatível.");return window.IosHtmlBridge.importZipLegacy(file)}
+  else status(e.message,true);
+ }finally{
+  S.cancelImport=false;
+  const slot=document.getElementById("advancedCancelSlot");if(slot)slot.replaceChildren();
+  if(reader)try{await reader.close()}catch{}
+ }
+}async function getDexie(){if(!S.Dexie){const m=await import(CDN+"dexie@4.4.7?bundle");S.Dexie=m.default||m.Dexie}if(!S.db){S.db=new S.Dexie("ioshtml-dexie-v1");S.db.version(1).stores({projects:"&id,name,updatedAt",files:"&[projectId+path],projectId,path,encoding,size",meta:"&key"});await S.db.open()}return S.db}
 const from64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 async function contentOf(f){return f.encoding==="base64"&&f.content instanceof Blob?base64(new Uint8Array(await f.content.arrayBuffer())):f.content}
 async function readDexie(db){const idx=await db.meta.get("index");if(!idx)throw Error("Índice Dexie ausente");const s={schemaVersion:idx.value.schemaVersion,order:idx.value.order,projects:{},updatedAt:Date.now()};for(const id of s.order){const m=await db.projects.get(id);if(!m)continue;const rows=await db.files.where("projectId").equals(id).toArray(),files={};for(const f of rows)files[f.path]={content:await contentOf(f),encoding:f.encoding,updatedAt:f.updatedAt};s.projects[id]={...m.data,files}}return s}
