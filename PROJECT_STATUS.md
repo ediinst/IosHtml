@@ -64,3 +64,18 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 
 - [x] Sandpack solicita consentimento antes de transferir código e filtra arquivos de segredo; Vite/Nodebox em Safari iOS exige confirmação adicional.
 - [ ] Validar runtime Sandpack real no iPhone; suporte iOS para templates Vite permanece beta.
+
+
+## Redesign visual mobile — v14
+- [x] Tokens de tema claro/escuro refinados para grafite, azul e violeta.
+- [x] Cabeçalho refinado sem alterar sua posição estrutural, opacidade ou ausência de blur.
+- [x] Viewport standalone passa a preferir 100dvh quando suportado; o fallback existente permanece.
+- [x] Navegação inferior refinada com indicador da aba ativa e respeito às safe areas.
+- [x] Cartões, botões, campos, listas, estados vazios e foco visual refinados.
+- [x] Corrigido token --panel ausente e alinhada a escala do CodeMirror para 15 px.
+- [x] Mantido o preview fullscreen e o botão de retorno existente.
+- [x] Cache do service worker atualizado para ioshtml-shell-v14.
+- [x] Nenhuma alteração no IndexedDB, nos projetos, importadores, módulos avançados ou API GitHub isolada.
+- [x] JavaScript principal, módulo avançado e service worker passaram na compilação estática; CSS passou na verificação estrutural de chaves.
+- [ ] Validar visualmente no PWA instalado em iPhone: Dynamic Island, faixa superior, dock inferior, teclado, rolagem e preview fullscreen.
+- [ ] Confirmar atualização do service worker v14 no dispositivo e executar regressão de navegação/editor/importação/backup.
