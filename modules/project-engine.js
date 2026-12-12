@@ -34,9 +34,18 @@ function analyzeProject(input){
  const htmlFiles=paths.filter(p=>/\.html?$/i.test(p)),entryCandidates=["index.html","src/index.html","public/index.html","app.html"].filter(p=>files[p]);
  let entry=entryCandidates[0]||htmlFiles[0]||null;const missing=[],known=new Set(paths.map(p=>normalizePath(p)).filter(Boolean));
  for(const p of paths){const f=files[p];if(!f||f.encoding==="base64")continue;const content=readText(f);if(content.length>2*1024*1024)continue;let matches=[];
-  if(/\.html?$/i.test(p)){const re=/(?:src|href|poster|data-src)\s*=\s*["']([^"'<>]+)["']/gi;let m;while((m=re.exec(content)))matches.push(m[1])}
-  if(/\.css$/i.test(p)){const re=/url\(\s*["']?([^"')]+)["']?\s*\)/gi;let m;while((m=re.exec(content)))matches.push(m[1]);const im=/@import\s+(?:url\()?["']([^"']+)["']/gi;while((m=im.exec(content)))matches.push(m[1])}
-  if(/\.(m?js|c?js|jsx|tsx?)$/i.test(p)){const re=/(?:from\s*|import\s*\(|require\s*\()\s*["'](\.{1,2}\/[^"']+)["']/g;let m;while((m=re.exec(content)))matches.push(m[1])}
+  if(/\.html?$/i.test(p)){
+   const re=/(?:src|href|poster|data-src|srcset|imagesrcset)\s*=\s*["']([^"'<>]+)["']/gi;let m;
+   while((m=re.exec(content))){if(/srcset$/i.test(m[0].split("=")[0]))for(const item of m[1].split(",")){const candidate=item.trim().split(/\s+/)[0];if(candidate)matches.push(candidate)}else matches.push(m[1])}
+  }
+  if(/\.css$/i.test(p)){
+   const re=/url\(\s*["']?([^"')]+)["']?\s*\)/gi;let m;while((m=re.exec(content)))matches.push(m[1]);
+   const im=/@import\s+(?:url\(\s*)?["']([^"']+)["']\s*\)?/gi;while((m=im.exec(content)))matches.push(m[1])
+  }
+  if(/\.(m?js|c?js|jsx|tsx?)$/i.test(p)){
+   const re=/(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|\bimport\s+)["'](\.{1,2}\/[^"']+)["']/g;let m;
+   while((m=re.exec(content)))matches.push(m[1])
+  }
   for(const ref of matches){const target=resolveRef(p,ref);if(!target)continue;const candidates=[target,target+".js",target+".ts",target+".jsx",target+".tsx",target+".css",target+".json",target+"/index.html",target+"/index.js",target+"/index.ts"];if(!candidates.some(x=>known.has(x)))missing.push({from:p,ref,target})}
   if(/\.html?$/i.test(p)&&!entry)entry=p;
  }
