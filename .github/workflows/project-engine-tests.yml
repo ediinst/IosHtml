@@ -1,0 +1,24 @@
+name: Project Engine Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "modules/project-engine.js"
+      - "tests/project-engine.test.mjs"
+      - ".github/workflows/project-engine-tests.yml"
+  pull_request:
+    paths:
+      - "modules/project-engine.js"
+      - "tests/project-engine.test.mjs"
+      - ".github/workflows/project-engine-tests.yml"
+
+jobs:
+  project-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --experimental-default-type=module --test tests/project-engine.test.mjs
