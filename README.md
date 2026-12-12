@@ -92,3 +92,8 @@ A conexão/importação GitHub foi retirada da interface e do módulo cliente. A
 - Editor, CodeMirror, Sandpack e Preview mantêm contornos funcionais discretos; Preview fullscreen continua preservado.
 - Tema escuro continua suportado por tokens separados.
 - Cache PWA atualizado para ioshtml-shell-v16.
+
+## Diagnóstico de viewport iOS/PWA — v17
+- A aba Ferramentas inclui diagnóstico não invasivo de viewport, visualViewport, safe areas e retângulos reais de #top, #app, #view e #tabs.
+- O relatório pode ser atualizado e copiado no próprio PWA para comparar Safari e modo standalone.
+- O diagnóstico não altera CSS, geometria, IndexedDB, projetos ou preferências; a correção final do dock depende das medidas coletadas no aparelho.
