@@ -46,3 +46,14 @@ As quatro variantes de `pwa-diagnostic/` possuem manifestos próprios. Não comp
 - URL: leitura progressiva do corpo da resposta, limite de 5 MB aplicado durante o consumo, timeout de 12 segundos e dependência de CORS; o fluxo continua importando somente o HTML retornado, sem baixar o site completo.
 
 - A classificação textual contempla também pré-processadores CSS, MDX e arquivos de configuração comuns/dotfiles; a extensão não reconhecida continua sendo tratada como binária por segurança.
+
+
+## Integrações avançadas (2026-12-12)
+- zip.js 2.25.1: BlobReader/ZipReader, metadados validados antes da extração, leitura sequencial; backups IosHtml preservam o importador legado.
+- Dexie.js 4.4.7: banco `ioshtml-dexie-v1`, tabelas projects/files/meta. Arquivos binários armazenados como Blob. Adaptador compatível com get/put/del/keys; migração manual, transacional, verificada e com dual-write para o banco legado.
+- CodeMirror 6.0.2: substitui visualmente textarea por editor avançado e sincroniza input para manter autosave existente. Fallback original em caso de falha.
+- Sandpack 2.20.0: execução sob demanda para React/Vue/Angular detectados em package.json; não substitui runtime backend.
+- GitHub: OAuth no servidor, state HMAC, sessão AES-256-GCM em cookie HttpOnly, API proxy sem expor token. Repositórios/branches/tree/blobs em modo somente leitura.
+- PWA: cache ioshtml-shell-v12; endpoints /api/ ignorados pelo service worker.
+
+Limites GitHub: árvore até 5.000 entradas, blob 3 MiB por requisição e 40 MiB por importação no cliente; árvores truncadas são recusadas. ZIP/pasta preservam os limites gerais de 200 MB.
