@@ -36,4 +36,7 @@ O blur é associado ao efeito de composição/scroll-edge do WebKit em PWAs inst
 - Executar testes funcionais de ZIP, pasta, HTML, backup e análise de tecnologia.
 - Publicar todos os arquivos atuais no Vercel e verificar estado READY e árvore do deployment.
 - Validar importação e persistência no PWA instalado em iPhone; não há confirmação de dispositivo nesta etapa.
-- Limitações preservadas: importação por URL ainda depende de CORS e seu fluxo atual ainda lê a resposta como texto; streaming real, armazenamento por arquivo/Blob, runtime de módulos e build de frameworks não fazem parte desta alteração.
+- Limitações preservadas: importação por URL continua limitada a HTML e CORS; armazenamento por arquivo/Blob, runtime de módulos e build de frameworks não fazem parte desta alteração.
+
+- Importação por URL também passou a consumir o corpo progressivamente com limite rígido de 5 MB e consulta de quota antes de criar o projeto; continua limitada a HTML, CORS e timeout.
+- Conversão de arquivos binários para Base64 passou a construir a string em blocos, reduzindo concatenação caractere a caractere.
