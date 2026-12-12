@@ -167,7 +167,7 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 
 1. Validar no iPhone/PWA os fluxos HTML individual, pasta com subpastas/ativos binários e ZIP comum; confirmar também ZIP avançado e backup completo.
 2. Concluir armazenamento Blob/ArrayBuffer sem converter todo o projeto para Base64 no estado em memória; exige desenho de migração por arquivo, backup verificado, rollback e compatibilidade com projetos existentes.
-3. Implementar indexação/busca de arquivos por caminho e conteúdo, com atualização incremental para projetos grandes.
+3. Implementar indexação incremental do conteúdo textual dos arquivos; a busca por nome/caminho já está disponível no explorador.
 4. Evoluir o preview para grafo de recursos completo, incluindo módulos ES, CSS encadeado, `srcset`, fontes e recursos de mídia; diferenciar claramente preview estático de runtime/build.
 5. Expandir runtimes por compatibilidade real, sem prometer execução de backend ou frameworks não suportados.
 6. Adicionar histórico de versões por arquivo/projeto com restauração seletiva, sem alterar o comportamento atual de salvamento.
