@@ -46,3 +46,18 @@
 
 - Classificação textual adicional cobre SCSS/SASS/LESS, MDX e dotfiles/configurações comuns (por exemplo, .gitignore, .env, Dockerfile e Makefile), evitando tratá-los como binários.
 - Cache do service worker atualizado para v11 após esta correção.
+
+
+## Integrações avançadas — implementação inicial
+- [x] zip.js com fallback JSZip e compatibilidade de backup legado.
+- [x] Dexie com migração explícita, verificação de conteúdo e rollback via IndexedDB legado sincronizado.
+- [x] CodeMirror lazy-loaded com fallback textarea.
+- [x] Sandpack lazy-loaded para React/Vue/Angular, preview HTML preservado.
+- [x] GitHub SVG e API OAuth/repos/branches/tree/blob/logout somente leitura.
+- [x] Service worker v12 ignora rotas API.
+- [ ] Criar GitHub App e cadastrar variáveis secretas no Vercel — ação do proprietário.
+- [ ] Testar login real, repositórios privados e revogação — depende da configuração do App.
+- [ ] Testar iPhone/iOS PWA, teclado, quota, ZIPs grandes e Sandpack.
+- [ ] Avaliar hospedagem local das bibliotecas para remover dependência de CDN.
+
+Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fallback legado permanece disponível offline.
