@@ -123,3 +123,6 @@ O shell de produção ainda usa `viewport-fit=cover` e safe areas CSS. Existe um
 - O service worker usa o cache `ioshtml-shell-v20` para invalidar o shell anterior.
 - A correção não modifica o viewport (`viewport-fit=cover`), geometria do shell, CSS do cabeçalho, safe areas, manifesto, persistência ou módulos funcionais.
 - O iOS pode manter metadados associados ao ícone instalado anteriormente; a mudança no HTML não prova atualização desse estado. Migração exige backup validado e novo teste físico.
+
+## Geometria do shell flex — v21
+O shell principal é uma coluna flex única: `#app` contém cabeçalho, `#view` e `#tabs`. O cabeçalho é um item não encolhível do fluxo, com altura base de 44 px acrescida da safe area superior. `#view` recebe `flex:1 1 0`, `min-height:0` e rolagem vertical; portanto, sua caixa começa abaixo do cabeçalho e termina acima do dock. `#tabs` permanece no fluxo e aplica a safe area inferior em seu padding, sem extensão negativa do shell. O padding do conteúdo não replica a altura do cabeçalho nem o inset superior. O Service Worker usa `ioshtml-shell-v21`. Essa arquitetura remove a sobreposição de caixas observada nas medições anteriores, mas a geometria efetiva do standalone, teclado e rotação precisa ser confirmada no iPhone.
