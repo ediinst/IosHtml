@@ -10,3 +10,10 @@
 - O service worker deve restringir cache de navegação ao shell raiz. Nunca gravar páginas de diagnóstico ou outras rotas sob a chave do `index.html`.
 - Mantenha os limites de importação e os fluxos de backup descritos em README.md.
 - Atualize README.md, AGENTS.md, PROJECT_STATUS.md, ARCHITECTURE.md, CHANGELOG.md e NEXT_STEPS.md após mudanças estruturais.
+
+- Ao alterar importação, preserve os limites de 5.000 entradas, 200 MB totais, 50 MB por arquivo e profundidade 25; não os aumente sem arquitetura e testes de estresse.
+- Faça pré-validação de metadados antes de extrair ZIP ou ler arquivos de pasta; nunca confie no manifesto de um backup sem validar formato, caminhos e IDs.
+- A classificação de arquivos-fonte deve reconhecer TS/TSX/JSX e linguagens/configurações comuns; não converter arquivos de código em Base64 por engano.
+- Quota via Storage Estimate é apenas estimativa; trate API ausente/falha sem bloquear importações válidas, mas interrompa quando a estimativa disponível for insuficiente.
+- Não declare que React/Vite/Next executam apenas por terem sido reconhecidos. Separe importação, análise, preview estático e build/runtime real.
+- Ao atualizar o shell PWA, incremente o cache versionado do service worker para que instalações existentes recebam o HTML novo; preserve manifesto, ícones e IndexedDB.
