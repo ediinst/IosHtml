@@ -98,3 +98,10 @@
 - Incluída atribuição/licença MIT do verificador adaptado de rexdotsh/ios-pwa-top-blur.
 - Registrada evidência histórica de que o IosHtml já serviu `black-translucent` antes de mudar para `default`; a configuração capturada pelo ícone instalado não pode ser consultada pelo DOM.
 - Nenhuma alteração no shell de produção, manifesto principal, service worker ou armazenamento local.
+
+
+## 2026-12-12 — Correção da faixa superior PWA v20
+- Removida a meta `apple-mobile-web-app-status-bar-style` do shell principal, seguindo o resultado comparativo no iPhone da variante sem meta.
+- Atualizado o cache do service worker para `ioshtml-shell-v20`.
+- Preservados viewport-fit, cabeçalho, safe areas, manifesto, IndexedDB e funcionalidades.
+- Preview e validação física da instalação principal permanecem pendentes; nenhuma publicação em produção nesta etapa.
