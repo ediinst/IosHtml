@@ -1,42 +1,45 @@
 # Status do projeto
 
 ## Estado atual
-- Aplicativo principal preservado em `index.html`.
-- PWA em produção em https://edin-ioshtml.vercel.app.
-- Manifesto de instalação mantido sem alteração.
-- Service worker atualizado para cache `ioshtml-shell-v8`.
-- Correção estrutural do topo publicada: cabeçalho fixo opaco movido para filho direto de `body`, fora de `#app`.
-- Rotas de diagnóstico excluídas da interceptação/cache do service worker.
-- As seis funcionalidades de importação e persistência permanecem no arquivo principal; esta alteração não modificou seus módulos.
+- Aplicativo principal: index.html; PWA instalado preservado.
+- Repositório: https://github.com/ediinst/IosHtml, branch main.
+- Produção: https://edin-ioshtml.vercel.app.
+- Último deployment de produção: dpl_9ZnWCosULskTGfta3bKhJrQXqWBn, estado READY.
+- Árvore do deployment: 15/15 arquivos, sem truncamento.
+- Service worker: cache ioshtml-shell-v10.
+- Manifesto, identidade, ícones, rotas de diagnóstico e esquema IndexedDB preservados.
+- Correção anterior do cabeçalho fixo opaco permanece aplicada; validação visual no iPhone continua pendente.
+
+## Importação implementada
+- Arquivos-fonte: classificação ampliada para TS/TSX, JSX, Vue, Svelte, Astro e linguagens/configurações comuns.
+- Scanner heurístico: contagem de HTML, TS, JSX, CSS, imagens e fontes; detecção de Next.js, Vite, React, Vue, Svelte e Angular; leitura de nome/scripts do package.json raiz.
+- ZIP: validação de tamanho compactado, quantidade de entradas, tamanho individual e tamanho total declarado antes de extrair os conteúdos de cada arquivo.
+- Pasta e HTML: validação de limites e consulta estimada de quota antes da leitura.
+- URL: leitura progressiva do corpo, cancelamento acima de 5 MB, timeout de 12 segundos e verificação estimada de quota; continua importando somente HTML e depende de CORS.
+- Backup: validação de formato, limites, IDs e caminhos do manifesto.
+- Binários: conversão Base64 em blocos.
+- Dados existentes: sem migração, limpeza ou exclusão; IndexedDB mantém o modelo anterior.
 
 ## Validação concluída
-- GitHub atualizado na branch `main`.
-- Deployment Vercel de produção: `dpl_7vessiFtAbgMFJ66ZW8Rpqt6jXFy`, estado READY.
-- Árvore do deployment conferida: 15/15 arquivos esperados.
-- Alias de produção confirmado: https://edin-ioshtml.vercel.app.
-- Arquivos de ícone, manifesto, páginas diagnósticas e shell principal mantidos no deployment.
+- Sintaxe do JavaScript principal e do service worker: compilação estática aprovada.
+- Teste isolado do scanner: reconheceu Vite + React, scripts de build e arquivos TSX/JSX.
+- Teste isolado de caminhos: rejeitou caminho com ../ e aceitou caminho de projeto válido.
+- Teste isolado de classificação: TSX/JSX/Vue/JS reconhecidos como texto; PNG mantido como binário.
+- Teste isolado do leitor progressivo: resposta em blocos abaixo do limite lida corretamente; corpo acima do limite interrompido.
+- Deployment Vercel READY e árvore completa de 15 arquivos.
 
 ## Validação pendente
-- Confirmar no iPhone 16 com iOS 27.2.1 se a faixa de blur desapareceu.
-- Confirmar safe area, cabeçalho, navegação inferior e preview fullscreen no PWA instalado.
-- Confirmar atualização do service worker para v8 após abrir o app conectado à internet.
+- Testes reais com arquivos ZIP/pastas/HTML/backup fornecidos pelo usuário ou fixtures controladas.
+- Teste de persistência e restauração no PWA instalado em iPhone.
+- Confirmar que o service worker instalado atualizou para v10 após abrir com internet.
+- Confirmar visualmente safe area, cabeçalho e preview fullscreen no dispositivo.
+- Testar comportamento de quota real em Safari/iOS; os testes atuais de quota são apenas de lógica, não de quota do aparelho.
 
-## Limitação conhecida
-O blur é associado ao efeito de composição/scroll-edge do WebKit em PWAs instalados. Não existe API web oficial para desativar esse efeito. A publicação foi validada no Vercel, mas o resultado visual final depende de teste no dispositivo.
+## Limitações técnicas ainda existentes
+- JSZip ainda carrega a estrutura do ZIP em memória; não foi implementada extração streaming/cancelável.
+- Persistência ainda armazena o projeto inteiro em p:ID; alterações podem regravar o projeto completo.
+- Binários ainda são guardados em Base64; não houve migração para Blob/ArrayBuffer.
+- Preview não é runtime de build: módulos JS, dependências npm, backends e scripts de build não são executados automaticamente.
+- O scanner é heurístico e não comprova compatibilidade ou capacidade de execução.
+- Importação por URL não baixa CSS/JS/imagens do site; importa apenas o HTML retornado.
 
-
-## Importação — implementação no código-fonte
-- index.html atualizado na branch main com classificação de arquivos-fonte modernos, análise heurística de tecnologias e scripts, pré-validação de ZIP/pasta/HTML e verificação estimada de quota antes da leitura ou extração de conteúdo.
-- Restauração de backup passou a validar limite de arquivos, tamanho por arquivo, tamanho total, ID do projeto e caminhos declarados no manifesto.
-- Cache do service worker atualizado para ioshtml-shell-v9 para invalidar o shell anterior.
-- O esquema do IndexedDB não foi alterado; projetos existentes não foram migrados, apagados ou regravados em lote.
-
-## Validação pendente desta alteração
-- Confirmar sintaxe JavaScript estática após o commit.
-- Executar testes funcionais de ZIP, pasta, HTML, backup e análise de tecnologia.
-- Publicar todos os arquivos atuais no Vercel e verificar estado READY e árvore do deployment.
-- Validar importação e persistência no PWA instalado em iPhone; não há confirmação de dispositivo nesta etapa.
-- Limitações preservadas: importação por URL continua limitada a HTML e CORS; armazenamento por arquivo/Blob, runtime de módulos e build de frameworks não fazem parte desta alteração.
-
-- Importação por URL também passou a consumir o corpo progressivamente com limite rígido de 5 MB e consulta de quota antes de criar o projeto; continua limitada a HTML, CORS e timeout.
-- Conversão de arquivos binários para Base64 passou a construir a string em blocos, reduzindo concatenação caractere a caractere.
