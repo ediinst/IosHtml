@@ -85,3 +85,9 @@
 - Removida extensão de -safe-area-inset-bottom aplicada ao #app no PWA standalone/fullscreen.
 - Mantido padding da safe area dentro da navegação inferior.
 - Cache do Service Worker incrementado para ioshtml-shell-v19.
+
+## 2026-12-12 — Experimento isolado viewport iOS/PWA
+- Adicionada rota `/pwa-diagnostic/auto/` sem `viewport-fit=cover`, com manifesto independente e medição de viewport, safe areas, cabeçalho e dock.
+- Mantida a rota `/pwa-diagnostic/default/` como controle com `viewport-fit=cover`.
+- Publicado deployment Preview para validação no iPhone; produção permanece inalterada até obter evidência do aparelho.
+
