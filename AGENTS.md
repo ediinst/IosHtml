@@ -40,3 +40,14 @@
 - SVGs devem permanecer inline, escaláveis e acessíveis; prefira currentColor, viewBox consistente e traços uniformes. Não adicionar bibliotecas de ícones.
 - Componentes interativos devem manter alvo de toque mínimo de 44 px, foco visível, estado ativo e suporte a prefers-reduced-motion.
 - Antes de criar overrides, verifique regras existentes e evite duplicações/conflitos de especificidade. Não declare validação visual no iPhone sem teste no dispositivo.
+
+
+## Layout mobile consolidado — v15
+- Não reintroduzir múltiplos blocos de CSS para sobrescrever a interface. O CSS principal deve permanecer em um único bloco e regras por componente devem ser consolidadas.
+- O shell #app é flexível, com main como única região de rolagem e nav.tabs como item inferior do fluxo. O cabeçalho permanece filho direto de body, fixo e opaco.
+- Em display-mode standalone/fullscreen, considerar a divergência do viewport iOS com env(safe-area-inset-bottom); não voltar a fixar altura rígida de #app em 100vh ou 100dvh junto com inset:0.
+- Manter a safe area inferior no padding interno de nav.tabs e testar a soma entre altura do shell e safe area para evitar lacunas ou corte.
+- Tela inicial: botão principal Novo projeto, grade de quatro ações, slot dedicado [data-advanced-slot], URL e colagem sob demanda.
+- O módulo advanced-workspace deve inserir ZIP avançado no slot dedicado; não anexar botões diretamente ao pai da grade.
+- A ação data-action=paste deve abrir #pasteDetails e focar #pasteArea. Preservar pasteCreate e importUrl.
+- Não alterar o modelo de dados, IndexedDB, contratos de importação, preview ou navegação ao trabalhar no CSS.
