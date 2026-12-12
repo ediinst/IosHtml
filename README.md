@@ -46,3 +46,16 @@ A análise de tecnologia é heurística: detectar uma dependência ou script nã
 - Conversão binária para Base64 usa blocos para reduzir o custo de concatenação de strings grandes.
 
 - Reconhecimento de texto também cobre SCSS/SASS/LESS, MDX e arquivos de configuração comuns sem extensão (por exemplo, .gitignore, .env, Dockerfile e Makefile).
+
+
+## Workspace avançado (2026-12-12)
+- zip.js 2.25.1: leitura Blob/intervalos, validação de caminhos e metadados e extração sequencial. Backup IosHtml continua no importador legado.
+- Dexie.js 4.4.7: tabelas por projeto/arquivo, Blob para binários, migração explícita com comparação integral de conteúdo e IndexedDB antigo sincronizado para rollback. A migração duplica temporariamente os dados e exige backup validado pelo usuário.
+- CodeMirror 6.0.2: editor aprimorado sob demanda; textarea atual permanece como fallback offline e para arquivos acima de 1 MB.
+- Sandpack 2.20.0: runtime no navegador para projetos React, Vue e Angular compatíveis. Não substitui runtime Node/backend nem o preview HTML atual.
+- GitHub App OAuth: sessão criptografada em cookie HttpOnly/Secure, state assinado, token exclusivamente no servidor e permissões somente leitura. Limites GitHub: 5.000 entradas, 3 MB por blob e 40 MB por importação no cliente.
+
+### Configuração GitHub no Vercel
+Criar GitHub App com Contents: Read-only e Metadata: Read-only; instalar nos repositórios desejados; callback `https://edin-ioshtml.vercel.app/api/github/callback`. Definir `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `GITHUB_APP_CALLBACK_URL` e `GITHUB_SESSION_SECRET` (32+ caracteres aleatórios) nas variáveis de ambiente do projeto. Não colocar segredos no HTML ou no Git.
+
+zip.js, Dexie, CodeMirror e Sandpack são carregados sob demanda de esm.sh e exigem rede na primeira carga. O shell e os fluxos antigos permanecem disponíveis offline.
