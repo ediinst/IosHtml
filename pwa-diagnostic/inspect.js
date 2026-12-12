@@ -13,12 +13,12 @@
     if (!el) return "(nenhum)";
     let s = el.tagName.toLowerCase();
     if (el.id) s += "#" + el.id;
-    if (typeof el.className === "string" && el.className.trim()) s += "." + el.className.trim().split(/\\s+/).join(".");
+    if (typeof el.className === "string" && el.className.trim()) s += "." + el.className.trim().split(/\s+/).join(".");
     return s;
   };
   const color = (value) => {
     if (!value || value === "transparent") return null;
-    const m = value.match(/^rgba?\\(\\s*([\\d.]+)[,\\s]+([\\d.]+)[,\\s]+([\\d.]+)(?:\\s*[,/]\\s*([\\d.]+%?))?\\s*\\)$/);
+    const m = value.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/);
     if (!m) return value !== "rgba(0, 0, 0, 0)" ? value : null;
     const a = m[4] === undefined ? 1 : m[4].endsWith("%") ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
     return a > 0 ? { r:+m[1], g:+m[2], b:+m[3], a } : null;
@@ -99,7 +99,7 @@
     lines.push("");
     lines.push("HISTÓRICO DO IosHtml: versões anteriores serviram apple-mobile-web-app-status-bar-style=black-translucent; o código atual serve default. O iOS pode preservar o estilo associado ao ícone já instalado. Esta página não consegue inspecionar esse estado interno.");
     lines.push("Limite: estimativa baseada no código público do WebKit, não prova o resultado do compositor nativo nem substitui Web Inspector.");
-    const out=$("top-edge-report"); if(out) out.textContent=lines.join("\\n");
+    const out=$("top-edge-report"); if(out) out.textContent=lines.join("\n");
     return {candidate:describe(candidate),hit:describe(first),forced:describe(forced),meta,steps};
   };
   const panel=document.createElement("section");
