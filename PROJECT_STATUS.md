@@ -105,3 +105,11 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - [x] Cache PWA atualizado para v16.
 - [ ] Validar visualmente no PWA instalado em iPhone, incluindo safe areas, teclado e dock.
 - [ ] Regressão manual de todos os importadores, salvamento, backup, editor e Preview no aparelho.
+
+## Diagnóstico de viewport iOS/PWA — v17
+- [x] Adicionado painel somente leitura em Ferramentas para registrar screen, innerHeight, clientHeight, visualViewport, safe areas, retângulos do shell/conteúdo/dock e deltas.
+- [x] Relatório pode ser atualizado e copiado pelo PWA.
+- [x] Service worker atualizado para ioshtml-shell-v17.
+- [ ] Coletar relatório no PWA instalado no iPhone e comparar com Safari para identificar se a faixa inferior vem do viewport WebKit, safe area ou geometria CSS.
+- [ ] Aplicar correção estrutural somente após analisar as medidas reais; não há confirmação ainda da causa raiz no dispositivo.
+- Nenhuma regra de layout, armazenamento, IndexedDB, projetos ou importadores foi alterada nesta etapa.
