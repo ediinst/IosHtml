@@ -111,3 +111,13 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 3. Comparar a faixa superior do PWA principal e do PWA sem meta de status bar, no mesmo aparelho, sem alterar acessibilidade entre os testes.
 4. Se o teste sem meta ficar nítido e o principal continuar desfocado, a hipótese de metadado antigo capturado na instalação ganha forte suporte; só então planejar migração segura, preservando/exportando os projetos antes de qualquer ação de reinstalação.
 5. Se ambos desfocarem, coletar o relatório completo e screenshot; avançar para Web Inspector/render tree e inspeção do estado standalone do iOS. Não alterar CSS de produção sem essa evidência.
+
+
+## Migração segura da faixa superior PWA — v20
+1. Validar o Preview em Safari e como PWA de teste no iPhone; confirmar faixa superior sem névoa, HTML servido sem `apple-mobile-web-app-status-bar-style` e cache v20.
+2. No IosHtml principal, antes de remover o ícone, abrir a área de backup e exportar o ZIP completo de todos os projetos.
+3. Validar o ZIP em ambiente separado: abrir o arquivo, conferir manifesto, quantidade de projetos/arquivos, nomes, caminhos e conteúdo de arquivos representativos; não sobrescrever nem apagar os dados originais.
+4. Só depois do backup validado, planejar a remoção e reinstalação do ícone principal como etapa separada, com confirmação explícita do usuário. Não limpar dados do Safari nem IndexedDB.
+5. Reabrir a nova instalação e testar faixa superior, dock/safe areas, cinco abas, editor, importação HTML/ZIP/pasta, exportação/importação de backup e Preview fullscreen.
+6. Confirmar que os projetos existentes continuam presentes. Se não estiverem, restaurar a partir do backup validado sem apagar a origem até concluir a comparação.
+7. Produção só poderá ser atualizada após aprovação específica; o Preview não altera o domínio principal.
