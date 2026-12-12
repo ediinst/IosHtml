@@ -44,3 +44,5 @@ A análise de tecnologia é heurística: detectar uma dependência ou script nã
 
 - Importação por URL agora lê o corpo da resposta progressivamente e interrompe a leitura ao atingir 5 MB; continua limitada a HTML e sujeita a CORS/timeout.
 - Conversão binária para Base64 usa blocos para reduzir o custo de concatenação de strings grandes.
+
+- Reconhecimento de texto também cobre SCSS/SASS/LESS, MDX e arquivos de configuração comuns sem extensão (por exemplo, .gitignore, .env, Dockerfile e Makefile).
