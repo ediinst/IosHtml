@@ -68,3 +68,8 @@
 ## Localização do diagnóstico PWA
 - O painel de medições de viewport deve existir exclusivamente no template Ferramentas (ea), não em Arquivos (Pr/Qs).
 - Ao mover cartões de tela, validar template que gera a aba, listener delegado e produção HTTP.
+
+## Regra de viewport e safe area inferior
+- Não estender #app abaixo do viewport com bottom negativo em standalone/fullscreen.
+- #app deve respeitar inset:0. A safe area inferior deve ser aplicada uma única vez no padding inferior de nav.tabs.
+- Antes de qualquer ajuste de dock, comparar screen, innerHeight, visualViewport, env(safe-area-inset-bottom) e bounding boxes no PWA real.
