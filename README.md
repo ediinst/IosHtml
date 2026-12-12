@@ -127,3 +127,11 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - Mantidos `viewport-fit=cover`, CSS do cabeçalho, safe areas, manifesto, IndexedDB e funcionalidades do app.
 - A mudança do HTML não altera retroativamente metadados que o iOS possa ter capturado no ícone já instalado. Uma migração/reinstalação só deve ocorrer após exportar e validar backup dos projetos.
 - Preview deve ser validado antes de qualquer publicação em produção; teste físico da nova instalação ainda depende do iPhone.
+
+## Shell de tela inteira e alinhamento iOS/PWA — v21
+- O cabeçalho agora participa do fluxo flexível de `#app`, em vez de ficar fixo sobre a área rolável.
+- A área principal ocupa somente o espaço entre cabeçalho e navegação inferior; o padding superior não repete a altura do cabeçalho nem a safe area superior.
+- A navegação inferior permanece no fluxo, com a safe area inferior contabilizada uma única vez.
+- O cache do Service Worker foi atualizado para `ioshtml-shell-v21`.
+- A alteração não modifica IndexedDB, projetos, arquivos importados, manifesto ou identidade do PWA.
+- A validação em iPhone real ainda é necessária para confirmar geometria física, teclado e rotação.
