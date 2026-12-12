@@ -172,15 +172,6 @@ Defaulting to 2020, but this will stop working in the future.`)),e.ecmaVersion=1
   <div class="card"><h2>Novo arquivo</h2>
     <div class="row"><input type="text" id="newPath" placeholder="ex.: css/style.css" aria-label="Caminho do novo arquivo" autocapitalize="off" autocorrect="off"><button class="btn small primary" data-action="createFile">Criar</button></div>
   </div>
-  <div class="card"><h2>Diagnóstico da tela (iPhone/PWA)</h2>
-    <div class="muted">Mede viewport, safe areas e limites reais do cabeçalho, conteúdo e navegação. Não altera layout nem projetos.</div>
-    <div class="row" style="margin-top:10px"><button class="btn small" data-action="viewportRefresh">Atualizar medições</button><button class="btn small" data-action="viewportCopy">Copiar diagnóstico</button></div>
-    <pre class="log" id="viewportDiagnosticOutput" style="margin-top:10px;max-height:48vh;user-select:text;-webkit-user-select:text">{
-  &quot;instruction&quot;: &quot;Toque em Atualizar medições depois que a tela terminar de abrir.&quot;,
-  &quot;mode&quot;: &quot;aguardando&quot;
-}</pre>
-    <p class="muted" id="viewportDiagnosticStatus" role="status" aria-live="polite">Abra esta aba no PWA instalado e atualize as medições.</p>
-  </div>
   <div class="card"><h2>Projeto</h2><div class="grid2">
     <button class="btn" data-action="renameProject">Renomear</button>
     <button class="btn" data-action="favorite">${e.favorite?"Desfavoritar":"Favoritar"}</button>
@@ -222,6 +213,15 @@ Defaulting to 2020, but this will stop working in the future.`)),e.ecmaVersion=1
 function renderViewportDiagnostics(){const n=document.querySelector("#viewportDiagnosticOutput");if(n)n.textContent=JSON.stringify(viewportDiagnostics(),null,2)}
 function ea(t,e){let i=e&&e.entry?(()=>{try{let s=se(e.files,e.entry);return s.log.length?s.log.map(a=>`${a.kind}: ${a.ref}`).join(`
 `):"Nenhuma refer\xEAncia quebrada ou bloqueada."}catch(s){return"Erro: "+s.message}})():"Defina um ponto de entrada em Arquivos.",r=e?Object.values(e.files).reduce((s,a)=>s+a.content.length,0):0;return`
+  <div class="card"><h2>Diagnóstico da tela (iPhone/PWA)</h2>
+    <div class="muted">Mede viewport, safe areas e limites reais do cabeçalho, conteúdo e navegação. Não altera layout nem projetos.</div>
+    <div class="row" style="margin-top:10px"><button class="btn small" data-action="viewportRefresh">Atualizar medições</button><button class="btn small" data-action="viewportCopy">Copiar diagnóstico</button></div>
+    <pre class="log" id="viewportDiagnosticOutput" style="margin-top:10px;max-height:48vh;user-select:text;-webkit-user-select:text">{
+  &quot;instruction&quot;: &quot;Toque em Atualizar medições depois que a tela terminar de abrir.&quot;,
+  &quot;mode&quot;: &quot;aguardando&quot;
+}</pre>
+    <p class="muted" id="viewportDiagnosticStatus" role="status" aria-live="polite">Abra esta aba no PWA instalado e atualize as medições.</p>
+  </div>
   <div class="card"><h2>Valida\xE7\xE3o de refer\xEAncias</h2><div class="log">${pt(i)}</div></div>
   <div class="card"><h2>Projeto</h2><div class="muted">${e?`${Object.keys(e.files).length} arquivos \xB7 ${(r/1024).toFixed(1)} KB (texto e base64)`:"Nenhum projeto aberto."}</div>
     <div class="grid2" style="margin-top:10px"><button class="btn" data-action="exportZip" ${e?"":"disabled"}>Exportar ZIP</button></div></div>
