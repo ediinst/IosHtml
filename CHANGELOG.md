@@ -35,3 +35,11 @@
 - Sandpack atualizado com seleção de templates Vite/React/Vue/Angular, consentimento para envio ao CodeSandbox e exclusão de arquivos sensíveis.
 
 - Logout agora renova um token expirado antes de tentar revogá-lo, reduzindo a chance de deixar autorização ativa no GitHub.
+
+
+## 2026-12-12 — GitHub fora do fluxo principal
+- Removidos o cartão, o botão SVG e os controles de conexão/importação GitHub da interface.
+- Removidas as chamadas OAuth, status, repositórios, branches e importação GitHub do módulo cliente.
+- Preservada a API `api/github/[action].js` isolada, sem dependência no funcionamento do aplicativo.
+- Mantida uma região de status genérica para feedback das ferramentas avançadas.
+- Atualizado o cache do service worker para v13 para propagar o novo shell ao PWA instalado.
