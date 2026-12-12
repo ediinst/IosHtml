@@ -25,3 +25,9 @@
 
 - Corrigida classificação de SCSS/SASS/LESS, MDX e arquivos de configuração comuns/dotfiles para leitura como texto, não Base64.
 - Cache do service worker atualizado para v11.
+
+
+## 2026-12-12 — Workspace avançado e GitHub
+- zip.js, Dexie.js, CodeMirror 6 e Sandpack adicionados sob demanda, com fallback e preservação do preview.
+- GitHub App OAuth server-side com sessão cifrada, state assinado e API de importação somente leitura.
+- Service worker atualizado para v12 e exclui rotas API do cache.
