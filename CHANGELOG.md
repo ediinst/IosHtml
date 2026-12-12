@@ -152,3 +152,5 @@
 - Adicionados testes de regressão do fluxo, scanner, pasta e remoção do diagnóstico.
 
 - Adicionada busca incremental por nome/caminho no explorador de arquivos.
+
+- Validação automatizada: 15 testes aprovados; publicação de produção concluída em `edin-ioshtml.vercel.app`.
