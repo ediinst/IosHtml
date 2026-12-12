@@ -206,14 +206,7 @@ Defaulting to 2020, but this will stop working in the future.`)),e.ecmaVersion=1
 `,i.textContent=Tr(t.value),e.scrollTop=t.scrollTop,e.scrollLeft=t.scrollLeft,i.scrollTop=t.scrollTop}function wr(t,e){t.setRangeText(e,t.selectionStart,t.selectionEnd,"end"),t.dispatchEvent(new Event("input",{bubbles:!0}))}function ta(t,e){return e?e.entry?`<div class="card"><h2>Preview</h2><div class="muted">${pt(e.entry)}</div><button class="btn primary" style="margin-top:10px" data-action="runPreview">Executar em tela cheia</button></div>`:'<div class="empty">Defina um ponto de entrada em Arquivos antes de executar.</div>':'<div class="empty">Abra um projeto em In\xEDcio para executar o preview.</div>'}function ea(t,e){let i=e&&e.entry?(()=>{try{let s=se(e.files,e.entry);return s.log.length?s.log.map(a=>`${a.kind}: ${a.ref}`).join(`
 `):"Nenhuma refer\xEAncia quebrada ou bloqueada."}catch(s){return"Erro: "+s.message}})():"Defina um ponto de entrada em Arquivos.",r=e?Object.values(e.files).reduce((s,a)=>s+a.content.length,0):0;return`
   
-    <div class="row" style="margin-top:10px"><button class="btn small" data-action="viewportRefresh">Atualizar medições</button><button class="btn small" data-action="viewportCopy">Copiar diagnóstico</button></div>
-    <pre class="log" id="viewportDiagnosticOutput" style="margin-top:10px;max-height:48vh;user-select:text;-webkit-user-select:text">{
-  &quot;instruction&quot;: &quot;Toque em Atualizar medições depois que a tela terminar de abrir.&quot;,
-  &quot;mode&quot;: &quot;aguardando&quot;
-}</pre>
-    <p class="muted" id="viewportDiagnosticStatus" role="status" aria-live="polite">Abra esta aba no PWA instalado e atualize as medições.</p>
-  </div>
-  <div class="card"><h2>Valida\xE7\xE3o de refer\xEAncias</h2><div class="log">${pt(i)}</div></div>
+    <div class="card"><h2>Valida\xE7\xE3o de refer\xEAncias</h2><div class="log">${pt(i)}</div></div>
   <div class="card"><h2>Projeto</h2><div class="muted">${e?`${Object.keys(e.files).length} arquivos \xB7 ${(r/1024).toFixed(1)} KB (texto e base64)`:"Nenhum projeto aberto."}</div>
     <div class="grid2" style="margin-top:10px"><button class="btn" data-action="exportZip" ${e?"":"disabled"}>Exportar ZIP</button></div></div>
   <div class="card"><h2>Depurar preview</h2>
