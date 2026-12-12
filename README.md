@@ -22,7 +22,7 @@ Aplicativo web/PWA de edição e inspeção de projetos HTML, direcionado a disp
 - Profundidade máxima de diretório: 25.
 
 ## PWA iOS
-O cabeçalho visual é um elemento fixo opaco, filho direto de `body`, fora do contêiner de viewport `#app`. O conteúdo principal recebe espaçamento superior equivalente à altura do cabeçalho e à safe area. A metatag de status bar permanece em `default`; não a altere sem planejar o impacto em instalações existentes.
+O shell usa `#app` como coluna flex de altura correspondente ao viewport útil. `header#top`, `main#view` e `nav#tabs` são filhos no fluxo: o cabeçalho não encolhe, o conteúdo ocupa o espaço restante com rolagem própria e a navegação inferior permanece no fluxo. A safe area superior é contabilizada no cabeçalho quando fornecida pelo iOS; a inferior é aplicada uma única vez no padding interno do dock. O documento principal não declara `apple-mobile-web-app-status-bar-style`.
 
 O service worker usa cache versionado e não intercepta as rotas `/pwa-diagnostic/`.
 
@@ -135,3 +135,10 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - O cache do Service Worker foi atualizado para `ioshtml-shell-v21`.
 - A alteração não modifica IndexedDB, projetos, arquivos importados, manifesto ou identidade do PWA.
 - A validação em iPhone real ainda é necessária para confirmar geometria física, teclado e rotação.
+
+
+## Validação do shell iOS/PWA — 2026-12-12
+- Confirmado no PWA instalado em iPhone 16 / iOS 18.7: viewport útil 430 × 873 px; `#app` termina em 873 px; cabeçalho 44 px; conteúdo 734 px; dock 95 px e termina em 873 px.
+- `innerMinusTabsBottom = 0`: a navegação inferior termina exatamente no limite do viewport, sem faixa excedente abaixo. Safe area inferior reportada: 34 px, contida no dock.
+- A diferença entre `screen.height` (932 px) e `innerHeight` (873 px) é 59 px; não deve ser compensada manualmente. A referência de alinhamento é o viewport útil.
+- Resultado comprova a geometria vertical do shell no modo standalone/portrait. Teclado, rolagem longa, orientação horizontal e fluxos funcionais continuam sendo regressões separadas.
