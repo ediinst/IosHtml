@@ -45,5 +45,6 @@ dt{color:#cbd5e1}dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
 <script>
 (()=>{const $=id=>document.getElementById(id);function measure(){const h=document.getElementById("topbar").getBoundingClientRect();const probe=document.createElement("div");probe.style.cssText="position:absolute;height:100dvh;width:1px;visibility:hidden;pointer-events:none";document.body.appendChild(probe);const safe=document.createElement("div");safe.style.cssText="position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.body.appendChild(safe);$("inner-height").textContent=window.innerHeight;$("client-height").textContent=document.documentElement.clientHeight;$("dvh").textContent=Math.round(probe.getBoundingClientRect().height*100)/100;$("safe-top").textContent=getComputedStyle(safe).paddingTop;$("header-height").textContent=Math.round(h.height*100)/100;$("header-top").textContent=Math.round(h.top*100)/100;$("header-bottom").textContent=Math.round(h.bottom*100)/100;probe.remove();safe.remove()}addEventListener("resize",measure);addEventListener("orientationchange",()=>setTimeout(measure,250));measure()})();
 </script>
-<script type="module" src="../inspect.js"></script>\n</body>
+<script type="module" src="../inspect.js"></script>
+</body>
 </html>
