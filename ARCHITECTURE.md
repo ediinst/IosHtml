@@ -26,3 +26,19 @@ A aplicação mantém armazenamento em IndexedDB, com fallback em memória. Impo
 
 ## Diagnósticos
 As quatro variantes de `pwa-diagnostic/` possuem manifestos próprios. Não compartilham IndexedDB da aplicação principal nem devem contaminar o cache offline do shell.
+
+
+## Pipeline de importação — validação atualizada
+1. Entrada ZIP/pasta/HTML selecionada pelo usuário.
+2. Normalização e validação de caminho/extensão, limites de quantidade/profundidade/tamanho e duplicidade.
+3. Para ZIP, leitura da estrutura central e validação de metadados antes de extrair conteúdo; para pasta/HTML, estimativa de quota antes de ler os arquivos.
+4. Conversão para o modelo atual de projeto (texto UTF-8 ou Base64 para binários).
+5. Scanner heurístico dos arquivos e do package.json raiz; identifica famílias de framework e scripts de build sem executar instalação/build.
+6. Identificação do HTML principal e persistência no armazenamento existente.
+
+## Limites e fronteiras
+- Limites operacionais: 5.000 arquivos, 200 MB no total, 50 MB por arquivo e profundidade 25.
+- A estimativa de quota depende da API Storage Estimate e não é garantia de alocação.
+- A classificação de fontes inclui TS/TSX/JSX e linguagens/configurações comuns; binários continuam Base64 no modelo atual.
+- Persistência ainda mantém projeto inteiro no registro p:ID; atualização de arquivo pode regravar o projeto inteiro. Migração para registros por arquivo/Blob exige plano de migração transacional e rollback.
+- Preview atual não é runtime de build: imports de módulos, dependências npm, backend e scripts de build não são executados automaticamente.
