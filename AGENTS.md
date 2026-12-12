@@ -93,3 +93,12 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Preservar `viewport-fit=cover`, safe areas e CSS do cabeçalho; a correção é deliberadamente restrita à meta e à invalidação de cache.
 - Nunca orientar remoção/reinstalação do PWA principal antes de exportar e validar backup integral dos projetos. Não limpar IndexedDB como procedimento de correção.
 - Diferenciar Preview validado por HTTP da confirmação visual no iPhone; não declarar a névoa resolvida no app principal até o usuário testar a nova instalação.
+
+## Shell e viewport — v21
+- O cabeçalho `#top` deve permanecer dentro de `#app` e participar do layout flex; não o reposicionar como camada fixa sobre `#view`.
+- `#view` deve ocupar apenas o espaço flexível entre cabeçalho e `#tabs`, com `min-height:0` e rolagem própria.
+- Não somar a altura do cabeçalho/safe area superior ao padding do conteúdo quando o cabeçalho já participa do fluxo.
+- `#tabs` permanece no fluxo flex e inclui a safe area inferior uma única vez.
+- Não alterar IndexedDB, arquivos de projetos, manifesto ou dados locais ao corrigir viewport.
+- Cache atual do shell: `ioshtml-shell-v21`.
+- Diferenciar verificação estática/build/HTTP de validação visual no iPhone; não declarar geometria física validada sem captura/medição do aparelho.
