@@ -22,3 +22,6 @@
 - Importação por URL passou a consumir a resposta em blocos e cancelar ao ultrapassar 5 MB, em vez de carregar o texto completo antes de verificar o limite.
 - Conversão de binários para Base64 passou a usar blocos.
 - Cache do service worker atualizado para v10.
+
+- Corrigida classificação de SCSS/SASS/LESS, MDX e arquivos de configuração comuns/dotfiles para leitura como texto, não Base64.
+- Cache do service worker atualizado para v11.
