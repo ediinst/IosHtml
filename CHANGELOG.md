@@ -64,3 +64,10 @@
 - Atualizada a injeção de ZIP avançado no módulo workspace para usar [data-advanced-slot].
 - Atualizado o cache PWA para v15.
 - Preservados IndexedDB, importadores, arquivos de usuário, cinco abas, preview fullscreen e integração GitHub isolada.
+
+## 2026-12-12 — Native Minimal v16
+- Reformulado CSS para identidade nativa minimalista, com superfícies planas, divisórias finas e sem sombras/gradientes decorativos.
+- Home convertida para lista vertical compacta de ações; disclosures URL/colagem e slot ZIP avançado preservados.
+- Navegação inferior refinada com indicador ativo discreto e safe areas preservadas.
+- Tema escuro mantido; editor, CodeMirror, Sandpack e Preview preservados.
+- Cache do service worker atualizado para ioshtml-shell-v16.
