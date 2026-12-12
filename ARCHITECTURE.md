@@ -7,18 +7,18 @@
 - `icons/`: ícones 192, 512 e Apple Touch.
 
 ## Camadas de layout
-- `body`: raiz do documento.
-- `header#top`: cabeçalho fixo opaco, full-width, diretamente sob `body`; sua posição facilita o reconhecimento do elemento superior pela composição do WebKit.
-- `#app`: contêiner fixo de viewport com a área de conteúdo e navegação.
-- `main#view`: conteúdo rolável; possui padding superior para não ficar sob o cabeçalho.
-- `nav#tabs`: navegação inferior.
-- `#fs`: camada de preview fullscreen; quando ativa, oculta `#app` e `header#top`.
+- `body`: raiz do documento, sem rolagem externa.
+- `#app`: contêiner fixo de viewport, coluna flex e clipping do shell.
+- `header#top`: primeiro item flex não encolhível; altura base de 44 px mais safe area superior quando reportada.
+- `main#view`: item flexível (`flex:1 1 0`, `min-height:0`), recebe apenas o espaço entre cabeçalho e dock e mantém rolagem vertical própria.
+- `nav#tabs`: último item flex no fluxo; altura intrínseca mais padding inferior da safe area, aplicado uma única vez.
+- `#fs`: camada de preview fullscreen; quando ativa, oculta `#app`.
 
 ## Persistência e importação
 A aplicação mantém armazenamento em IndexedDB, com fallback em memória. Importadores suportam URL (CORS dependente), HTML/HTM, ZIP, pasta e código colado. Os limites operacionais estão documentados em README.md.
 
 ## Service worker
-- Cache versionado: `ioshtml-shell-v14`.
+- Cache versionado: `ioshtml-shell-v21`.
 - Instalação pré-carrega o shell e os ícones.
 - Navegação do shell raiz usa network-first e fallback offline restrito ao shell principal.
 - Rotas sob `/pwa-diagnostic/` passam sem interceptação pelo service worker.
@@ -126,3 +126,7 @@ O shell de produção ainda usa `viewport-fit=cover` e safe areas CSS. Existe um
 
 ## Geometria do shell flex — v21
 O shell principal é uma coluna flex única: `#app` contém cabeçalho, `#view` e `#tabs`. O cabeçalho é um item não encolhível do fluxo, com altura base de 44 px acrescida da safe area superior. `#view` recebe `flex:1 1 0`, `min-height:0` e rolagem vertical; portanto, sua caixa começa abaixo do cabeçalho e termina acima do dock. `#tabs` permanece no fluxo e aplica a safe area inferior em seu padding, sem extensão negativa do shell. O padding do conteúdo não replica a altura do cabeçalho nem o inset superior. O Service Worker usa `ioshtml-shell-v21`. Essa arquitetura remove a sobreposição de caixas observada nas medições anteriores, mas a geometria efetiva do standalone, teclado e rotação precisa ser confirmada no iPhone.
+
+
+## Evidência de geometria standalone — 2026-12-12
+No iPhone em portrait, o viewport útil medido é 430 × 873 px. O shell medido ocupa essa altura integral: cabeçalho 44 px (y=0–44), conteúdo 734 px (y=44–778) e dock 95 px (y=778–873). `#app.bottom` e `#tabs.bottom` coincidem com `innerHeight` (873 px). A safe area inferior de 34 px está dentro do padding do dock. A diferença `screen.height - innerHeight = 59 px` representa área fora do viewport web útil e não deve ser adicionada ao shell. Essa evidência valida a geometria vertical do PWA standalone, não os estados de teclado, landscape ou todas as telas internas.
