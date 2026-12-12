@@ -1,4 +1,4 @@
-const CACHE = "ioshtml-shell-v13";
+const CACHE = "ioshtml-shell-v14";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
