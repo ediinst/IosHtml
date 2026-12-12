@@ -76,3 +76,7 @@
 - Adicionado painel de diagnóstico copiável em Ferramentas para medir viewport, visualViewport, safe areas e limites dos elementos estruturais.
 - Incrementado o cache PWA para ioshtml-shell-v17.
 - Nenhuma alteração de geometria/layout ou persistência; correção do dock fica condicionada aos dados reais do iPhone.
+
+## 2026-12-12 — Correção de localização do diagnóstico v18
+- Movido painel de diagnóstico do template Arquivos para Ferramentas.
+- Mantidos os handlers de atualização/cópia; cache PWA incrementado para v18.
