@@ -126,3 +126,13 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Execução: `node --experimental-default-type=module --test tests/project-engine.test.mjs`.
 - Resultado no commit `4210f556cab8da39c93413e774e45112fe66840a`: 7 testes aprovados, 0 falhas, 0 ignorados.
 - Cobertura: normalização/traversal de caminhos, identificação Vite/React e scripts, referência ausente em HTML, classificação de assets, arquivos sensíveis, colisões de caminhos e `package.json` inválido.
+
+## Regras adicionais de importação — 12/12/2026
+
+- Todos os fluxos comuns devem passar por `engine.reviewImport` e por `IosHtmlBridge.importProject`; não duplicar a criação do projeto em handlers individuais.
+- Antes de despachar a importação, definir o estado de navegação (`projectId`, `file`, `tab`) e suprimir renders intermediários com `P.quiet`; renderizar uma única vez após a transação.
+- ZIP comum deve reutilizar o leitor ZIP avançado. A importação de backup `ioshtml-backup-*.zip` permanece no leitor legado por compatibilidade.
+- Pasta deve usar `normalizeFolderFiles`, validar duplicatas e caminhos e preservar hierarquia; não assumir `webkitRelativePath` sempre preenchido.
+- Não criar projeto antes da extração, análise e aceite; cancelamento não pode deixar projeto parcial.
+- Não reintroduzir diagnósticos de viewport nem a árvore `pwa-diagnostic/`.
+- Alterações no pipeline exigem testes de scanner, normalização de pasta, compilação dos scripts inline, fluxo de importação e ZIP progressivo.
