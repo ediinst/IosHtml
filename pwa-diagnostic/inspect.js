@@ -23,6 +23,7 @@
     const lines = [];
     lines.push("Ponto consultado: (" + x + ", " + y + ") CSS px");
     lines.push("Modo standalone: " + (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches));
+    lines.push("Service Worker controller: " + (navigator.serviceWorker?.controller?.scriptURL || "(nenhum nesta sessão)"));
     lines.push("Viewport: inner " + innerWidth + "x" + innerHeight + " | client " + document.documentElement.clientWidth + "x" + document.documentElement.clientHeight);
     lines.push("VisualViewport: " + (visualViewport ? visualViewport.width.toFixed(1) + "x" + visualViewport.height.toFixed(1) + " offsetTop=" + visualViewport.offsetTop.toFixed(1) + " scale=" + visualViewport.scale : "indisponível"));
     lines.push("Meta status bar atual: " + (document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.content || "(ausente)"));
