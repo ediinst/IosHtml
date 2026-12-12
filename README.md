@@ -119,3 +119,11 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - A rota `/pwa-diagnostic/no-meta/` não declara `apple-mobile-web-app-status-bar-style`; pode ser instalada como PWA de teste separado, sem remover nem substituir o IosHtml principal. Ela ajuda a comparar o estado de instalação sem apagar dados do app principal.
 - O diagnóstico DOM não lê o estilo de status bar capturado pelo iOS na instalação, o render tree nativo nem o compositor; resultado `candidate` é estimativa, não prova de remoção do blur.
 - Histórico Git confirma que versões antigas do IosHtml serviam `black-translucent` e depois mudaram para `default` no commit `ecb687a0602caa67ce85da3a433ace5636d683e9`. Um ícone instalado na versão antiga pode continuar usando configuração de instalação anterior; confirmar por comparação com o PWA de teste recém-instalado, sem desinstalar o app principal.
+
+
+## Correção da faixa superior do PWA — v20 (2026-12-12)
+- Removida do shell principal a meta `apple-mobile-web-app-status-bar-style`; o PWA deixa o iOS aplicar o comportamento padrão, como na variante de teste sem meta que ficou visualmente nítida no iPhone.
+- Service worker atualizado para `ioshtml-shell-v20` para invalidar o shell antigo em cache.
+- Mantidos `viewport-fit=cover`, CSS do cabeçalho, safe areas, manifesto, IndexedDB e funcionalidades do app.
+- A mudança do HTML não altera retroativamente metadados que o iOS possa ter capturado no ícone já instalado. Uma migração/reinstalação só deve ocorrer após exportar e validar backup dos projetos.
+- Preview deve ser validado antes de qualquer publicação em produção; teste físico da nova instalação ainda depende do iPhone.
