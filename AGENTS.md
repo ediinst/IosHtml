@@ -30,3 +30,13 @@
 - Service worker deve excluir rotas `/api/` do cache.
 
 - Sandpack executa via CodeSandbox externo: solicitar consentimento antes do primeiro envio, excluir .env/credenciais/chaves/package.json/lockfiles e binários, limitar a 500 arquivos/5 MB e preservar Preview HTML local. Em Safari iOS, templates Vite/Nodebox exigem aviso de suporte beta.
+
+
+## Regras de interface e CSS
+- Preserve a arquitetura do cabeçalho: header#top é filho direto de body, fixo, opaco e sem backdrop-filter; não o mova para #app.
+- Use tokens CSS semânticos (--bg, --surface, --panel, --ink, --muted, --line, --accent, --violet) em vez de cores isoladas repetidas.
+- O layout deve priorizar iPhone/WebKit: viewport-fit=cover, safe areas superior/inferior e 100dvh com fallback; não introduza barras fixas que cubram conteúdo ou teclado.
+- Preserve as cinco abas e o preview imersivo. O preview deve continuar ocultando #app e o cabeçalho, sem acrescentar controles sobre a tela.
+- SVGs devem permanecer inline, escaláveis e acessíveis; prefira currentColor, viewBox consistente e traços uniformes. Não adicionar bibliotecas de ícones.
+- Componentes interativos devem manter alvo de toque mínimo de 44 px, foco visível, estado ativo e suporte a prefers-reduced-motion.
+- Antes de criar overrides, verifique regras existentes e evite duplicações/conflitos de especificidade. Não declare validação visual no iPhone sem teste no dispositivo.
