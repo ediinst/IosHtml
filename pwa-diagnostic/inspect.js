@@ -71,4 +71,5 @@
   addEventListener("resize", inspect);
   visualViewport?.addEventListener("resize", inspect);
   addEventListener("scroll", inspect, {passive:true});
+  addEventListener("topedgechange", inspect);
 })();
