@@ -64,3 +64,7 @@
 - Antes de corrigir lacunas no dock do PWA, coletar screen, innerHeight, documentElement.clientHeight, visualViewport, safe-area-inset e getBoundingClientRect de #top/#app/#view/#tabs.
 - A aba Ferramentas contém diagnóstico copiável. Não aplicar compensações fixas de 62 px nem alterar viewport-fit/altura sem comparar medições no Safari e no PWA instalado.
 - Diagnóstico é somente leitura; não acessar nem modificar IndexedDB ou dados dos projetos.
+
+## Localização do diagnóstico PWA
+- O painel de medições de viewport deve existir exclusivamente no template Ferramentas (ea), não em Arquivos (Pr/Qs).
+- Ao mover cartões de tela, validar template que gera a aba, listener delegado e produção HTTP.
