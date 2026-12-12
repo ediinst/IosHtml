@@ -60,3 +60,14 @@ A API isolada conserva os limites e verificações de segurança implementados a
 
 
 Sandpack filtra segredos e arquivos de configuração sensíveis antes de enviar código ao bundler externo CodeSandbox; solicita consentimento na primeira execução, limita a 500 arquivos/5 MB de texto e mantém o preview local. Vite/Nodebox em Safari iOS é beta e requer confirmação explícita.
+
+
+## Camada visual mobile — v14
+- CSS de identidade visual em style#visual-system-v14, sem biblioteca de interface externa.
+- Tokens semânticos definem superfícies, painel, texto, bordas, acento azul/violeta, sombras e estados em tema claro/escuro.
+- header#top continua fixo, opaco, sem filtros e diretamente sob body; main#view mantém o espaçamento superior da safe area.
+- #app usa 100dvh sob @supports, preservando o fallback de viewport para WebKit.
+- nav#tabs mantém cinco áreas e incorpora safe area inferior, indicador ativo e alvos de toque.
+- CodeMirror usa escala tipográfica de 15 px e --panel definido para gutters.
+- #fs, #pv e #back não tiveram comportamento, sandbox ou estrutura alterados.
+- Service worker atualizado para ioshtml-shell-v14; manifesto, ícones e IndexedDB permanecem intactos.
