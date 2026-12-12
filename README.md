@@ -64,3 +64,13 @@ A execução Sandpack envia arquivos de código selecionados ao serviço CodeSan
 
 ### Integração GitHub (fora do escopo ativo)
 A conexão/importação GitHub foi retirada da interface e do módulo cliente. A API serverless `api/github/[action].js` foi preservada isoladamente, sem chamadas pelo aplicativo. Não configure GitHub App nem variáveis de ambiente para usar os recursos atuais.
+
+
+## Sistema visual mobile v14
+- Tokens visuais centralizados para superfícies, texto, bordas, estados e acentos azul/violeta, com adaptação automática ao tema claro/escuro.
+- Cabeçalho fixo permanece opaco, sem blur/backdrop-filter e diretamente sob body; o conteúdo mantém o afastamento da safe area superior.
+- Viewport dinâmico 100dvh é aplicado quando suportado, sem remover o fallback anterior.
+- Navegação inferior mantém cinco áreas, alvos de toque, indicador de aba ativa e safe area inferior.
+- Editor CodeMirror foi alinhado visualmente a 15 px; o token --panel agora está definido para gutters e superfícies de edição.
+- Preview continua imersivo, em tela cheia, com apenas o botão de retorno já existente; não foram alterados iframe, sandbox ou fluxo de navegação.
+- Nenhuma dependência visual externa foi adicionada; os SVGs continuam inline e usam currentColor quando aplicável.
