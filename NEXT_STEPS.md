@@ -1,22 +1,31 @@
 # Próximas etapas
 
-1. Abrir o PWA instalado no iPhone com conexão à internet e aguardar a atualização do service worker.
-2. Fechar e reabrir o PWA; não desinstalar nem limpar dados.
-3. Verificar se a faixa de blur superior desapareceu e se os ícones/textos do cabeçalho permanecem nítidos.
-4. Verificar safe area superior, navegação inferior, troca de abas e preview fullscreen.
-5. Se o blur persistir, enviar captura de tela do PWA após a atualização e informar se o cabeçalho está nítido ou ainda desfocado.
-6. Não aplicar workaround experimental de drawer/transformação ou alteração de metatag sem um teste isolado e aprovação.
-7. Antes de qualquer operação que possa afetar IndexedDB, exportar e validar backup completo.
+## Validação imediata no iPhone
+1. Abrir o PWA instalado com internet e aguardar atualização; fechar e reabrir normalmente. Não desinstalar nem limpar dados.
+2. Confirmar que a versão atual do shell é v10 por meio do comportamento/diagnóstico disponível.
+3. Importar um projeto de teste contendo HTML, CSS, JS, TSX, JSX, SVG, imagens e fontes; verificar se arquivos de código aparecem como texto.
+4. Importar um ZIP de teste e uma pasta equivalente; conferir caminhos, contagem e ponto de entrada.
+5. Criar um projeto de teste, exportar backup completo, importar em uma instalação/sessão de teste e comparar nomes, caminhos, conteúdo e quantidade. Não usar dados de produção como cobaia.
+6. Testar URL com HTML pequeno, CORS negado, Content-Length acima de 5 MB e corpo sem Content-Length que ultrapasse o limite.
+7. Verificar persistência após fechar/reabrir o PWA e funcionamento do backup. Não limpar IndexedDB.
 
+## Testes de segurança e capacidade
+- ZIP com caminho ../, nomes duplicados, mais de 5.000 entradas, arquivo acima de 50 MB e expansão total acima de 200 MB.
+- Pasta com profundidade acima de 25 e arquivos binários grandes.
+- Quota insuficiente/indisponível; a importação deve bloquear apenas quando a API informa espaço insuficiente com dados utilizáveis.
+- Backup com manifesto inválido, IDs inválidos, caminhos adulterados e limites excedidos.
 
-## Importação — validação e próximos incrementos
-1. Publicar a alteração e confirmar o deployment READY; verificar se a árvore inclui todos os assets atuais.
-2. Testar ZIP pequeno, ZIP com 5.001 entradas, arquivo individual acima de 50 MB, expansão acima de 200 MB e caminho ZIP malformado.
-3. Testar pasta com HTML/CSS/JS, TS/TSX/JSX, imagens, fontes e diretórios aninhados; confirmar que arquivos-fonte aparecem como texto editável.
-4. Testar backup completo: exportar, importar, comparar nomes, caminhos, conteúdo e quantidade de arquivos; testar manifesto inválido e IDs/caminhos adulterados.
-5. Testar quota estimada em navegadores que oferecem e que não oferecem navigator.storage.estimate().
-6. Validar no iPhone instalado: importação, progresso/responsividade, persistência após fechar/abrir e backup restaurável.
-7. Próximas etapas ainda não implementadas: armazenamento por arquivo/Blob com migração segura; processamento streaming e cancelável; resolver completo de assets/srcset/@import/módulos; importação GitHub; adaptadores de build/runtime; busca e indexação; histórico/versionamento.
-8. Não desinstalar o PWA nem limpar IndexedDB para validar. Antes de qualquer migração de armazenamento, exportar e validar backup completo.
+## Próximas etapas de arquitetura ainda não implementadas
+1. Migrar IndexedDB para metadados por projeto e registros de arquivo/Blob, com migração transacional, backup e rollback.
+2. Implementar extração/processamento em lotes com progresso, cancelamento e liberação de buffers.
+3. Resolver CSS @import, srcset, fontes, mídia, imports JS relativos e dependências locais no preview.
+4. Criar adaptadores separados para preview estático, módulos, build e backends; não prometer build universal no iOS WebKit.
+5. Importar projetos GitHub com branch/commit, permissões e limites claros.
+6. Criar busca por arquivo/conteúdo, indexação, dependências e referências.
+7. Adicionar versões/histórico e recuperação granular.
+8. Executar testes de estresse e regressão no iPhone real.
 
-- Adicionar teste de URL com corpo abaixo do limite, Content-Length acima do limite, corpo sem Content-Length que ultrapassa 5 MB, resposta interrompida e erro CORS.
+## Proteção de dados
+- Não desinstalar o PWA nem limpar dados para validar.
+- Antes de qualquer migração de armazenamento, exportar e validar backup completo.
+- Qualquer mudança de esquema deve preservar leitura do formato antigo e permitir rollback.
