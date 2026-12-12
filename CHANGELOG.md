@@ -150,3 +150,5 @@
 - Ampliado o preview local para recursos de mídia e CSS importado.
 - Removidos o diagnóstico de viewport e os arquivos experimentais de PWA; service worker atualizado para v23.
 - Adicionados testes de regressão do fluxo, scanner, pasta e remoção do diagnóstico.
+
+- Adicionada busca incremental por nome/caminho no explorador de arquivos.
