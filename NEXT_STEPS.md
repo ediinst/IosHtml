@@ -94,3 +94,12 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 3. Confirmar #app.bottom = innerHeight e #tabs.bottom = innerHeight (873 px no relatório anterior).
 4. Confirmar #tabs permanece com safe area inferior interna de 34 px e que os cinco botões estão visíveis e funcionais.
 5. Enviar novo relatório e uma captura da parte inferior do PWA para validação visual final.
+
+## Experimento iOS PWA — viewport-fit cover × padrão
+1. Abrir no iPhone o teste `https://edin-ioshtml-7mjbc1krk-py4c24fgpg-8471.vercel.app/pwa-diagnostic/auto/` no Safari e adicionar à Tela de Início como app de teste separado.
+2. Abrir o app instalado e registrar a aparência da faixa superior e do dock inferior, além do relatório exibido na página.
+3. Para o controle, adicionar também `https://edin-ioshtml-7mjbc1krk-py4c24fgpg-8471.vercel.app/pwa-diagnostic/default/` à Tela de Início e coletar as mesmas medições. Essa variante usa `viewport-fit=cover`.
+4. Comparar `screen.height`, `innerHeight`, `visualViewport.height`, `env(safe-area-inset-top/bottom)`, header e dock. Enviar ambos os relatórios e capturas de tela.
+5. Se `auto` resolver a faixa, adaptar o shell principal para a geometria observada e validar teclado, rotação, preview fullscreen e safe areas antes de publicar produção. Se não resolver, inspecionar a pintura nativa/status bar e o hit-test do topo sem alterar o shell por tentativa.
+6. Não desinstalar o IosHtml principal, não limpar dados e não apagar IndexedDB. Os apps de diagnóstico são isolados e não contêm projetos do usuário.
+
