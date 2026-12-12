@@ -4,9 +4,9 @@
 - Aplicativo principal: index.html; PWA instalado preservado.
 - Repositório: https://github.com/ediinst/IosHtml, branch main.
 - Produção: https://edin-ioshtml.vercel.app.
-- Último deployment de produção: dpl_HpfgzjScTNasZ6v3jp95NpKxfLoX, estado READY (commit `cf741a55a82bab165ea886781bb90d5f002587b6`).
-- Árvore do deployment: 15/15 arquivos, sem truncamento.
-- Service worker: cache ioshtml-shell-v14 (redesign visual mobile).
+- Último deployment de produção verificado: `dpl_Auw6tgHp3eSxkvyP4w57JvcHBBhQ`, estado READY, commit `423fccd59d74d28c283f88dd42524b70bd6e81b2` (`Document full-height flex shell v21`).
+- Alias oficial de produção: https://edin-ioshtml.vercel.app (único endereço de teste/uso a fornecer).
+- Service worker: cache `ioshtml-shell-v21`.
 - Manifesto, identidade, ícones, rotas de diagnóstico e esquema IndexedDB preservados.
 - Correção anterior do cabeçalho fixo opaco permanece aplicada; validação visual no iPhone continua pendente.
 
@@ -166,3 +166,15 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - [x] Preservados manifesto, ícones, IndexedDB, projetos e módulos funcionais.
 - [ ] Validar no iPhone instalado: limites reais de cabeçalho/conteúdo/dock, safe area inferior, teclado, rolagem e orientação.
 - [ ] Confirmar no dispositivo que a parte inferior fica integralmente visível; inspeção estática não substitui teste físico.
+
+
+## Validação física do shell — 2026-12-12
+- [x] PWA instalado em modo standalone no iPhone, orientação portrait; viewport/layout viewport/visual viewport: 430 × 873 px, escala 1.
+- [x] `#app`: top 0, bottom 873, height 873 px; posição fixed, sem overflow externo vertical.
+- [x] Cabeçalho: top 0, bottom 44, height 44 px.
+- [x] Conteúdo: top 44, bottom 778, height 734 px, `overflow-y:auto`.
+- [x] Navegação: top 778, bottom 873, height 95 px, posição relative e `flex: 0 0 auto`.
+- [x] Safe area inferior reportada: 34 px; incluída no dock. `innerMinusTabsBottom = 0` e `screenMinusTabsBottom = 59`.
+- [x] O relatório confirma o encaixe vertical do shell no viewport útil; a diferença física de 59 px entre screen e viewport não deve ser compensada por CSS.
+- [ ] Testar teclado aberto, rolagem longa em telas internas, landscape, preview fullscreen e regressão funcional de importação/edição/backup.
+- Limite da evidência: diagnóstico DOM/viewport fornecido pelo aparelho; não representa teste exaustivo de todas as telas nem de todos os estados interativos.
