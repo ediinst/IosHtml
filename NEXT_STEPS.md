@@ -162,3 +162,15 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 - Execução: `node --experimental-default-type=module --test tests/project-engine.test.mjs`.
 - Resultado no commit `4210f556cab8da39c93413e774e45112fe66840a`: 7 testes aprovados, 0 falhas, 0 ignorados.
 - Cobertura: normalização/traversal de caminhos, identificação Vite/React e scripts, referência ausente em HTML, classificação de assets, arquivos sensíveis, colisões de caminhos e `package.json` inválido.
+
+## Próximas etapas após o hardening de importação (12/12/2026)
+
+1. Validar no iPhone/PWA os fluxos HTML individual, pasta com subpastas/ativos binários e ZIP comum; confirmar também ZIP avançado e backup completo.
+2. Concluir armazenamento Blob/ArrayBuffer sem converter todo o projeto para Base64 no estado em memória; exige desenho de migração por arquivo, backup verificado, rollback e compatibilidade com projetos existentes.
+3. Implementar indexação/busca de arquivos por caminho e conteúdo, com atualização incremental para projetos grandes.
+4. Evoluir o preview para grafo de recursos completo, incluindo módulos ES, CSS encadeado, `srcset`, fontes e recursos de mídia; diferenciar claramente preview estático de runtime/build.
+5. Expandir runtimes por compatibilidade real, sem prometer execução de backend ou frameworks não suportados.
+6. Adicionar histórico de versões por arquivo/projeto com restauração seletiva, sem alterar o comportamento atual de salvamento.
+7. Fazer testes de estresse em iOS/WebKit para limite de memória, ZIP grande, cancelamento, falta de quota, retomada e preservação do IndexedDB.
+
+Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e os testes de pressão de memória.
