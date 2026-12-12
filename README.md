@@ -97,3 +97,8 @@ A conexão/importação GitHub foi retirada da interface e do módulo cliente. A
 - A aba Ferramentas inclui diagnóstico não invasivo de viewport, visualViewport, safe areas e retângulos reais de #top, #app, #view e #tabs.
 - O relatório pode ser atualizado e copiado no próprio PWA para comparar Safari e modo standalone.
 - O diagnóstico não altera CSS, geometria, IndexedDB, projetos ou preferências; a correção final do dock depende das medidas coletadas no aparelho.
+
+## Correção de localização do diagnóstico — v18
+- O painel de viewport foi movido para o template da aba Ferramentas (ea), não para a tela Arquivos de um projeto.
+- As ações viewportRefresh e viewportCopy permanecem no listener global delegado.
+- Cache PWA incrementado para ioshtml-shell-v18.
