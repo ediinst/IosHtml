@@ -121,3 +121,11 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - [x] Listener global já continha os handlers viewportRefresh e viewportCopy; mantidos.
 - [x] Cache atualizado para ioshtml-shell-v18.
 - [ ] Validar a visualização no PWA instalado no iPhone; depende de confirmação do usuário.
+
+## Correção do dock iOS/PWA — v19
+- [x] Causa confirmada pelo relatório: #app e #tabs terminavam 34 px abaixo de innerHeight=873 px.
+- [x] Removida a regra standalone/fullscreen que definia bottom negativo de -safe-area-inset-bottom.
+- [x] Preservado o padding inferior de nav.tabs com env(safe-area-inset-bottom) + 5 px; a safe area fica dentro do dock.
+- [x] Nenhuma alteração em dados, IndexedDB, projetos ou funcionalidades.
+- [ ] Validar novamente no PWA instalado: #app.bottom e #tabs.bottom devem coincidir com innerHeight; #tabs.height continua incluindo os 34 px da safe area.
+- [ ] Verificar visualmente no iPhone a faixa inferior e o toque nas cinco abas.
