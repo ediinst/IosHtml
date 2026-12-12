@@ -102,3 +102,8 @@ A conexão/importação GitHub foi retirada da interface e do módulo cliente. A
 - O painel de viewport foi movido para o template da aba Ferramentas (ea), não para a tela Arquivos de um projeto.
 - As ações viewportRefresh e viewportCopy permanecem no listener global delegado.
 - Cache PWA incrementado para ioshtml-shell-v18.
+
+## Correção da safe area inferior do PWA — v19
+- Removida a regra standalone/fullscreen que estendia #app por `-env(safe-area-inset-bottom)`.
+- #app permanece limitado ao viewport por `inset:0`; nav.tabs continua reservando a safe area inferior no próprio padding.
+- Não foram alterados IndexedDB, projetos, importadores, editor ou preview.
