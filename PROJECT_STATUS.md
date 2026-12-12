@@ -43,3 +43,6 @@
 - O scanner é heurístico e não comprova compatibilidade ou capacidade de execução.
 - Importação por URL não baixa CSS/JS/imagens do site; importa apenas o HTML retornado.
 
+
+- Classificação textual adicional cobre SCSS/SASS/LESS, MDX e dotfiles/configurações comuns (por exemplo, .gitignore, .env, Dockerfile e Makefile), evitando tratá-los como binários.
+- Cache do service worker atualizado para v11 após esta correção.
