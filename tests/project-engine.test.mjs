@@ -112,7 +112,7 @@ import vm from "node:vm";
 test("shell de importação compila e não mantém diagnóstico de viewport", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const inline = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
-    .map(match => match[1]).filter(source => source.trim());
+    .filter(match => !/type=["\']importmap["\']/i.test(match[0])).map(match => match[1]).filter(source => source.trim());
   assert.ok(inline.length > 0, "script principal encontrado");
   for (const source of inline) assert.doesNotThrow(() => new vm.Script(source));
   assert.doesNotMatch(html, /viewportDiagnostic|viewportRefresh|viewportCopy|Diagnóstico da tela/i);
@@ -133,4 +133,12 @@ test("ZIP avançado informa progresso e permite cancelar antes de criar projeto"
   assert.match(source, /S\.cancelImport/);
   assert.match(source, /Cancelar importação/);
   assert.match(source, /Importação cancelada; nenhum projeto foi criado/);
+});
+
+test("preview local reescreve srcset, fontes de mídia e imports CSS", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /rewriteSet/);
+  assert.match(html, /@import/);
+  assert.match(html, /<source\|video\|audio/);
+  assert.match(html, /model\/gltf-binary/);
 });
