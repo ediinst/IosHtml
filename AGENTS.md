@@ -28,3 +28,5 @@
 - Sandpack é opcional para React/Vue/Angular; preservar preview HTML e não prometer backend/Node completo.
 - Bibliotecas ESM são externas sob demanda; preservar fallback offline.
 - Service worker deve excluir rotas `/api/` do cache.
+
+- Sandpack executa via CodeSandbox externo: solicitar consentimento antes do primeiro envio, excluir .env/credenciais/chaves/package.json/lockfiles e binários, limitar a 500 arquivos/5 MB e preservar Preview HTML local. Em Safari iOS, templates Vite/Nodebox exigem aviso de suporte beta.
