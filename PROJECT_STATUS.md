@@ -194,3 +194,25 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Execução: `node --experimental-default-type=module --test tests/project-engine.test.mjs`.
 - Resultado no commit `4210f556cab8da39c93413e774e45112fe66840a`: 7 testes aprovados, 0 falhas, 0 ignorados.
 - Cobertura: normalização/traversal de caminhos, identificação Vite/React e scripts, referência ausente em HTML, classificação de assets, arquivos sensíveis, colisões de caminhos e `package.json` inválido.
+
+## Estado — hardening do importador (12/12/2026)
+
+**Implementado no código**
+- Corrigida a ordem de atualização em `Br`: o projeto/aba/arquivo ativos são definidos antes dos dispatches e os renders intermediários são suprimidos.
+- HTML individual e pasta usam o mesmo diálogo de revisão e a mesma ponte de criação de projeto.
+- ZIP comum encaminhado ao leitor ZIP avançado; backups próprios preservam compatibilidade com o leitor legado.
+- Normalização de caminhos de pasta com detecção de duplicatas e rejeição de traversal.
+- Scanner estrutural ampliado para `srcset`, imports CSS e imports laterais/dinâmicos de JavaScript.
+- ZIP avançado com progresso e cancelamento antes de persistir.
+- Preview local ampliado para imagens, fontes de mídia, `srcset`, atributos `poster` e imports CSS locais.
+- Removidos painel/ações de diagnóstico de viewport e todos os arquivos experimentais `pwa-diagnostic/`.
+- Service worker atualizado para cache v23.
+
+**Validação pendente**
+- A execução CI do commit mais recente ainda precisa terminar com sucesso.
+- Não foi realizado teste físico no iPhone nesta execução.
+- A exceção original `this.options.locations` não foi reproduzida com stack trace no ambiente de execução; foi corrigida uma condição real de renderização intermediária no caminho comum, que poderia inicializar o editor com estado anterior. Não declarar causalidade definitiva até validar os três fluxos no PWA.
+
+**Limitações preservadas**
+- O estado legado ainda representa binários em Base64; o adaptador Dexie existente grava Blob, mas converte para Base64 ao entregar dados ao estado central.
+- Preview `srcdoc` não equivale a Vite/Next/servidor real; ambientes de build/backend continuam limitados ao runtime disponível.
