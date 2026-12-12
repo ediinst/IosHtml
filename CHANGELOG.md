@@ -9,3 +9,12 @@
 - Isoladas as rotas `/pwa-diagnostic/` do service worker e corrigido o cache de navegação para não gravar páginas arbitrárias sob a chave do shell principal.
 - Corrigido o caractere literal `\n` no fechamento da página diagnóstica DEFAULT.
 - Preservados manifesto, ícones, identidade do PWA e funcionalidades principais.
+
+
+## 2026-12-12 — Importação e análise estrutural
+- Ampliada a classificação de arquivos-fonte para TypeScript/TSX, JSX, Vue, Svelte, Astro e linguagens/configurações comuns.
+- Adicionada pré-validação de tamanho compactado, quantidade de entradas, tamanho individual e tamanho total declarado de ZIPs antes da extração dos conteúdos.
+- Adicionada verificação estimada de quota do navegador antes de importações de ZIP, pasta e HTML, quando a API está disponível.
+- Adicionada análise heurística de tecnologias, contagem de tipos de arquivo e leitura de scripts do package.json raiz após a importação.
+- Reforçada validação de restauração de backup: formato, limites, IDs e caminhos do manifesto.
+- Atualizado cache do service worker de v8 para v9; identidade, manifesto, ícones e esquema IndexedDB preservados.
