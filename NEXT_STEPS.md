@@ -174,3 +174,5 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 7. Fazer testes de estresse em iOS/WebKit para limite de memória, ZIP grande, cancelamento, falta de quota, retomada e preservação do IndexedDB.
 
 Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e os testes de pressão de memória.
+
+- A busca por caminho/nome já foi adicionada; ainda falta indexação incremental do conteúdo textual dos arquivos e testes de desempenho em projetos grandes.
