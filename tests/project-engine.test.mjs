@@ -7,7 +7,7 @@ test("normaliza caminhos relativos sem permitir traversal", () => {
   assert.equal(normalizePath("./src/index.html"), "src/index.html");
   assert.equal(normalizePath("../secret.txt"), null);
   assert.equal(normalizePath("/etc/passwd"), null);
-  assert.equal(normalizePath("C:\\secret.txt"), null);
+  assert.equal(normalizePath("C:\secret.txt"), null);
 });
 
 test("identifica stack Vite/React e scripts de build", () => {
@@ -111,7 +111,7 @@ import vm from "node:vm";
 
 test("shell de importação compila e não mantém diagnóstico de viewport", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const inline = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+  const inline = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1]).filter(source => source.trim());
   assert.ok(inline.length > 0, "script principal encontrado");
   for (const source of inline) assert.doesNotThrow(() => new vm.Script(source));
@@ -122,7 +122,7 @@ test("shell de importação compila e não mantém diagnóstico de viewport", ()
 test("fluxo comum usa a importação revisada e evita render intermediário", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /P\.projectId=r;P\.file=null;P\.draft=null;P\.dirty=!1/);
-  assert.match(html, /P\.quiet=!0[\\s\\S]*?ct\.dispatch/);
+  assert.match(html, /P\.quiet=!0[\s\S]*?ct\.dispatch/);
   assert.match(html, /engine\.reviewImport\(\{name:i,report\}\)/);
   assert.match(html, /window\.IosHtmlBridge\.importProject\(i,t,selected\.primary\)/);
   assert.match(html, /window\.IosHtmlAdvanced\?\.importZip/);
