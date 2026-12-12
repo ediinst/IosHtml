@@ -61,3 +61,6 @@
 - [ ] Avaliar hospedagem local das bibliotecas para remover dependência de CDN.
 
 Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fallback legado permanece disponível offline.
+
+- [x] Sandpack solicita consentimento antes de transferir código e filtra arquivos de segredo; Vite/Nodebox em Safari iOS exige confirmação adicional.
+- [ ] Validar runtime Sandpack real no iPhone; suporte iOS para templates Vite permanece beta.
