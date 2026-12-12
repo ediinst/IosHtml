@@ -136,3 +136,5 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Não criar projeto antes da extração, análise e aceite; cancelamento não pode deixar projeto parcial.
 - Não reintroduzir diagnósticos de viewport nem a árvore `pwa-diagnostic/`.
 - Alterações no pipeline exigem testes de scanner, normalização de pasta, compilação dos scripts inline, fluxo de importação e ZIP progressivo.
+
+- A busca do explorador deve atualizar somente a árvore de arquivos; não substituir o campo de busca a cada tecla nem provocar perda de foco.
