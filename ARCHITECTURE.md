@@ -61,3 +61,6 @@ Limites GitHub: árvore até 5.000 entradas, blob 3 MiB por requisição e 40 Mi
 
 ### GitHub OAuth security details
 O fluxo usa state assinado por HMAC e PKCE S256 (verifier aleatório mantido em cookie HttpOnly), além de troca server-side do code. Solicita `offline_access`, cifra access/refresh tokens com AES-256-GCM e renova user tokens expiráveis antes do vencimento. O botão Desconectar tenta revogar a autorização GitHub e sempre limpa a sessão local.
+
+
+Sandpack filtra segredos e arquivos de configuração sensíveis antes de enviar código ao bundler externo CodeSandbox; solicita consentimento na primeira execução, limita a 500 arquivos/5 MB de texto e mantém o preview local. Vite/Nodebox em Safari iOS é beta e requer confirmação explícita.
