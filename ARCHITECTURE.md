@@ -116,3 +116,10 @@ O shell de produção ainda usa `viewport-fit=cover` e safe areas CSS. Existe um
 - Histórico: versão anterior usava `black-translucent`; alteração para `default` registrada no commit `ecb687a0602caa67ce85da3a433ace5636d683e9`.
 - `pwa-diagnostic/inspect.js` estima o hit-test superior central e a elegibilidade do ancestral fixed/sticky; não acessa render tree nem compositor nativo.
 - `pwa-diagnostic/no-meta/` tem manifesto/escopo independentes e não declara meta de status bar; serve para uma instalação PWA de teste sem tocar no armazenamento do shell principal.
+
+
+## Status bar iOS/PWA — shell v20
+- O documento principal não declara mais `apple-mobile-web-app-status-bar-style`; não há valor substituto explícito.
+- O service worker usa o cache `ioshtml-shell-v20` para invalidar o shell anterior.
+- A correção não modifica o viewport (`viewport-fit=cover`), geometria do shell, CSS do cabeçalho, safe areas, manifesto, persistência ou módulos funcionais.
+- O iOS pode manter metadados associados ao ícone instalado anteriormente; a mudança no HTML não prova atualização desse estado. Migração exige backup validado e novo teste físico.
