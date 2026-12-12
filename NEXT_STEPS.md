@@ -103,3 +103,11 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 5. Se `auto` resolver a faixa, adaptar o shell principal para a geometria observada e validar teclado, rotação, preview fullscreen e safe areas antes de publicar produção. Se não resolver, inspecionar a pintura nativa/status bar e o hit-test do topo sem alterar o shell por tentativa.
 6. Não desinstalar o IosHtml principal, não limpar dados e não apagar IndexedDB. Os apps de diagnóstico são isolados e não contêm projetos do usuário.
 
+
+
+## Diagnóstico final do topo iOS
+1. Abrir `/pwa-diagnostic/no-meta/` no Safari do mesmo iPhone e conferir o relatório de candidato/hit-test.
+2. Adicionar essa rota como um PWA de teste separado (Open as Web App); não remover o IosHtml principal.
+3. Comparar a faixa superior do PWA principal e do PWA sem meta de status bar, no mesmo aparelho, sem alterar acessibilidade entre os testes.
+4. Se o teste sem meta ficar nítido e o principal continuar desfocado, a hipótese de metadado antigo capturado na instalação ganha forte suporte; só então planejar migração segura, preservando/exportando os projetos antes de qualquer ação de reinstalação.
+5. Se ambos desfocarem, coletar o relatório completo e screenshot; avançar para Web Inspector/render tree e inspeção do estado standalone do iOS. Não alterar CSS de produção sem essa evidência.
