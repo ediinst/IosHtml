@@ -278,22 +278,15 @@ button{min-height:44px;padding:10px 16px;font:inherit}
 }async function ua(t){for(let e of t){let i=Er();ct.dispatch({type:"project/import",id:i,name:e.name,files:e.files,entry:e.entry}),e.favorite&&ct.dispatch({type:"project/favorite",id:i,value:!0})}ht(t.length+" projeto(s) restaurado(s) do backup.")}async function ca(t){if(t.size>Yr.maxTotalBytes)throw new Error("Arquivo ZIP acima do limite de 200 MB. Importação cancelada antes da leitura.");let i=await be.default.loadAsync(t),r=0,e=0;for(let[n,u]of Object.entries(i.files)){if(u.dir)continue;let f=u._data?.uncompressedSize??0;r++;if(r>Yr.maxEntries)throw new Error("ZIP excede o limite de "+Yr.maxEntries+" arquivos.");if(f>Yr.maxFileBytes)throw new Error("ZIP contém arquivo acima de 50 MB: "+n);e+=f;if(e>Yr.maxTotalBytes)throw new Error("ZIP excede o limite total de 200 MB após extração.")}await qi(e,"extração do ZIP");let a=await yr(be.default,i);if(a){let n=Object.values(a).reduce((u,f)=>u+Object.keys(f.files||{}).length,0);if(n>Yr.maxEntries)throw new Error("Backup excede o limite de "+Yr.maxEntries+" arquivos.");return ua(a)}let s=Ve(i.files),o={};for(let n of s.accepted){let u=i.file(n.key);u&&(o[n.path]=await oa(n.path,u))}await ye(o,s,t.name.replace(/\.zip$/i,"")||"Projeto ZIP")}
 async function la(t){if(t.size>Yr.maxFileBytes)throw new Error("HTML acima do limite de 50 MB.");await qi(t.size,"importação HTML");let e=await t.text(),i=Dt(t.name),r=i.ok&&/\.html?$/i.test(i.path)?i.path:"index.html",s={[r]:{content:e,encoding:"utf8"}};await ye(s,{accepted:[{path:r}],rejected:[],warnings:[],totalBytes:t.size},ai(e,t.name.replace(/\.html?$/i,"")))}
 async function ha(t){
- const files={},source=new Map(),seen=new Set();
- for(const file of t){
-  const relative=typeof file.webkitRelativePath==="string"&&file.webkitRelativePath?file.webkitRelativePath:file.name;
-  const parts=relative.split("/").filter(Boolean);
-  const path=parts.length>1?parts.slice(1).join("/"):parts[0];
-  if(!path)continue;
-  const safe=Dt(path);if(!safe.ok)throw new Error("Caminho inválido na pasta: "+relative+" ("+safe.reason+")");
-  const key=safe.path.toLowerCase();if(seen.has(key))throw new Error("Arquivos duplicados na pasta: "+safe.path);seen.add(key);
-  files[safe.path]={dir:false,_data:{uncompressedSize:file.size}};source.set(safe.path,file);
- }
- const report=Ve(files);
+ const engine=await import("./modules/project-engine.js");
+ const normalized=engine.normalizeFolderFiles(t);
+ if(normalized.rejected.length)throw new Error(normalized.rejected.slice(0,5).map(x=>x.name+": "+x.reason).join("\n"));
+ const report=Ve(normalized.files);
  if(report.warnings.some(x=>x.includes("limite total")))throw new Error("Pasta excede o limite total de 200 MB.");
  await qi(report.totalBytes,"importação da pasta");
  const content={};
  for(const item of report.accepted){
-  const file=source.get(item.path);if(!file)continue;
+  const file=normalized.sources.get(item.path);if(!file)continue;
   content[item.path]=isTextPath(item.path)?{content:await file.text(),encoding:"utf8"}:{content:fa(new Uint8Array(await file.arrayBuffer())),encoding:"base64"};
  }
  const name=t[0]?.webkitRelativePath?.split("/")[0]||"Pasta";
