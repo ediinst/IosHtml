@@ -10,7 +10,7 @@ Aplicativo web/PWA de edição e inspeção de projetos HTML, direcionado a disp
 - Service worker: `sw.js`
 
 ## Recursos existentes
-- Importação por URL (sujeita a CORS, limite de 5 MB e timeout de 12 s).
+- Importação por URL (HTML, leitura progressiva, limite de 5 MB, CORS e timeout de 12 s).
 - Importação de arquivos HTML/HTM, ZIP via JSZip, pastas via `webkitdirectory` e código colado.
 - Persistência em IndexedDB, com fallback em memória.
 - Backup completo pela área Salvos → Backup → Exportar backup completo.
@@ -41,3 +41,6 @@ Não remova o PWA instalado nem limpe dados do Safari para solucionar problemas 
 - Restauração de backup valida formato, limites, identificadores e caminhos declarados no manifesto.
 
 A análise de tecnologia é heurística: detectar uma dependência ou script não significa que o runtime correspondente esteja disponível. Projetos React/Vite/Next e backends podem exigir instalação de dependências, build ou servidor externo. A consulta de quota é uma estimativa do navegador, não uma garantia de espaço futuro. O armazenamento permanece no esquema atual do IndexedDB; migração para armazenamento por arquivo/Blob ainda não foi executada.
+
+- Importação por URL agora lê o corpo da resposta progressivamente e interrompe a leitura ao atingir 5 MB; continua limitada a HTML e sujeita a CORS/timeout.
+- Conversão binária para Base64 usa blocos para reduzir o custo de concatenação de strings grandes.
