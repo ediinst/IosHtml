@@ -71,3 +71,15 @@ Sandpack filtra segredos e arquivos de configuração sensíveis antes de enviar
 - CodeMirror usa escala tipográfica de 15 px e --panel definido para gutters.
 - #fs, #pv e #back não tiveram comportamento, sandbox ou estrutura alterados.
 - Service worker atualizado para ioshtml-shell-v14; manifesto, ícones e IndexedDB permanecem intactos.
+
+
+## Shell e home — v15
+- CSS principal consolidado em um único bloco de estilo no head.
+- #app usa posicionamento fixo com limites de inset e layout flex; main é a região rolável e nav.tabs permanece no fluxo flexível inferior.
+- Em standalone/fullscreen, o bottom do shell compensa env(safe-area-inset-bottom) sem atribuir simultaneamente uma altura rígida 100vh/100dvh.
+- nav.tabs mantém seu próprio padding inferior seguro; a composição do shell e do dock deve ser validada em iOS real.
+- Gs() organiza Novo projeto, quatro ações de entrada, slot [data-advanced-slot], disclosures de URL/colagem, pesquisa, favoritos e projetos recentes.
+- advanced-workspace.js monta o botão ZIP avançado no slot dedicado após a renderização da home.
+- data-action=paste abre #pasteDetails e foca #pasteArea; pasteCreate e importUrl continuam usando os handlers existentes.
+- Nenhuma alteração no esquema de persistência, nos dados ou no sandbox de preview.
+- Service worker: ioshtml-shell-v15.
