@@ -170,3 +170,5 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - O painel e os experimentos de diagnóstico de viewport foram removidos; o cache do PWA foi atualizado para v23.
 
 **Limitações atuais:** o preview `srcdoc` continua não sendo um servidor de desenvolvimento. Imports de módulos complexos, builds/frameworks, backend, CORS e APIs externas podem exigir um runtime específico. A persistência principal ainda mantém conteúdo binário em Base64 no estado legado; o adaptador Dexie existente grava Blob, mas converte na fronteira com o estado da aplicação.
+
+- O explorador de arquivos também ganhou busca incremental por nome e caminho, sem reconstruir a tela inteira a cada tecla.
