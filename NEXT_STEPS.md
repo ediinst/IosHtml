@@ -18,3 +18,5 @@
 6. Validar no iPhone instalado: importação, progresso/responsividade, persistência após fechar/abrir e backup restaurável.
 7. Próximas etapas ainda não implementadas: armazenamento por arquivo/Blob com migração segura; processamento streaming e cancelável; resolver completo de assets/srcset/@import/módulos; importação GitHub; adaptadores de build/runtime; busca e indexação; histórico/versionamento.
 8. Não desinstalar o PWA nem limpar IndexedDB para validar. Antes de qualquer migração de armazenamento, exportar e validar backup completo.
+
+- Adicionar teste de URL com corpo abaixo do limite, Content-Length acima do limite, corpo sem Content-Length que ultrapassa 5 MB, resposta interrompida e erro CORS.
