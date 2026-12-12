@@ -59,3 +59,7 @@ A análise de tecnologia é heurística: detectar uma dependência ou script nã
 Criar GitHub App com Contents: Read-only e Metadata: Read-only; instalar nos repositórios desejados; callback `https://edin-ioshtml.vercel.app/api/github/callback`. Definir `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `GITHUB_APP_CALLBACK_URL` e `GITHUB_SESSION_SECRET` (32+ caracteres aleatórios) nas variáveis de ambiente do projeto. Não colocar segredos no HTML ou no Git.
 
 zip.js, Dexie, CodeMirror e Sandpack são carregados sob demanda de esm.sh e exigem rede na primeira carga. O shell e os fluxos antigos permanecem disponíveis offline.
+
+
+### Sandpack — segurança e compatibilidade
+A execução Sandpack envia arquivos de código selecionados ao serviço CodeSandbox. Antes da primeira execução, o usuário confirma o envio. O adaptador exclui .env, credenciais, chaves, package.json, lockfiles e diretórios privados; transfere no máximo 500 arquivos e 5 MB de texto. Projetos Vite usam Nodebox e o suporte Safari/iOS é beta, por isso o PWA pede confirmação adicional. O preview HTML local continua como fallback.
