@@ -44,3 +44,5 @@ As quatro variantes de `pwa-diagnostic/` possuem manifestos próprios. Não comp
 - Preview atual não é runtime de build: imports de módulos, dependências npm, backend e scripts de build não são executados automaticamente.
 
 - URL: leitura progressiva do corpo da resposta, limite de 5 MB aplicado durante o consumo, timeout de 12 segundos e dependência de CORS; o fluxo continua importando somente o HTML retornado, sem baixar o site completo.
+
+- A classificação textual contempla também pré-processadores CSS, MDX e arquivos de configuração comuns/dotfiles; a extensão não reconhecida continua sendo tratada como binária por segurança.
