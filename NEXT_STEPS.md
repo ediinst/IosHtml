@@ -41,3 +41,14 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 3. Testar Sandpack com projetos React/Vue/Angular e documentar incompatibilidades.
 4. Avaliar empacotamento local de dependências para operação avançada offline.
 5. Testar filtros de segredos e consentimento Sandpack; avaliar Safari iOS/Nodebox beta sem comprometer Preview HTML.
+
+
+## Validação visual v14 no iPhone
+1. Abrir o PWA instalado com internet, aguardar a atualização do shell v14, fechar e reabrir normalmente. Não desinstalar nem limpar dados.
+2. Conferir a faixa superior e a área da Dynamic Island em tema claro e escuro; confirmar cabeçalho opaco, sem névoa/blur ou conteúdo encoberto.
+3. Conferir o dock inferior, safe area inferior, cinco abas, indicador ativo e toque em cada área.
+4. Abrir teclado nos campos e no editor; verificar se conteúdo, cabeçalho e dock não se sobrepõem nem ficam inacessíveis.
+5. Testar CodeMirror e fallback: escala tipográfica, gutter, seleção, cursor, rolagem e autosave.
+6. Abrir Preview e confirmar tela cheia, sem cabeçalho/abas, com apenas o botão de retorno discreto e funcional.
+7. Regressão funcional: novo projeto, abrir arquivos, importar HTML/ZIP/pasta, exportar backup e restaurar em ambiente de teste.
+8. Registrar separadamente resultado de inspeção estática, publicação Vercel e teste visual no iPhone. Não declarar o último concluído sem evidência no dispositivo.
