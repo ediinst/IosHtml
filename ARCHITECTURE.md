@@ -83,3 +83,11 @@ Sandpack filtra segredos e arquivos de configuração sensíveis antes de enviar
 - data-action=paste abre #pasteDetails e foca #pasteArea; pasteCreate e importUrl continuam usando os handlers existentes.
 - Nenhuma alteração no esquema de persistência, nos dados ou no sandbox de preview.
 - Service worker: ioshtml-shell-v15.
+
+## Sistema visual Native Minimal v16
+- Tokens semânticos definem superfícies planas, texto, divisórias, painel de entrada, acento azul e cores de estado; existe variante dark por media query.
+- Cartões funcionam como agrupadores sem elevação; listas usam divisórias discretas; controles usam contornos finos e raios menores.
+- Ações da Home são uma lista vertical; URL/colagem permanecem em disclosure e ZIP avançado em [data-advanced-slot].
+- Navegação mantém cinco colunas, safe-area inferior/laterais e estado ativo com acento/traço superior.
+- Editor, CodeMirror, Sandpack e Preview mantêm estrutura funcional, com contornos discretos.
+- Service worker: ioshtml-shell-v16.
