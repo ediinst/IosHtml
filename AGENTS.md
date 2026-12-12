@@ -73,3 +73,7 @@
 - Não estender #app abaixo do viewport com bottom negativo em standalone/fullscreen.
 - #app deve respeitar inset:0. A safe area inferior deve ser aplicada uma única vez no padding inferior de nav.tabs.
 - Antes de qualquer ajuste de dock, comparar screen, innerHeight, visualViewport, env(safe-area-inset-bottom) e bounding boxes no PWA real.
+
+## Regra de alteração do viewport iOS/PWA
+Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o shell, consultar os registros WebKit relacionados e comparar a rota isolada `/pwa-diagnostic/auto/` com `/pwa-diagnostic/default/` no mesmo iPhone. Não inferir o comportamento físico a partir de `screen.height` ou de simulação desktop. Não publicar mudança no shell de produção sem medição real do PWA instalado, incluindo cabeçalho, dock e safe area inferior. Preservar IndexedDB e o PWA instalado.
+
