@@ -111,3 +111,11 @@ A conexão/importação GitHub foi retirada da interface e do módulo cliente. A
 ## Diagnóstico iOS PWA — comparação viewport `cover` × padrão
 Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `viewport-fit=cover`, para comparar no iPhone com `/pwa-diagnostic/default/` (que mantém `cover`). A rota de teste não compartilha armazenamento com o aplicativo e o service worker ignora `/pwa-diagnostic/`. Não alterar a metatag de produção até validar a variante instalada no iOS real: ao omitir `cover`, os valores `env(safe-area-inset-*)` podem mudar e exigem recalcular manualmente o espaço do cabeçalho e do dock.
 
+
+
+## Diagnóstico WebKit da faixa superior (2026-12-12)
+- `pwa-diagnostic/inspect.js` executa uma estimativa do hit-test superior central e dos critérios públicos `fixedContainerEdges` do WebKit (posição fixed/sticky, largura mínima de 90%, altura, visibilidade e fundo).
+- O verificador é adaptado do projeto MIT https://github.com/rexdotsh/ios-pwa-top-blur; atribuição e licença estão em `pwa-diagnostic/ios-top-edge-check-LICENSE.txt`.
+- A rota `/pwa-diagnostic/no-meta/` não declara `apple-mobile-web-app-status-bar-style`; pode ser instalada como PWA de teste separado, sem remover nem substituir o IosHtml principal. Ela ajuda a comparar o estado de instalação sem apagar dados do app principal.
+- O diagnóstico DOM não lê o estilo de status bar capturado pelo iOS na instalação, o render tree nativo nem o compositor; resultado `candidate` é estimativa, não prova de remoção do blur.
+- Histórico Git confirma que versões antigas do IosHtml serviam `black-translucent` e depois mudaram para `default` no commit `ecb687a0602caa67ce85da3a433ace5636d683e9`. Um ícone instalado na versão antiga pode continuar usando configuração de instalação anterior; confirmar por comparação com o PWA de teste recém-instalado, sem desinstalar o app principal.
