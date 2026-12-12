@@ -11,7 +11,7 @@
     if (!el) return "(nenhum)";
     let s = el.tagName.toLowerCase();
     if (el.id) s += "#" + el.id;
-    if (typeof el.className === "string" && el.className.trim()) s += "." + el.className.trim().split(/\\s+/).join(".");
+    if (typeof el.className === "string" && el.className.trim()) s += "." + el.className.trim().split(/\s+/).join(".");
     return s;
   };
   const inspect = () => {
@@ -64,7 +64,7 @@
     lines.push("");
     lines.push("RESULTADO ESTIMADO: " + (candidate ? describe(candidate) + " parece atender às regras básicas de largura/posição/cor." : "nenhum candidato básico encontrado; o desfoque pode permanecer."));
     lines.push("Limite: esta checagem não acessa o render tree interno nem o estado do shell iOS; não substitui inspeção Web Inspector.");
-    out.textContent = lines.join("\\n");
+    out.textContent = lines.join("\n");
   };
   inspect();
   addEventListener("resize", inspect);
