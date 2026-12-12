@@ -146,3 +146,25 @@ No iPhone em portrait, o viewport útil medido é 430 × 873 px. O shell medido 
 - Execução: `node --experimental-default-type=module --test tests/project-engine.test.mjs`.
 - Resultado no commit `4210f556cab8da39c93413e774e45112fe66840a`: 7 testes aprovados, 0 falhas, 0 ignorados.
 - Cobertura: normalização/traversal de caminhos, identificação Vite/React e scripts, referência ausente em HTML, classificação de assets, arquivos sensíveis, colisões de caminhos e `package.json` inválido.
+
+## Pipeline de importação — atualização 12/12/2026
+
+Fluxos HTML e pasta:
+1. Leitura/normalização sem persistência.
+2. Análise pelo `project-engine`.
+3. Revisão e aceite explícito.
+4. `IosHtmlBridge.importProject` → `Br`.
+5. Estado de navegação atualizado antes dos dispatches; `P.quiet` evita render intermediário; um único `wt()` após a transação.
+
+ZIP comum:
+- Reutiliza `IosHtmlAdvanced.importZip` e o leitor `zip.js`.
+- Verifica contagem, caminhos, colisões, tamanho individual e tamanho total.
+- Extrai com progresso; cancelamento ocorre antes da chamada de revisão/criação.
+- ZIP de backup `ioshtml-backup-*.zip` mantém o caminho legado para restauração de múltiplos projetos.
+
+Resolução de recursos no preview:
+- Reescrita local de `src`, `poster`, `srcset`, CSS `url()` e `@import`.
+- Recursos binários são convertidos em data URLs no documento `srcdoc`.
+- Não é um servidor de módulos: imports de módulos, resolução completa de dependências e builds continuam limitados.
+
+Diagnóstico de viewport e páginas experimentais foram removidos. O service worker agora usa `ioshtml-shell-v23`.
