@@ -4,9 +4,9 @@
 - Aplicativo principal: index.html; PWA instalado preservado.
 - Repositório: https://github.com/ediinst/IosHtml, branch main.
 - Produção: https://edin-ioshtml.vercel.app.
-- Último deployment de produção: dpl_Bqp8LNDLLaLZLL4anXrDmxCfX5yn, estado READY.
+- Último deployment de produção: atualizar após publicação desta alteração.
 - Árvore do deployment: 15/15 arquivos, sem truncamento.
-- Service worker: cache ioshtml-shell-v11.
+- Service worker: cache ioshtml-shell-v13 (remoção da integração GitHub da interface).
 - Manifesto, identidade, ícones, rotas de diagnóstico e esquema IndexedDB preservados.
 - Correção anterior do cabeçalho fixo opaco permanece aplicada; validação visual no iPhone continua pendente.
 
@@ -53,10 +53,10 @@
 - [x] Dexie com migração explícita, verificação de conteúdo e rollback via IndexedDB legado sincronizado.
 - [x] CodeMirror lazy-loaded com fallback textarea.
 - [x] Sandpack lazy-loaded para React/Vue/Angular, preview HTML preservado.
-- [x] GitHub SVG e API OAuth/repos/branches/tree/blob/logout somente leitura.
-- [x] Service worker v12 ignora rotas API.
-- [ ] Criar GitHub App e cadastrar variáveis secretas no Vercel — ação do proprietário.
-- [ ] Testar login real, repositórios privados e revogação — depende da configuração do App.
+- [x] Integração GitHub retirada da interface e do módulo cliente.
+- [x] API OAuth preservada isoladamente em `api/github/[action].js`; não é requisito de uso.
+- [x] Service worker v13 atualiza o shell e continua ignorando rotas API.
+- [ ] GitHub permanece desativado até decisão futura.
 - [ ] Testar iPhone/iOS PWA, teclado, quota, ZIPs grandes e Sandpack.
 - [ ] Avaliar hospedagem local das bibliotecas para remover dependência de CDN.
 
