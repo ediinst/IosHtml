@@ -4,7 +4,7 @@
 - Aplicativo principal: index.html; PWA instalado preservado.
 - Repositório: https://github.com/ediinst/IosHtml, branch main.
 - Produção: https://edin-ioshtml.vercel.app.
-- Último deployment de produção: atualizar após publicação desta alteração.
+- Último deployment de produção: dpl_Hbm7qVnsA8tLkNHLWLRcAEBH8uzc, estado READY (commit `af014ab343ec6261f1be48f00d8d9cf6772e03c0`).
 - Árvore do deployment: 15/15 arquivos, sem truncamento.
 - Service worker: cache ioshtml-shell-v13 (remoção da integração GitHub da interface).
 - Manifesto, identidade, ícones, rotas de diagnóstico e esquema IndexedDB preservados.
