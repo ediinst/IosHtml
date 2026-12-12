@@ -2,7 +2,7 @@
 
 ## Validação imediata no iPhone
 1. Abrir o PWA instalado com internet e aguardar atualização; fechar e reabrir normalmente. Não desinstalar nem limpar dados.
-2. Confirmar que a versão atual do shell é v10 por meio do comportamento/diagnóstico disponível.
+2. Confirmar que a versão atual do shell é v14 por meio do comportamento/diagnóstico disponível.
 3. Importar um projeto de teste contendo HTML, CSS, JS, TSX, JSX, SVG, imagens e fontes; verificar se arquivos de código aparecem como texto.
 4. Importar um ZIP de teste e uma pasta equivalente; conferir caminhos, contagem e ponto de entrada.
 5. Criar um projeto de teste, exportar backup completo, importar em uma instalação/sessão de teste e comparar nomes, caminhos, conteúdo e quantidade. Não usar dados de produção como cobaia.
