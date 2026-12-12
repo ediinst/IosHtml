@@ -52,3 +52,16 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 6. Abrir Preview e confirmar tela cheia, sem cabeçalho/abas, com apenas o botão de retorno discreto e funcional.
 7. Regressão funcional: novo projeto, abrir arquivos, importar HTML/ZIP/pasta, exportar backup e restaurar em ambiente de teste.
 8. Registrar separadamente resultado de inspeção estática, publicação Vercel e teste visual no iPhone. Não declarar o último concluído sem evidência no dispositivo.
+
+
+## Validação v15 no iPhone
+1. Abrir o PWA com internet, aguardar atualização v15, fechar completamente e reabrir; não desinstalar nem limpar dados.
+2. Conferir se o dock chega ao fim físico da tela e se não existe faixa vazia abaixo dele.
+3. Conferir se os ícones e rótulos das cinco abas ficam acima do indicador de início e se a área segura inferior continua limpa.
+4. Testar orientação vertical, rolagem longa e teclado aberto em URL e editor; confirmar que o shell não cobre o conteúdo.
+5. Na home, testar Novo projeto, ZIP comum, HTML, pasta e ZIP avançado. Confirmar que o ZIP avançado aparece fora da grade principal.
+6. Tocar em Colar código: o disclosure deve abrir e o cursor deve ir para #pasteArea; criar um projeto de teste e verificar o conteúdo.
+7. Abrir Importar de URL, validar o campo e testar URL com CORS permitido/negado.
+8. Verificar pesquisa, favoritos, projetos recentes e Preview fullscreen com o botão de retorno.
+9. Confirmar dados e backups existentes sem migração, exclusão ou limpeza.
+10. Enviar captura de tela após a atualização para validar o posicionamento real; a análise estática não substitui o teste no dispositivo.
