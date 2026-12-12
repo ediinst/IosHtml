@@ -53,13 +53,14 @@ A análise de tecnologia é heurística: detectar uma dependência ou script nã
 - Dexie.js 4.4.7: tabelas por projeto/arquivo, Blob para binários, migração explícita com comparação integral de conteúdo e IndexedDB antigo sincronizado para rollback. A migração duplica temporariamente os dados e exige backup validado pelo usuário.
 - CodeMirror 6.0.2: editor aprimorado sob demanda; textarea atual permanece como fallback offline e para arquivos acima de 1 MB.
 - Sandpack 2.20.0: runtime no navegador para projetos React, Vue e Angular compatíveis. Não substitui runtime Node/backend nem o preview HTML atual.
-- GitHub App OAuth: sessão criptografada em cookie HttpOnly/Secure, state assinado, token exclusivamente no servidor, refresh automático de user tokens expiráveis e revogação ao desconectar; permissões somente leitura. Limites GitHub: 5.000 entradas, 3 MB por blob e 40 MB por importação no cliente.
-
-### Configuração GitHub no Vercel
-Criar GitHub App com Contents: Read-only e Metadata: Read-only; instalar nos repositórios desejados; callback `https://edin-ioshtml.vercel.app/api/github/callback`. Definir `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `GITHUB_APP_CALLBACK_URL` e `GITHUB_SESSION_SECRET` (32+ caracteres aleatórios) nas variáveis de ambiente do projeto. Não colocar segredos no HTML ou no Git.
+- Integração GitHub: mantida fora da interface e do fluxo principal. A API serverless em `api/github/[action].js` permanece isolada para eventual ativação futura; o IosHtml não exige GitHub App nem variáveis GitHub para funcionar.
 
 zip.js, Dexie, CodeMirror e Sandpack são carregados sob demanda de esm.sh e exigem rede na primeira carga. O shell e os fluxos antigos permanecem disponíveis offline.
 
 
 ### Sandpack — segurança e compatibilidade
 A execução Sandpack envia arquivos de código selecionados ao serviço CodeSandbox. Antes da primeira execução, o usuário confirma o envio. O adaptador exclui .env, credenciais, chaves, package.json, lockfiles e diretórios privados; transfere no máximo 500 arquivos e 5 MB de texto. Projetos Vite usam Nodebox e o suporte Safari/iOS é beta, por isso o PWA pede confirmação adicional. O preview HTML local continua como fallback.
+
+
+### Integração GitHub (fora do escopo ativo)
+A conexão/importação GitHub foi retirada da interface e do módulo cliente. A API serverless `api/github/[action].js` foi preservada isoladamente, sem chamadas pelo aplicativo. Não configure GitHub App nem variáveis de ambiente para usar os recursos atuais.
