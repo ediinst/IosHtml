@@ -51,3 +51,11 @@
 - O módulo advanced-workspace deve inserir ZIP avançado no slot dedicado; não anexar botões diretamente ao pai da grade.
 - A ação data-action=paste deve abrir #pasteDetails e focar #pasteArea. Preservar pasteCreate e importUrl.
 - Não alterar o modelo de dados, IndexedDB, contratos de importação, preview ou navegação ao trabalhar no CSS.
+
+## Native Minimal v16
+- A linguagem visual padrão é Native Minimal: fundo neutro, superfícies planas, sem sombras decorativas, sem gradientes em botões, divisórias discretas e acento azul seletivo.
+- Não reintroduzir cartões arredondados em todas as seções nem grades de ações com grandes botões. A Home usa uma lista vertical de ações compactas; recursos URL e colagem continuam recolhidos.
+- A navegação inferior conserva cinco abas, alvos de toque, safe-area e indicador ativo por cor/traço superior.
+- Tema escuro permanece funcional via tokens CSS. Manter contraste e foco visível.
+- Não alterar persistência, importadores, Sandpack, CodeMirror, preview ou fluxos de projeto ao ajustar estilos.
+- Cache atual do shell: ioshtml-shell-v16.
