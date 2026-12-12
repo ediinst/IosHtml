@@ -14,6 +14,7 @@
 html,body{margin:0;width:100%;height:100%;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,"Helvetica Neue",sans-serif;overflow:hidden}
 html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
 body{min-height:100dvh}
+#app{position:fixed;inset:0;width:100%;height:100%;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
 /* iOS standalone PWA: viewport-fit=cover + black-translucent can
    resolve percentage/dynamic viewport heights short of the physical screen.
    Use the large viewport only in installed/fullscreen mode. */
@@ -21,7 +22,6 @@ body{min-height:100dvh}
   html,body{height:100vh;min-height:100vh}
   #app{height:100vh;min-height:100vh}
 }
-#app{position:fixed;inset:0;width:100%;height:100%;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
 header.top{flex:0 0 auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
 header.top h1{margin:0;font-size:22px;font-weight:700}
 main{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px 24px}
