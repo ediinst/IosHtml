@@ -83,3 +83,12 @@ A conexão/importação GitHub foi retirada da interface e do módulo cliente. A
 - O botão Colar código agora abre a área de colagem e posiciona o foco no campo. O campo não ocupa mais a tela inicial por padrão.
 - O módulo avançado injeta ZIP avançado em [data-advanced-slot], sem acrescentar um sexto botão dentro da grade de duas colunas.
 - Cache PWA: ioshtml-shell-v15.
+
+## Identidade visual Native Minimal — v16
+- Reformulação visual para uma linguagem nativa minimalista: superfícies planas, fundo neutro, tipografia hierárquica e acento azul reservado às ações/seleção.
+- Cartões genéricos foram achatados em seções; removidos sombras decorativas, bordas arredondadas excessivas e gradientes do CTA.
+- A Home usa lista vertical compacta para as ações de entrada, com separadores discretos; URL e colagem permanecem sob demanda.
+- Navegação inferior mantém cinco abas, safe areas e estado ativo indicado por cor e traço superior.
+- Editor, CodeMirror, Sandpack e Preview mantêm contornos funcionais discretos; Preview fullscreen continua preservado.
+- Tema escuro continua suportado por tokens separados.
+- Cache PWA atualizado para ioshtml-shell-v16.
