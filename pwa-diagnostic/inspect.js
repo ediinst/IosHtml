@@ -46,7 +46,7 @@
       const bg = s.backgroundColor !== "rgba(0, 0, 0, 0)" && s.backgroundColor !== "transparent";
       const heightOK = r.height < vh * 1.05;
       const qualifies = fixed && wide && visible && bg && heightOK;
-      lines.push("  " + describe(el) + " | pos=" + s.position + " | largura=" + r.width.toFixed(1) + "/" + vw.toFixed(1) + " (" + Math.round(r.width/Math.max(1,vw)*100) + "%) | altura=" + r.height.toFixed(1) + " | bg=" + s.backgroundColor + " | opacity=" + s.opacity + " | backdrop=" + (s.backdropFilter || s.webkitBackdropFilter || "none") + " | " + (qualifies ? "CANDIDATO PROVÁVEL" : "não qualifica por esta checagem");
+      lines.push("  " + describe(el) + " | pos=" + s.position + " | largura=" + r.width.toFixed(1) + "/" + vw.toFixed(1) + " (" + Math.round(r.width/Math.max(1,vw)*100) + "%) | altura=" + r.height.toFixed(1) + " | bg=" + s.backgroundColor + " | opacity=" + s.opacity + " | backdrop=" + (s.backdropFilter || s.webkitBackdropFilter || "none") + " | " + (qualifies ? "CANDIDATO PROVÁVEL" : "não qualifica por esta checagem"));
       if (!candidate && qualifies) candidate = el;
       el = el.parentElement;
       depth++;
