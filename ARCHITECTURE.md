@@ -109,3 +109,10 @@ Sandpack filtra segredos e arquivos de configuração sensíveis antes de enviar
 ## Viewport iOS standalone — experimento cover/auto
 O shell de produção ainda usa `viewport-fit=cover` e safe areas CSS. Existe um teste isolado em `/pwa-diagnostic/auto/` que omite `viewport-fit`, comparável a `/pwa-diagnostic/default/` que usa `cover`. O teste mede a geometria do viewport e os insets retornados pelo WebKit. A remoção de `cover` pode fazer `env(safe-area-inset-top/bottom)` retornar zero; portanto, uma eventual migração precisa adaptar explicitamente o espaço do cabeçalho e do dock e ser validada no aparelho. O Service Worker ignora as rotas diagnósticas, mantendo-as fora do cache do shell principal.
 
+
+
+## Diagnóstico do efeito de faixa superior no iOS
+- A configuração de status bar no HTML (`apple-mobile-web-app-status-bar-style`) não permite ler o valor que o iOS pode ter associado ao ícone na instalação inicial.
+- Histórico: versão anterior usava `black-translucent`; alteração para `default` registrada no commit `ecb687a0602caa67ce85da3a433ace5636d683e9`.
+- `pwa-diagnostic/inspect.js` estima o hit-test superior central e a elegibilidade do ancestral fixed/sticky; não acessa render tree nem compositor nativo.
+- `pwa-diagnostic/no-meta/` tem manifesto/escopo independentes e não declara meta de status bar; serve para uma instalação PWA de teste sem tocar no armazenamento do shell principal.
