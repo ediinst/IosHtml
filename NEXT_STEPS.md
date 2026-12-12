@@ -31,3 +31,13 @@
 - Qualquer mudança de esquema deve preservar leitura do formato antigo e permitir rollback.
 
 - Incluir SCSS, SASS, LESS, MDX, .env, .gitignore, Dockerfile e Makefile no teste de classificação textual.
+
+
+## Próximas etapas — GitHub e runtime
+1. Criar GitHub App com Contents/Metadata read-only, callback e instalação nos repositórios desejados.
+2. Cadastrar as quatro variáveis GitHub no Vercel e publicar novo deployment.
+3. Testar OAuth real, sessão, logout, reautorização, repositórios privados, branches e limites de blobs.
+4. Exportar e validar backup antes de testar Dexie; verificar migração e rollback no iPhone.
+5. Testar CodeMirror com teclado iOS/IME, seleção, autocorreção, rolagem e autosave.
+6. Testar Sandpack com projetos React/Vue/Angular e documentar incompatibilidades.
+7. Avaliar empacotamento local de dependências para operação avançada offline.
