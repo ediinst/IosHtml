@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyzeProject, normalizePath } from "../modules/project-engine.js";
+import { analyzeProject, normalizePath, normalizeFolderFiles } from "../modules/project-engine.js";
 
 test("normaliza caminhos relativos sem permitir traversal", () => {
   assert.equal(normalizePath("src\\components\\App.jsx"), "src/components/App.jsx");
@@ -70,4 +70,38 @@ test("identifica package.json inválido sem descartar arquivos", () => {
   });
   assert.ok(report.issues.some(x => x.code === "package-json"));
   assert.equal(report.counts.files, 2);
+});
+
+
+test("detecta srcset, @import CSS e imports laterais de módulos", () => {
+  const report = analyzeProject({
+    "index.html": { encoding: "utf8", content: '<img srcset="./img/a.webp 1x, ./img/b.webp 2x"><link rel="stylesheet" href="./css/site.css">' },
+    "css/site.css": { encoding: "utf8", content: '@import url("../css/theme.css"); .hero{background:url("../img/a.webp")}' },
+    "js/main.js": { encoding: "utf8", content: 'import "./modules/start.js"; import App from "./App.js";' },
+    "img/a.webp": { encoding: "base64", content: "AAAA" },
+    "img/b.webp": { encoding: "base64", content: "AAAA" },
+    "css/theme.css": { encoding: "utf8", content: ":root{}" },
+    "img/other.webp": { encoding: "base64", content: "AAAA" },
+    "js/modules/start.js": { encoding: "utf8", content: "console.log('start')" },
+    "js/App.js": { encoding: "utf8", content: "export default {}" }
+  });
+  assert.equal(report.missingReferenceCount, 0);
+});
+
+test("normaliza pasta com raiz, aceita seleção sem webkitRelativePath e rejeita colisões", () => {
+  const a = { name: "index.html", size: 20, webkitRelativePath: "site/index.html" };
+  const b = { name: "app.js", size: 10, webkitRelativePath: "site/src/app.js" };
+  const c = { name: "style.css", size: 5 };
+  const d = { name: "APP.js", size: 10, webkitRelativePath: "site/src/APP.js" };
+  const result = normalizeFolderFiles([a,b,c,d]);
+  assert.deepEqual(Object.keys(result.files).sort(), ["index.html","src/app.js","style.css"]);
+  assert.equal(result.sources.get("index.html"), a);
+  assert.equal(result.sources.get("src/app.js"), b);
+  assert.equal(result.rejected.length, 1);
+});
+
+test("rejeita traversal vindo de caminho relativo de pasta", () => {
+  const result = normalizeFolderFiles([{ name: "bad.js", size: 1, webkitRelativePath: "site/../bad.js" }]);
+  assert.equal(Object.keys(result.files).length, 0);
+  assert.equal(result.rejected.length, 1);
 });
