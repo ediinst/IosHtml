@@ -18,3 +18,13 @@
 - Não declare que React/Vite/Next executam apenas por terem sido reconhecidos. Separe importação, análise, preview estático e build/runtime real.
 - Ao atualizar o shell PWA, incremente o cache versionado do service worker para que instalações existentes recebam o HTML novo; preserve manifesto, ícones e IndexedDB.
 - Importação remota deve aplicar limite de bytes durante a leitura do stream, não somente depois de materializar a resposta inteira; manter timeout e explicar que CORS continua sendo uma limitação externa.
+
+
+## Integrações avançadas e segurança
+- Nunca colocar tokens GitHub, client secrets ou chaves de sessão no frontend, Git ou service worker.
+- API GitHub em `api/github/[action].js`; manter Contents/Metadata somente leitura, validar sessão, state, parâmetros, branches e SHA.
+- Não aumentar limites sem revisar memória, resposta de Functions e quota IndexedDB iOS.
+- Dexie só ativa após confirmação de backup; transação e verificação de conteúdo obrigatórias. Manter IndexedDB legado sincronizado para rollback; não apagá-lo sem nova autorização.
+- Sandpack é opcional para React/Vue/Angular; preservar preview HTML e não prometer backend/Node completo.
+- Bibliotecas ESM são externas sob demanda; preservar fallback offline.
+- Service worker deve excluir rotas `/api/` do cache.
