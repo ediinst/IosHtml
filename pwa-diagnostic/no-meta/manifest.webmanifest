@@ -1,0 +1,11 @@
+{
+  "id": "/pwa-diagnostic/no-meta/",
+  "name": "Diagnóstico PWA — Sem Meta",
+  "short_name": "Teste Sem Meta",
+  "description": "Página isolada para diagnóstico visual do topo em PWA iOS.",
+  "start_url": "/pwa-diagnostic/no-meta/",
+  "scope": "/pwa-diagnostic/no-meta/",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827"
+}
