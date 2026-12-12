@@ -218,3 +218,13 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Preview `srcdoc` não equivale a Vite/Next/servidor real; ambientes de build/backend continuam limitados ao runtime disponível.
 
 - O explorador agora filtra nomes e caminhos incrementalmente no projeto aberto, sem renderizar novamente a tela inteira.
+
+## Validação e publicação — 12/12/2026
+
+- GitHub Actions: commit `e3881486f56647b93914d854743185222db5cc96`, execução `49038053284`, concluída com sucesso.
+- Testes: 15 aprovados, 0 falhas; sintaxe de `project-engine.js` e `advanced-workspace.js` verificada.
+- Vercel: deploy `dpl_8rWeaLE8HdWA5LoBvsoV8L5jCzze`, estado READY, target production, commit exato acima.
+- Alias oficial `edin-ioshtml.vercel.app` confirmado no novo deploy.
+- HTTP: raiz, `modules/project-engine.js`, `modules/advanced-workspace.js` e `sw.js` retornaram 200; rota experimental `/pwa-diagnostic/default/` retornou 404.
+- A raiz publicada contém a busca de arquivos e não contém o painel/ações de diagnóstico de viewport.
+- Não foi executado teste físico no iPhone. A exceção original ainda precisa de confirmação funcional nos fluxos reais após atualização do PWA.
