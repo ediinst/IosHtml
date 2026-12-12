@@ -20,7 +20,6 @@
 2. Implementar extração/processamento em lotes com progresso, cancelamento e liberação de buffers.
 3. Resolver CSS @import, srcset, fontes, mídia, imports JS relativos e dependências locais no preview.
 4. Criar adaptadores separados para preview estático, módulos, build e backends; não prometer build universal no iOS WebKit.
-5. Importar projetos GitHub com branch/commit, permissões e limites claros.
 6. Criar busca por arquivo/conteúdo, indexação, dependências e referências.
 7. Adicionar versões/histórico e recuperação granular.
 8. Executar testes de estresse e regressão no iPhone real.
@@ -33,13 +32,12 @@
 - Incluir SCSS, SASS, LESS, MDX, .env, .gitignore, Dockerfile e Makefile no teste de classificação textual.
 
 
-## Próximas etapas — GitHub e runtime
-1. Criar GitHub App com Contents/Metadata read-only, callback e instalação nos repositórios desejados.
-2. Cadastrar as quatro variáveis GitHub no Vercel e publicar novo deployment.
-3. Testar OAuth real, sessão, logout, reautorização, repositórios privados, branches e limites de blobs.
-4. Exportar e validar backup antes de testar Dexie; verificar migração e rollback no iPhone.
-5. Testar CodeMirror com teclado iOS/IME, seleção, autocorreção, rolagem e autosave.
-6. Testar Sandpack com projetos React/Vue/Angular e documentar incompatibilidades.
-7. Avaliar empacotamento local de dependências para operação avançada offline.
+## Integração GitHub (adiada)
+A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada, sem configuração obrigatória. Não criar GitHub App nem cadastrar secrets enquanto a integração não for retomada.
 
-8. Testar filtros de segredos e consentimento Sandpack; avaliar Safari iOS/Nodebox beta sem comprometer Preview HTML.
+## Próximas validações das ferramentas avançadas
+1. Exportar e validar backup antes de testar Dexie; verificar migração e rollback no iPhone.
+2. Testar CodeMirror com teclado iOS/IME, seleção, autocorreção, rolagem e autosave.
+3. Testar Sandpack com projetos React/Vue/Angular e documentar incompatibilidades.
+4. Avaliar empacotamento local de dependências para operação avançada offline.
+5. Testar filtros de segredos e consentimento Sandpack; avaliar Safari iOS/Nodebox beta sem comprometer Preview HTML.
