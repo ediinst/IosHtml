@@ -1,6 +1,7 @@
 name: Project Engine Tests
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -9,6 +10,12 @@ on:
       - "index.html"
       - "sw.js"
       - "tests/project-engine.test.mjs"
+      - "README.md"
+      - "AGENTS.md"
+      - "PROJECT_STATUS.md"
+      - "ARCHITECTURE.md"
+      - "CHANGELOG.md"
+      - "NEXT_STEPS.md"
       - ".github/workflows/project-engine-tests.yml"
   pull_request:
     paths:
