@@ -43,3 +43,14 @@
 - Preservada a API `api/github/[action].js` isolada, sem dependência no funcionamento do aplicativo.
 - Mantida uma região de status genérica para feedback das ferramentas avançadas.
 - Atualizado o cache do service worker para v13 para propagar o novo shell ao PWA instalado.
+
+
+## 2026-12-12 — Redesign visual mobile v14
+- Consolidado o sistema visual com tokens grafite, azul e violeta para temas claro/escuro.
+- Refinados cabeçalho, navegação inferior, cartões, botões, campos, listas, estados e foco.
+- Corrigida a ausência do token --panel usado pelos gutters do CodeMirror.
+- Alinhada a tipografia do CodeMirror para 15 px.
+- Aplicado 100dvh no modo compatível, mantendo fallback e safe areas.
+- Mantidos o cabeçalho opaco como filho direto de body, as cinco abas e o preview fullscreen sem novos controles.
+- Incrementado o cache PWA para v14.
+- Sem alterações em dados locais, IndexedDB, importadores, editor funcional, Sandpack, Dexie, zip.js ou API GitHub isolada.
