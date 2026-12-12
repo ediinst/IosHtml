@@ -80,3 +80,8 @@
 ## 2026-12-12 — Correção de localização do diagnóstico v18
 - Movido painel de diagnóstico do template Arquivos para Ferramentas.
 - Mantidos os handlers de atualização/cópia; cache PWA incrementado para v18.
+
+## 2026-12-12 — Correção da safe area inferior v19
+- Removida extensão de -safe-area-inset-bottom aplicada ao #app no PWA standalone/fullscreen.
+- Mantido padding da safe area dentro da navegação inferior.
+- Cache do Service Worker incrementado para ioshtml-shell-v19.
