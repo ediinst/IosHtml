@@ -22,7 +22,7 @@ header.top h1{margin:0;font-size:19px;line-height:1.1;font-weight:650;letter-spa
 main{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(44px + env(safe-area-inset-top,0px) + 18px) 20px 28px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 nav.tabs{position:relative;inset:auto;z-index:10;flex:0 0 auto;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--surface);border-top:1px solid var(--line);box-shadow:none;padding:5px 4px calc(env(safe-area-inset-bottom,0px) + 5px);padding-left:calc(env(safe-area-inset-left,0px) + 4px);padding-right:calc(env(safe-area-inset-right,0px) + 4px)}
 nav.tabs button{position:relative;min-width:0;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px 1px 2px;background:none;border:0;border-radius:0;color:var(--muted);font-size:10.5px;font-weight:540;letter-spacing:0;touch-action:manipulation;transition:color .16s ease}
-nav.tabs button[aria-current="page"]{color:var(--accent-strong);font-weight:650;background:none}
+nav.tabs button[aria-current="page"]{color:var(--accent-strong);font-weight:650;background:none}nav.tabs button[aria-current="page"]::before{content:"";position:absolute;top:-5px;left:calc(50% - 12px);width:24px;height:2px;border-radius:2px;background:var(--accent)}
 nav.tabs button svg{width:22px;height:22px;stroke-width:1.9}nav.tabs svg{width:24px;height:24px}
 .card{background:transparent;border:0;border-radius:0;padding:0;margin-bottom:23px;box-shadow:none}
 .card h2{margin:0 0 9px;color:var(--ink);font-size:15px;line-height:1.25;font-weight:650;letter-spacing:-.012em;text-transform:none}
@@ -68,7 +68,7 @@ body.fs-on #app,body.fs-on header.top{display:none}
 button:focus-visible,[role=button]:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:360px){main{padding-left:12px;padding-right:12px}.card{padding:13px}.home-action-grid{gap:7px}.home-action{padding:9px 10px;font-size:12px}nav.tabs button{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
-</style>
+.home-action:last-child{border-bottom:0}</style>
 
 
 <link rel="manifest" href="./manifest.webmanifest">
