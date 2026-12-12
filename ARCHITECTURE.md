@@ -130,3 +130,12 @@ O shell principal é uma coluna flex única: `#app` contém cabeçalho, `#view` 
 
 ## Evidência de geometria standalone — 2026-12-12
 No iPhone em portrait, o viewport útil medido é 430 × 873 px. O shell medido ocupa essa altura integral: cabeçalho 44 px (y=0–44), conteúdo 734 px (y=44–778) e dock 95 px (y=778–873). `#app.bottom` e `#tabs.bottom` coincidem com `innerHeight` (873 px). A safe area inferior de 34 px está dentro do padding do dock. A diferença `screen.height - innerHeight = 59 px` representa área fora do viewport web útil e não deve ser adicionada ao shell. Essa evidência valida a geometria vertical do PWA standalone, não os estados de teclado, landscape ou todas as telas internas.
+
+
+## Importação e análise de projetos — 2026-12-12
+- Criado `modules/project-engine.js` como núcleo inicial de análise prévia: normalização de caminhos, detecção de colisões por caixa, contagem de arquivos/tamanho, leitura de `package.json`, detecção inicial de frameworks/build/backend, inventário de assets, busca heurística de referências locais e alertas de arquivos potencialmente sensíveis.
+- Importações HTML, ZIP legado e pastas passam por uma tela de revisão antes da criação do projeto. O ZIP avançado também usa a mesma revisão. Cancelar não cria projeto; bloqueios estruturais impedem aceitar a importação.
+- O relatório identifica tecnologias e recursos, mas a detecção de referências é heurística e não substitui um parser completo nem prova de execução. Ainda não há runtime universal, servidor virtual de assets, build local ou backend integrado.
+- `sw.js` atualizado para cache `ioshtml-shell-v22`, incluindo os módulos do engine e workspace para carregamento offline após instalação/atualização.
+- Testes Node adicionados em `tests/project-engine.test.mjs`; execução depende de ambiente Node com suporte a ES Modules. Não declarar testes executados sem evidência do runner.
+- Limites atuais de importação permanecem 5.000 arquivos, 50 MB por arquivo e 200 MB total. Armazenamento legado ainda serializa binários em Base64; migração incremental para blobs/Dexie permanece pendente e não foi ativada.
