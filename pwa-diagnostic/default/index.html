@@ -21,7 +21,6 @@ p{color:#cbd5e1;line-height:1.5}
 dl{display:grid;grid-template-columns:1fr auto;gap:12px;margin:0}
 dt{color:#cbd5e1}dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
 .note{font-size:13px;color:#94a3b8}
-#bar-rect{word-break:break-word}
 </style>
 </head>
 <body>
@@ -43,7 +42,7 @@ dt{color:#cbd5e1}dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
 <p class="note">Variante: DEFAULT · META DEFAULT. Sem service worker, sem bibliotecas externas e sem armazenamento local.</p>
 </main>
 <script>
-(()=>{const $=id=>document.getElementById(id);function measure(){const h=document.getElementById("topbar").getBoundingClientRect();const probe=document.createElement("div");probe.style.cssText="position:absolute;height:100dvh;width:1px;visibility:hidden;pointer-events:none";document.body.appendChild(probe);$("inner-height").textContent=window.innerHeight;$("client-height").textContent=document.documentElement.clientHeight;$("dvh").textContent=Math.round(probe.getBoundingClientRect().height*100)/100;$("safe-top").textContent=getComputedStyle(document.documentElement).getPropertyValue("--unused")||getComputedStyle(document.body).getPropertyValue("padding-top")||"ver CSS env";$("header-height").textContent=Math.round(h.height*100)/100;$("header-top").textContent=Math.round(h.top*100)/100;$("header-bottom").textContent=Math.round(h.bottom*100)/100;probe.remove()}addEventListener("resize",measure);addEventListener("orientationchange",()=>setTimeout(measure,250));measure()})();
+(()=>{const $=id=>document.getElementById(id);function measure(){const h=document.getElementById("topbar").getBoundingClientRect();const probe=document.createElement("div");probe.style.cssText="position:absolute;height:100dvh;width:1px;visibility:hidden;pointer-events:none";document.body.appendChild(probe);const safe=document.createElement("div");safe.style.cssText="position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.body.appendChild(safe);$("inner-height").textContent=window.innerHeight;$("client-height").textContent=document.documentElement.clientHeight;$("dvh").textContent=Math.round(probe.getBoundingClientRect().height*100)/100;$("safe-top").textContent=getComputedStyle(safe).paddingTop;$("header-height").textContent=Math.round(h.height*100)/100;$("header-top").textContent=Math.round(h.top*100)/100;$("header-bottom").textContent=Math.round(h.bottom*100)/100;probe.remove();safe.remove()}addEventListener("resize",measure);addEventListener("orientationchange",()=>setTimeout(measure,250));measure()})();
 </script>
 </body>
 </html>
