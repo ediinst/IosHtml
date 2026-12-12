@@ -137,3 +137,11 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Preview Vercel: `https://edin-ioshtml-7mjbc1krk-py4c24fgpg-8471.vercel.app/pwa-diagnostic/auto/` (deployment `dpl_4mggv3CZ6G6ocPzpmAZ5X7gg25Wi`, READY).
 - Produção não foi alterada. A decisão final depende da comparação em PWA instalado no iPhone; sem essa medição, não afirmar que a hipótese está confirmada no dispositivo.
 
+
+
+## Diagnóstico da faixa superior — 2026-12-12
+- Confirmado no histórico Git: o IosHtml já foi publicado com `apple-mobile-web-app-status-bar-style=black-translucent`; commit que mudou para `default`: `ecb687a0602caa67ce85da3a433ace5636d683e9`.
+- A página atual serve `default`, mas o DOM não revela o estilo capturado pelo ícone PWA quando foi adicionado à Tela de Início.
+- Instrumentação adicionada às rotas diagnósticas para estimar hit-test/candidato superior conforme regras públicas `fixedContainerEdges` do WebKit.
+- Pendente: comparar a instalação principal com uma instalação diagnóstica nova em `/pwa-diagnostic/no-meta/` no mesmo iPhone; não desinstalar o app principal.
+- Pendente: resultado visual e métricas reais do iPhone; nenhum ajuste de produção aplicado nesta etapa.
