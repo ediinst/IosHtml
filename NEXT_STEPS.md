@@ -29,3 +29,5 @@
 - Não desinstalar o PWA nem limpar dados para validar.
 - Antes de qualquer migração de armazenamento, exportar e validar backup completo.
 - Qualquer mudança de esquema deve preservar leitura do formato antigo e permitir rollback.
+
+- Incluir SCSS, SASS, LESS, MDX, .env, .gitignore, Dockerfile e Makefile no teste de classificação textual.
