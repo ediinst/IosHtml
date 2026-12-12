@@ -184,6 +184,13 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Criado `modules/project-engine.js` como núcleo inicial de análise prévia: normalização de caminhos, detecção de colisões por caixa, contagem de arquivos/tamanho, leitura de `package.json`, detecção inicial de frameworks/build/backend, inventário de assets, busca heurística de referências locais e alertas de arquivos potencialmente sensíveis.
 - Importações HTML, ZIP legado e pastas passam por uma tela de revisão antes da criação do projeto. O ZIP avançado também usa a mesma revisão. Cancelar não cria projeto; bloqueios estruturais impedem aceitar a importação.
 - O relatório identifica tecnologias e recursos, mas a detecção de referências é heurística e não substitui um parser completo nem prova de execução. Ainda não há runtime universal, servidor virtual de assets, build local ou backend integrado.
-- `sw.js` atualizado para cache `ioshtml-shell-v22`, incluindo os módulos do engine e workspace para carregamento offline após instalação/atualização.
-- Testes Node adicionados em `tests/project-engine.test.mjs`; execução depende de ambiente Node com suporte a ES Modules. Não declarar testes executados sem evidência do runner.
+- `sw.js` atualizado para cache `ioshtml-shell-v22`, incluindo `project-engine.js` e `advanced-workspace.js` no app shell.
+- Testes Node em `tests/project-engine.test.mjs`: GitHub Actions executou 7 testes em Node 22; 7 passaram, 0 falharam (runs 1 e 2).
 - Limites atuais de importação permanecem 5.000 arquivos, 50 MB por arquivo e 200 MB total. Armazenamento legado ainda serializa binários em Base64; migração incremental para blobs/Dexie permanece pendente e não foi ativada.
+
+
+### Evidência de testes automatizados — 2026-12-12
+- Workflow `Project Engine Tests`, Node.js 22.23.5.
+- Execução: `node --experimental-default-type=module --test tests/project-engine.test.mjs`.
+- Resultado no commit `4210f556cab8da39c93413e774e45112fe66840a`: 7 testes aprovados, 0 falhas, 0 ignorados.
+- Cobertura: normalização/traversal de caminhos, identificação Vite/React e scripts, referência ausente em HTML, classificação de assets, arquivos sensíveis, colisões de caminhos e `package.json` inválido.
