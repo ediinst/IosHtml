@@ -138,6 +138,7 @@ test("ZIP avançado informa progresso e permite cancelar antes de criar projeto"
 test("preview local reescreve srcset, fontes de mídia e imports CSS", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /rewriteSet/);
+  assert.match(html, /i\.startsWith\("\/"\)\?\[\]:\[\.\.\.t\.split\("\/"\)\.slice\(0,-1\)\]/);
   assert.match(html, /@import/);
   assert.match(html, /<(?:source|video|audio)/);
   assert.match(html, /model\/gltf-binary/);
