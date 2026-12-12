@@ -65,3 +65,13 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 8. Verificar pesquisa, favoritos, projetos recentes e Preview fullscreen com o botão de retorno.
 9. Confirmar dados e backups existentes sem migração, exclusão ou limpeza.
 10. Enviar captura de tela após a atualização para validar o posicionamento real; a análise estática não substitui o teste no dispositivo.
+
+## Validação visual Native Minimal v16
+1. Atualizar o PWA com internet, fechar completamente e reabrir; não desinstalar nem limpar dados.
+2. Conferir a hierarquia do cabeçalho, fundo, lista de ações e ausência de cartões/sombras excessivos.
+3. Conferir seleção das cinco abas, ícones, rótulos e safe-area inferior.
+4. Testar rolagem longa, teclado aberto e orientação no Safari/PWA.
+5. Testar Novo projeto, ZIP comum/avançado, HTML, pasta, URL e colagem.
+6. Testar pesquisa, favoritos, projetos recentes, editor, CodeMirror, backup e Preview fullscreen.
+7. Validar tema claro e escuro e estados de foco/erro/desabilitado.
+8. Solicitar captura do PWA instalado para validação visual no iPhone; HTTP 200 e validação estática não comprovam o layout físico.
