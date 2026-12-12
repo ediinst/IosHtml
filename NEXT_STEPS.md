@@ -87,3 +87,10 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 1. Atualizar e reabrir o PWA com internet, sem desinstalar ou limpar dados.
 2. Abrir a aba Ferramentas; o cartão Diagnóstico da tela (iPhone/PWA) deve aparecer nessa tela.
 3. Atualizar medições e copiar o JSON para continuar o diagnóstico da faixa inferior.
+
+## Validação da correção do dock iOS/PWA v19
+1. Atualizar o PWA com internet e reabrir; não desinstalar nem limpar dados.
+2. Executar novamente Diagnóstico da tela (iPhone/PWA).
+3. Confirmar #app.bottom = innerHeight e #tabs.bottom = innerHeight (873 px no relatório anterior).
+4. Confirmar #tabs permanece com safe area inferior interna de 34 px e que os cinco botões estão visíveis e funcionais.
+5. Enviar novo relatório e uma captura da parte inferior do PWA para validação visual final.
