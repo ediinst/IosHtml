@@ -42,3 +42,5 @@ As quatro variantes de `pwa-diagnostic/` possuem manifestos próprios. Não comp
 - A classificação de fontes inclui TS/TSX/JSX e linguagens/configurações comuns; binários continuam Base64 no modelo atual.
 - Persistência ainda mantém projeto inteiro no registro p:ID; atualização de arquivo pode regravar o projeto inteiro. Migração para registros por arquivo/Blob exige plano de migração transacional e rollback.
 - Preview atual não é runtime de build: imports de módulos, dependências npm, backend e scripts de build não são executados automaticamente.
+
+- URL: leitura progressiva do corpo da resposta, limite de 5 MB aplicado durante o consumo, timeout de 12 segundos e dependência de CORS; o fluxo continua importando somente o HTML retornado, sem baixar o site completo.
