@@ -22,7 +22,7 @@
 
 ## Integrações avançadas e segurança
 - Nunca colocar tokens GitHub, client secrets ou chaves de sessão no frontend, Git ou service worker.
-- API GitHub em `api/github/[action].js`; manter Contents/Metadata somente leitura, validar sessão, state, parâmetros, branches e SHA.
+- Integração GitHub está fora da interface e do fluxo ativo; preservar `api/github/[action].js` isolada. Não reintroduzir controles, chamadas cliente ou dependência de credenciais sem autorização explícita.
 - Não aumentar limites sem revisar memória, resposta de Functions e quota IndexedDB iOS.
 - Dexie só ativa após confirmação de backup; transação e verificação de conteúdo obrigatórias. Manter IndexedDB legado sincronizado para rollback; não apagá-lo sem nova autorização.
 - Sandpack é opcional para React/Vue/Angular; preservar preview HTML e não prometer backend/Node completo.
