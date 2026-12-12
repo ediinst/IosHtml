@@ -33,3 +33,5 @@
 - Service worker atualizado para v12 e exclui rotas API do cache.
 
 - Sandpack atualizado com seleção de templates Vite/React/Vue/Angular, consentimento para envio ao CodeSandbox e exclusão de arquivos sensíveis.
+
+- Logout agora renova um token expirado antes de tentar revogá-lo, reduzindo a chance de deixar autorização ativa no GitHub.
