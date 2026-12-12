@@ -5,8 +5,8 @@
 - Antes de qualquer alteração: inspecione HTML, CSS, JavaScript, manifesto, service worker e arquivos publicados.
 - Não declare correção visual confirmada sem teste no iPhone com o PWA instalado.
 - Diferencie validação estática, publicação Vercel e validação real no dispositivo.
-- O cabeçalho superior deve permanecer fixo, opaco, sem filtros/backdrop-filter e como filho direto de `body`; não o aninhe novamente em `#app` sem evidência e teste.
-- O `#app` permanece como contêiner de viewport para a área principal e navegação. Em preview fullscreen, o cabeçalho superior também deve ser ocultado.
+- O shell principal usa `#app` como coluna flex única contendo `header#top`, `main#view` e `nav#tabs`. Não retirar o cabeçalho de `#app` nem sobrepor o conteúdo com posicionamento fixo.
+- `#view` ocupa o espaço restante (`flex:1 1 0`, `min-height:0`) e mantém rolagem própria; `#tabs` permanece no fluxo e inclui a safe area inferior uma única vez. Em preview fullscreen, `#app` é ocultado.
 - O service worker deve restringir cache de navegação ao shell raiz. Nunca gravar páginas de diagnóstico ou outras rotas sob a chave do `index.html`.
 - Mantenha os limites de importação e os fluxos de backup descritos em README.md.
 - Atualize README.md, AGENTS.md, PROJECT_STATUS.md, ARCHITECTURE.md, CHANGELOG.md e NEXT_STEPS.md após mudanças estruturais.
@@ -102,3 +102,11 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Não alterar IndexedDB, arquivos de projetos, manifesto ou dados locais ao corrigir viewport.
 - Cache atual do shell: `ioshtml-shell-v21`.
 - Diferenciar verificação estática/build/HTTP de validação visual no iPhone; não declarar geometria física validada sem captura/medição do aparelho.
+
+
+## Geometria iOS/PWA validada em 2026-12-12
+- Evidência do PWA standalone em iPhone: viewport 430 × 873 px; cabeçalho 44 px; conteúdo 734 px; dock 95 px; `#app.bottom` e `#tabs.bottom` = 873 px.
+- Safe area inferior = 34 px, aplicada no padding interno do dock; não adicionar compensação negativa ao shell nem deslocamento manual de 59 px.
+- `screen.height - innerHeight = 59 px` não é espaço útil adicional para o app. Use `innerHeight`/`visualViewport` e os limites medidos dos elementos como referência.
+- Geometria vertical em portrait/standalone validada pelo diagnóstico do aparelho. Não extrapolar essa confirmação para teclado, landscape ou todas as telas internas sem testes próprios.
+- Cache atual do shell: `ioshtml-shell-v21`.
