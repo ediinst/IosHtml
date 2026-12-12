@@ -31,3 +31,13 @@ As rotas `/pwa-diagnostic/default/`, `/pwa-diagnostic/no-meta/`, `/pwa-diagnosti
 
 ## Dados locais
 Não remova o PWA instalado nem limpe dados do Safari para solucionar problemas visuais sem antes exportar e validar um backup completo. IndexedDB pode conter projetos do usuário.
+
+
+## Importação — melhorias estruturais (2026-12-12)
+- Classificação de arquivos-fonte ampliada para TypeScript/TSX, JSX, Vue, Svelte, Astro, PHP, Python, shell, TOML, INI, YAML, GraphQL e SQL, além dos formatos já suportados.
+- Pré-validação de ZIP: tamanho do arquivo compactado, quantidade de entradas, tamanho individual e tamanho total declarado após extração, antes de materializar os conteúdos de cada arquivo.
+- Pré-validação de pasta e HTML antes da leitura dos conteúdos; consulta estimativa de quota do navegador quando navigator.storage.estimate() estiver disponível.
+- Análise inicial do projeto importado: contagem de HTML, TS, JSX, CSS, imagens e fontes; detecção heurística de Next.js, Vite, React, Vue, Svelte e Angular; leitura de nome e scripts do package.json raiz.
+- Restauração de backup valida formato, limites, identificadores e caminhos declarados no manifesto.
+
+A análise de tecnologia é heurística: detectar uma dependência ou script não significa que o runtime correspondente esteja disponível. Projetos React/Vite/Next e backends podem exigir instalação de dependências, build ou servidor externo. A consulta de quota é uma estimativa do navegador, não uma garantia de espaço futuro. O armazenamento permanece no esquema atual do IndexedDB; migração para armazenamento por arquivo/Blob ainda não foi executada.
