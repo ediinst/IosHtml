@@ -53,7 +53,7 @@ A análise de tecnologia é heurística: detectar uma dependência ou script nã
 - Dexie.js 4.4.7: tabelas por projeto/arquivo, Blob para binários, migração explícita com comparação integral de conteúdo e IndexedDB antigo sincronizado para rollback. A migração duplica temporariamente os dados e exige backup validado pelo usuário.
 - CodeMirror 6.0.2: editor aprimorado sob demanda; textarea atual permanece como fallback offline e para arquivos acima de 1 MB.
 - Sandpack 2.20.0: runtime no navegador para projetos React, Vue e Angular compatíveis. Não substitui runtime Node/backend nem o preview HTML atual.
-- GitHub App OAuth: sessão criptografada em cookie HttpOnly/Secure, state assinado, token exclusivamente no servidor e permissões somente leitura. Limites GitHub: 5.000 entradas, 3 MB por blob e 40 MB por importação no cliente.
+- GitHub App OAuth: sessão criptografada em cookie HttpOnly/Secure, state assinado, token exclusivamente no servidor, refresh automático de user tokens expiráveis e revogação ao desconectar; permissões somente leitura. Limites GitHub: 5.000 entradas, 3 MB por blob e 40 MB por importação no cliente.
 
 ### Configuração GitHub no Vercel
 Criar GitHub App com Contents: Read-only e Metadata: Read-only; instalar nos repositórios desejados; callback `https://edin-ioshtml.vercel.app/api/github/callback`. Definir `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `GITHUB_APP_CALLBACK_URL` e `GITHUB_SESSION_SECRET` (32+ caracteres aleatórios) nas variáveis de ambiente do projeto. Não colocar segredos no HTML ou no Git.
