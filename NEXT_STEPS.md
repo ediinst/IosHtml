@@ -82,3 +82,8 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 3. Colar o JSON completo na conversa.
 4. Se possível, abrir o mesmo site no Safari e coletar o relatório novamente para comparar os dois contextos.
 5. Só então definir se a correção será no viewport, safe area ou contêiner CSS; não aplicar deslocamento fixo especulativo.
+
+## Verificação da localização do diagnóstico v18
+1. Atualizar e reabrir o PWA com internet, sem desinstalar ou limpar dados.
+2. Abrir a aba Ferramentas; o cartão Diagnóstico da tela (iPhone/PWA) deve aparecer nessa tela.
+3. Atualizar medições e copiar o JSON para continuar o diagnóstico da faixa inferior.
