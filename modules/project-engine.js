@@ -4,6 +4,21 @@ const MIME_EXT=/\.(png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|mp3|wav|ogg|m4
 const SECRET_PATH=/(^|\/)(\.env(?:\.[^/]*)?|id_rsa|id_ed25519|credentials?(?:\.[^/]*)?|secrets?(?:\.[^/]*)?|firebase-adminsdk[^/]*|service-account[^/]*)$/i;
 const BLOCKED_SEGMENT=/(^|\/)(node_modules|\.git|\.svn|\.hg)(\/|$)/i;
 const normalizePath=value=>{const raw=String(value??"").replace(/\\/g,"/");if(!raw||raw.startsWith("/")||/^[a-z]:/i.test(raw)||raw.includes("\0"))return null;const out=[];for(const part of raw.split("/")){if(!part||part===".")continue;if(part===".."){if(!out.length)return null;out.pop();continue}if(part.length>255)return null;out.push(part)}return out.length?out.join("/"):null};
+function normalizeFolderFiles(fileList){
+ const files={},sources=new Map(),rejected=[],seen=new Map();
+ for(const file of Array.from(fileList||[])){
+  const relative=typeof file.webkitRelativePath==="string"&&file.webkitRelativePath.trim()?file.webkitRelativePath:file.name;
+  const parts=String(relative||"").split("/").filter(Boolean);
+  const candidate=parts.length>1?parts.slice(1).join("/"):parts[0]||"";
+  if(candidate.split("/").some(part=>part==="..")){rejected.push({name:relative,reason:"caminho com traversal"});continue}
+  const path=normalizePath(candidate);
+  if(!path){rejected.push({name:relative,reason:"caminho inválido"});continue}
+  const key=path.toLowerCase();
+  if(seen.has(key)){rejected.push({name:relative,reason:"caminho duplicado de "+seen.get(key)});continue}
+  seen.set(key,path);files[path]={dir:false,_data:{uncompressedSize:Number(file.size)||0}};sources.set(path,file);
+ }
+ return {files,sources,rejected};
+}
 const byteLength=f=>{if(!f)return 0;if(f.encoding==="base64"){const s=String(f.content||"");return Math.max(0,Math.floor(s.length*3/4)-(s.endsWith("==")?2:s.endsWith("=")?1:0))}return new TextEncoder().encode(String(f.content??"")).byteLength};
 const readText=f=>!f||f.encoding==="base64"?"":String(f.content??"");
 const dirname=p=>p.includes("/")?p.slice(0,p.lastIndexOf("/")):"";
@@ -80,4 +95,4 @@ function reviewImport({name,report=analyzeProject({})}){
  });
 }
 async function reviewAndImport(name,files,entry){const report=analyzeProject(files);const ok=await reviewImport({name,report});if(!ok)return false;window.IosHtmlBridge.importProject(name,files,entry||report.entry);return true}
-export {analyzeProject,reviewImport,reviewAndImport,normalizePath};
+export {analyzeProject,reviewImport,reviewAndImport,normalizePath,normalizeFolderFiles};
