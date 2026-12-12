@@ -275,8 +275,9 @@ button{min-height:44px;padding:10px 16px;font:inherit}
   const engine=await import("./modules/project-engine.js");
   const report=engine.analyzeProject(t);
   const selected=vi(Object.keys(t));
-  const accepted=await engine.reviewAndImport(i,t,selected.primary);
+  const accepted=await engine.reviewImport({name:i,report});
   if(!accepted)return ht("Importação cancelada. Nenhum projeto foi criado.");
+  window.IosHtmlBridge.importProject(i,t,selected.primary);
   P.pendingEntry=selected.needsChoice?true:null;
   const summary=report.missingReferenceCount+" referência(s) local(is) não resolvida(s); "+report.security.sensitiveFiles+" arquivo(s) potencialmente sensível(is).";
   ht(kr(e)+"\n"+summary+(selected.primary?"":"\nEscolha o ponto de entrada em Arquivos."));
