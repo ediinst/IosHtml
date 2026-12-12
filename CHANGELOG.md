@@ -105,3 +105,12 @@
 - Atualizado o cache do service worker para `ioshtml-shell-v20`.
 - Preservados viewport-fit, cabeçalho, safe areas, manifesto, IndexedDB e funcionalidades.
 - Preview e validação física da instalação principal permanecem pendentes; nenhuma publicação em produção nesta etapa.
+
+## 2026-12-12 — Shell flex de tela inteira v21
+- Movido `header#top` para dentro de `#app`; cabeçalho agora participa do fluxo flex em vez de sobrepor `#view`.
+- Ajustado `#view` para ocupar exclusivamente o espaço restante entre cabeçalho e navegação.
+- Removido do padding principal o cálculo repetido da altura do cabeçalho e da safe area superior.
+- Mantida a safe area inferior somente no padding interno de `#tabs`.
+- Atualizado o cache PWA para `ioshtml-shell-v21`.
+- Preservados manifesto, ícones, armazenamento local, projetos e funcionalidades.
+- Pendente validação física no iPhone com teclado, rolagem e orientação.
