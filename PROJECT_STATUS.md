@@ -145,3 +145,14 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Instrumentação adicionada às rotas diagnósticas para estimar hit-test/candidato superior conforme regras públicas `fixedContainerEdges` do WebKit.
 - Pendente: comparar a instalação principal com uma instalação diagnóstica nova em `/pwa-diagnostic/no-meta/` no mesmo iPhone; não desinstalar o app principal.
 - Pendente: resultado visual e métricas reais do iPhone; nenhum ajuste de produção aplicado nesta etapa.
+
+
+## Correção da faixa superior PWA — v20 (2026-12-12)
+- [x] Comparação no mesmo iPhone: PWA de teste sem meta de status bar ficou visualmente muito mais nítido; PWA principal antigo manteve névoa.
+- [x] Removida a meta `apple-mobile-web-app-status-bar-style=default` de `index.html`; nenhuma meta substituta foi adicionada.
+- [x] Service worker atualizado de `ioshtml-shell-v19` para `ioshtml-shell-v20` para invalidar o shell em cache.
+- [x] Preservados `viewport-fit=cover`, CSS/estrutura do cabeçalho, safe areas, manifesto, IndexedDB, projetos e funcionalidades.
+- [ ] Validar Preview no iPhone e confirmar que o HTML servido não contém a meta.
+- [ ] Antes de migrar o PWA principal, exportar backup completo e validar quantidade, nomes, caminhos e conteúdo dos projetos.
+- [ ] Após backup validado e procedimento de migração aprovado, testar nova instalação do PWA principal no iPhone; não considerar a correção visual concluída antes desse teste.
+- Produção permanece inalterada nesta etapa.
