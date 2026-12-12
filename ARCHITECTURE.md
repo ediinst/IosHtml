@@ -105,3 +105,7 @@ Sandpack filtra segredos e arquivos de configuração sensíveis antes de enviar
 - #app é fixado ao viewport com inset:0, sem extensão negativa em modo standalone/fullscreen.
 - nav.tabs reserva a safe area inferior internamente por padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5px).
 - A safe area inferior deve ser contabilizada uma única vez; não replicar compensação no bottom de #app.
+
+## Viewport iOS standalone — experimento cover/auto
+O shell de produção ainda usa `viewport-fit=cover` e safe areas CSS. Existe um teste isolado em `/pwa-diagnostic/auto/` que omite `viewport-fit`, comparável a `/pwa-diagnostic/default/` que usa `cover`. O teste mede a geometria do viewport e os insets retornados pelo WebKit. A remoção de `cover` pode fazer `env(safe-area-inset-top/bottom)` retornar zero; portanto, uma eventual migração precisa adaptar explicitamente o espaço do cabeçalho e do dock e ser validada no aparelho. O Service Worker ignora as rotas diagnósticas, mantendo-as fora do cache do shell principal.
+
