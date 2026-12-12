@@ -129,3 +129,11 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - [x] Nenhuma alteração em dados, IndexedDB, projetos ou funcionalidades.
 - [ ] Validar novamente no PWA instalado: #app.bottom e #tabs.bottom devem coincidir com innerHeight; #tabs.height continua incluindo os 34 px da safe area.
 - [ ] Verificar visualmente no iPhone a faixa inferior e o toque nas cinco abas.
+
+## Diagnóstico iOS/PWA — experimento `viewport-fit` (2026-12-12)
+- Hipótese técnica forte: `viewport-fit=cover` está associado a inconsistências de altura e área útil em PWAs standalone do WebKit; há relatos públicos com medições semelhantes e regressões no iOS 18.x.
+- Criada rota isolada `/pwa-diagnostic/auto/` sem `viewport-fit=cover`, com manifesto independente e leitura de `screen`, `innerHeight`, `visualViewport`, `env(safe-area-inset-*)`, cabeçalho e dock.
+- `/pwa-diagnostic/default/` permanece como controle com `viewport-fit=cover`.
+- Preview Vercel: `https://edin-ioshtml-7mjbc1krk-py4c24fgpg-8471.vercel.app/pwa-diagnostic/auto/` (deployment `dpl_4mggv3CZ6G6ocPzpmAZ5X7gg25Wi`, READY).
+- Produção não foi alterada. A decisão final depende da comparação em PWA instalado no iPhone; sem essa medição, não afirmar que a hipótese está confirmada no dispositivo.
+
