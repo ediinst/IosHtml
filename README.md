@@ -107,3 +107,7 @@ A conexão/importação GitHub foi retirada da interface e do módulo cliente. A
 - Removida a regra standalone/fullscreen que estendia #app por `-env(safe-area-inset-bottom)`.
 - #app permanece limitado ao viewport por `inset:0`; nav.tabs continua reservando a safe area inferior no próprio padding.
 - Não foram alterados IndexedDB, projetos, importadores, editor ou preview.
+
+## Diagnóstico iOS PWA — comparação viewport `cover` × padrão
+Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `viewport-fit=cover`, para comparar no iPhone com `/pwa-diagnostic/default/` (que mantém `cover`). A rota de teste não compartilha armazenamento com o aplicativo e o service worker ignora `/pwa-diagnostic/`. Não alterar a metatag de produção até validar a variante instalada no iOS real: ao omitir `cover`, os valores `env(safe-area-inset-*)` podem mudar e exigem recalcular manualmente o espaço do cabeçalho e do dock.
+
