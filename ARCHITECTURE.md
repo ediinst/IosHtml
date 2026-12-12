@@ -57,3 +57,7 @@ As quatro variantes de `pwa-diagnostic/` possuem manifestos próprios. Não comp
 - PWA: cache ioshtml-shell-v12; endpoints /api/ ignorados pelo service worker.
 
 Limites GitHub: árvore até 5.000 entradas, blob 3 MiB por requisição e 40 MiB por importação no cliente; árvores truncadas são recusadas. ZIP/pasta preservam os limites gerais de 200 MB.
+
+
+### GitHub OAuth security details
+O fluxo usa state assinado por HMAC e PKCE S256 (verifier aleatório mantido em cookie HttpOnly), além de troca server-side do code. Solicita `offline_access`, cifra access/refresh tokens com AES-256-GCM e renova user tokens expiráveis antes do vencimento. O botão Desconectar tenta revogar a autorização GitHub e sempre limpa a sessão local.
