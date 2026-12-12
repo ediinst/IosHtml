@@ -140,7 +140,7 @@ test("preview local reescreve srcset, fontes de mídia e imports CSS", () => {
   assert.match(html, /rewriteSet/);
   assert.match(html, /i\.startsWith\("\/"\)\?\[\]:\[\.\.\.t\.split\("\/"\)\.slice\(0,-1\)\]/);
   assert.match(html, /@import/);
-  assert.match(html, /<(?:source|video|audio)/);
+  assert.match(html, /source\|video\|audio/);
   assert.match(html, /model\/gltf-binary/);
 });
 
