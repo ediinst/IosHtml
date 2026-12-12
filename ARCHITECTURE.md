@@ -96,3 +96,7 @@ Sandpack filtra segredos e arquivos de configuração sensíveis antes de enviar
 - A aba Ferramentas renderiza um relatório de leitura do viewport e do layout: screen, layout viewport, visualViewport, safe-area env(), bounding boxes e estilos computados dos quatro elementos estruturais.
 - O relatório é acionado pelo usuário e pode ser copiado. Não há compensação de altura automática nesta versão.
 - A correção do dock depende da comparação das medidas reais do PWA instalado com o Safari; não assumir que screen.height é diretamente intercambiável com innerHeight.
+
+## Diagnóstico de viewport — localização v18
+- O painel é renderizado pelo template da aba Ferramentas (ea). Não deve aparecer na tela de Arquivos (Pr/Qs).
+- A delegação de eventos global trata os data-action viewportRefresh e viewportCopy.
