@@ -114,3 +114,11 @@
 - Atualizado o cache PWA para `ioshtml-shell-v21`.
 - Preservados manifesto, ícones, armazenamento local, projetos e funcionalidades.
 - Pendente validação física no iPhone com teclado, rolagem e orientação.
+
+
+## 2026-12-12 — Validação física do shell flex v21
+- Confirmado no PWA instalado em iPhone: viewport útil 430 × 873 px; cabeçalho 44 px, conteúdo 734 px e dock 95 px.
+- `#app` e `#tabs` terminam em 873 px; `innerMinusTabsBottom = 0`.
+- Safe area inferior de 34 px contida no dock, sem extensão negativa nem compensação manual.
+- O shell v21 já está publicado no domínio oficial `https://edin-ioshtml.vercel.app`; nenhuma alteração de código ou novo deployment foi necessário para esta validação.
+- Permanecem como regressões pendentes: teclado, landscape, rolagem longa, preview fullscreen e fluxos de edição/importação/backup.
