@@ -208,10 +208,12 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Removidos painel/ações de diagnóstico de viewport e todos os arquivos experimentais `pwa-diagnostic/`.
 - Service worker atualizado para cache v23.
 
-**Validação pendente**
-- A execução CI do commit mais recente ainda precisa terminar com sucesso.
+**Validação concluída no código e publicação**
+- GitHub Actions no commit `e3881486f56647b93914d854743185222db5cc96`: sintaxe dos módulos validada; 15 testes passaram, 0 falharam.
+- Vercel: deployment de produção `dpl_ExAL72u7g11QGSKq1M8Nm8QDFuyD` em estado `READY`; alias oficial `edin-ioshtml.vercel.app` associado.
+- Verificação HTTP no alias oficial: `/`, `/modules/project-engine.js`, `/modules/advanced-workspace.js` e `/sw.js` retornaram 200; shell v23 e código novo foram encontrados; referências ao diagnóstico e à pasta `pwa-diagnostic/` ausentes.
 - Não foi realizado teste físico no iPhone nesta execução.
-- A exceção original `this.options.locations` não foi reproduzida com stack trace no ambiente de execução; foi corrigida uma condição real de renderização intermediária no caminho comum, que poderia inicializar o editor com estado anterior. Não declarar causalidade definitiva até validar os três fluxos no PWA.
+- A exceção original `this.options.locations` não foi reproduzida com stack trace. A auditoria localiza essa expressão no parser Acorn, chamado pelo comando explícito Validar em arquivos JS, mas não encontrou chamada desse parser nos handlers de importação HTML, pasta ou ZIP. Portanto, não atribuir a exceção original a esse parser nem declarar a causa raiz comprovada. Foram corrigidas falhas reais no pipeline de importação e na ordem de renderização; a confirmação final depende de repetir os três imports no PWA.
 
 **Limitações preservadas**
 - O estado legado ainda representa binários em Base64; o adaptador Dexie existente grava Blob, mas converte para Base64 ao entregar dados ao estado central.
