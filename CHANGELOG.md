@@ -31,3 +31,5 @@
 - zip.js, Dexie.js, CodeMirror 6 e Sandpack adicionados sob demanda, com fallback e preservação do preview.
 - GitHub App OAuth server-side com sessão cifrada, state assinado e API de importação somente leitura.
 - Service worker atualizado para v12 e exclui rotas API do cache.
+
+- Sandpack atualizado com seleção de templates Vite/React/Vue/Angular, consentimento para envio ao CodeSandbox e exclusão de arquivos sensíveis.
