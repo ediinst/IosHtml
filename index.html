@@ -162,15 +162,7 @@ Defaulting to 2020, but this will stop working in the future.`)),e.ecmaVersion=1
     <div class="row" style="margin-top:8px"><input type="text" id="urlIn" placeholder="https://exemplo.com/pagina.html" aria-label="Endere\xE7o da p\xE1gina" inputmode="url" autocapitalize="off" autocorrect="off"></div>
     <button class="btn" style="margin-top:8px;width:100%" data-action="importUrl">Importar p\xE1gina</button></div>
   
-  <section class="card" id="githubConnectCard">
-    <h2>GitHub</h2><p class="muted" id="ghStatus" role="status">Verificando conexão…</p>
-    <button class="btn" id="ghConnect" data-github-action="connect" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.06c-3.1.68-3.75-1.32-3.75-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.75 2.15 3.28 1.64.1-.72.4-1.2.72-1.48-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.67.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.61 5.25-5.1 5.52.4.35.76 1.03.76 2.08V22c0 .3.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
-      Conectar GitHub
-    </button>
-    <div id="ghConnected" hidden><div class="row" style="align-items:center;justify-content:space-between;margin-top:8px"><strong id="ghAccount"></strong><button class="btn small" data-github-action="disconnect">Desconectar</button></div><button class="btn" data-github-action="repositories" style="width:100%;margin-top:8px">Escolher repositório</button><div id="ghRepositories" style="display:grid;gap:8px;margin-top:10px"></div></div>
-    <p class="muted" style="margin-top:8px">Acesso somente leitura. Tokens permanecem no servidor, protegidos por sessão HttpOnly.</p>
-  </section>
+  <p id="advancedStatus" class="muted" role="status" aria-live="polite" hidden></p>
   <div class="card"><h2>Colar c\xF3digo</h2><textarea id="pasteArea" class="code" style="min-height:120px" aria-label="C\xF3digo HTML para colar" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Cole o HTML aqui"></textarea><button class="btn primary" style="margin-top:8px" data-action="pasteCreate">Criar projeto a partir do c\xF3digo</button></div>
   <div class="card"><input type="search" id="q" placeholder="Pesquisar projetos" value="${pt(P.query)}" aria-label="Pesquisar projetos"></div>
   ${e.length?`<div class="card"><h2>Favoritos</h2>${e.map(i=>`<button class="item" data-open="${i.id}"><span class="name">\u2605 ${pt(i.name)}</span></button>`).join("")}</div>`:""}
