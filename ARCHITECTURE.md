@@ -91,3 +91,8 @@ Sandpack filtra segredos e arquivos de configuração sensíveis antes de enviar
 - Navegação mantém cinco colunas, safe-area inferior/laterais e estado ativo com acento/traço superior.
 - Editor, CodeMirror, Sandpack e Preview mantêm estrutura funcional, com contornos discretos.
 - Service worker: ioshtml-shell-v16.
+
+## Diagnóstico de viewport iOS/PWA — v17
+- A aba Ferramentas renderiza um relatório de leitura do viewport e do layout: screen, layout viewport, visualViewport, safe-area env(), bounding boxes e estilos computados dos quatro elementos estruturais.
+- O relatório é acionado pelo usuário e pode ser copiado. Não há compensação de altura automática nesta versão.
+- A correção do dock depende da comparação das medidas reais do PWA instalado com o Safari; não assumir que screen.height é diretamente intercambiável com innerHeight.
