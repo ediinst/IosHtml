@@ -114,3 +114,10 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - [ ] Coletar relatório no PWA instalado no iPhone e comparar com Safari para identificar se a faixa inferior vem do viewport WebKit, safe area ou geometria CSS.
 - [ ] Aplicar correção estrutural somente após analisar as medidas reais; não há confirmação ainda da causa raiz no dispositivo.
 - Nenhuma regra de layout, armazenamento, IndexedDB, projetos ou importadores foi alterada nesta etapa.
+
+## Correção de localização do diagnóstico — v18
+- [x] Identificado erro: o cartão de diagnóstico havia sido inserido no template Arquivos (Pr), apesar da instrução de acesso pela aba Ferramentas.
+- [x] Cartão removido de Arquivos e inserido no template Ferramentas (ea).
+- [x] Listener global já continha os handlers viewportRefresh e viewportCopy; mantidos.
+- [x] Cache atualizado para ioshtml-shell-v18.
+- [ ] Validar a visualização no PWA instalado no iPhone; depende de confirmação do usuário.
