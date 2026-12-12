@@ -94,3 +94,14 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - [x] Cache do service worker atualizado para ioshtml-shell-v15.
 - [ ] Validar visualmente no PWA instalado em iPhone: faixa inferior, safe area, teclado, rolagem e dock.
 - [ ] Executar regressão manual no iPhone para ZIP comum/avançado, HTML, pasta, URL, colagem, favoritos, pesquisa, projetos recentes e Preview fullscreen.
+
+## Native Minimal v16 — 2026-12-12
+- [x] Aplicada identidade Native Minimal: superfícies planas, sem sombras decorativas, sem gradientes e com acento azul controlado.
+- [x] Reduzido o raio de controles e superfícies; cartões genéricos passam a se comportar como seções sem caixas elevadas.
+- [x] Ações da Home reorganizadas em lista vertical com divisórias; ZIP avançado continua em slot próprio.
+- [x] URL e colagem permanecem sob demanda.
+- [x] Navegação inferior com cinco abas, safe-area e indicador ativo discreto.
+- [x] Tema escuro mantido por tokens; CodeMirror e Sandpack preservados.
+- [x] Cache PWA atualizado para v16.
+- [ ] Validar visualmente no PWA instalado em iPhone, incluindo safe areas, teclado e dock.
+- [ ] Regressão manual de todos os importadores, salvamento, backup, editor e Preview no aparelho.
