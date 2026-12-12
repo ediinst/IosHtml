@@ -17,3 +17,4 @@
 - Quota via Storage Estimate é apenas estimativa; trate API ausente/falha sem bloquear importações válidas, mas interrompa quando a estimativa disponível for insuficiente.
 - Não declare que React/Vite/Next executam apenas por terem sido reconhecidos. Separe importação, análise, preview estático e build/runtime real.
 - Ao atualizar o shell PWA, incremente o cache versionado do service worker para que instalações existentes recebam o HTML novo; preserve manifesto, ícones e IndexedDB.
+- Importação remota deve aplicar limite de bytes durante a leitura do stream, não somente depois de materializar a resposta inteira; manter timeout e explicar que CORS continua sendo uma limitação externa.
