@@ -91,3 +91,10 @@
 - Mantida a rota `/pwa-diagnostic/default/` como controle com `viewport-fit=cover`.
 - Publicado deployment Preview para validação no iPhone; produção permanece inalterada até obter evidência do aparelho.
 
+
+
+## 2026-12-12 — Diagnóstico WebKit da faixa superior
+- Instrumentado o hit-test superior central e a elegibilidade estimada de elementos fixed/sticky nas rotas de diagnóstico.
+- Incluída atribuição/licença MIT do verificador adaptado de rexdotsh/ios-pwa-top-blur.
+- Registrada evidência histórica de que o IosHtml já serviu `black-translucent` antes de mudar para `default`; a configuração capturada pelo ícone instalado não pode ser consultada pelo DOM.
+- Nenhuma alteração no shell de produção, manifesto principal, service worker ou armazenamento local.
