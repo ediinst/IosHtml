@@ -20,7 +20,52 @@ async function rollbackDexie(){try{const old=window.IosHtmlBridge.getLegacyStora
 async function restoreDexie(){try{const legacy=window.IosHtmlBridge.getLegacyStorage(),flag=await legacy.get("dexieMigration");if(!flag||flag.status!=="complete")return;const db=await getDexie(),m=await db.meta.get("migration");if(!m||m.status!=="complete")return;const s=await readDexie(db);window.IosHtmlBridge.activateStorage(await makeAdapter(db,legacy),s);const n=document.getElementById("dexieStatus");if(n)n.textContent="Dexie ativo · "+m.projects+" projetos · "+m.files+" arquivos. Rollback disponível."}catch(e){console.warn("Dexie indisponível; IndexedDB legado preservado.",e)}}
 async function loadCM(){if(S.cm)return S.cm;const [c,j,h,css,json]=await Promise.all([import(CDN+"codemirror@6.0.2"),import(CDN+"@codemirror/lang-javascript@6.2.5"),import(CDN+"@codemirror/lang-html@6.4.12"),import(CDN+"@codemirror/lang-css@6.3.1"),import(CDN+"@codemirror/lang-json@6.0.2")]);return S.cm={c,j,h,css,json}}
 async function mountEditor(t){if(!t||t.dataset.cm==="1"||!t.isConnected||t.value.length>1048576)return;try{const m=await loadCM(),box=el("div","cm-host");t.dataset.cm="1";t.hidden=true;t.parentElement.append(box);S.view=new m.c.EditorView({doc:t.value,parent:box,extensions:[m.c.basicSetup,(function(){const p=document.getElementById("edPath")?.value||"";if(/\.(js|jsx|ts|tsx|mjs)$/i.test(p))return m.j.javascript({jsx:true,typescript:/tsx?$/i.test(p)});if(/\.(html?|svg|vue|svelte)$/i.test(p))return m.h.html();if(/\.css$/i.test(p))return m.css.css();if(/\.json$/i.test(p))return m.json.json();return[]})(),m.c.EditorView.updateListener.of(u=>{if(u.docChanged){t.value=u.state.doc.toString();t.dispatchEvent(new Event("input",{bubbles:true}))}})]});S.viewHost=box}catch(e){t.hidden=false;t.dataset.cm="0";console.warn("CodeMirror fallback",e)}}
-async function openSandpack(){const p=window.IosHtmlBridge.getActiveProject();if(!p)return alert("Abra um projeto.");let pkg={};try{pkg=JSON.parse(p.files["package.json"]?.content||"{}")}catch{}const deps=pkg.dependencies||{},framework=deps.vue?"vue":deps.react?"react":deps["@angular/core"]?"angular":null;if(!framework)return alert("Sandpack aceita React, Vue ou Angular nesta integração. Use Preview para HTML; backends exigem runtime separado.");const host=document.getElementById("sandpackRoot");if(!host)return;host.textContent="Iniciando runtime…";try{const [R,D,M]=await Promise.all([import(CDN+"react@18.3.1"),import(CDN+"react-dom@18.3.1/client?external=react"),import(CDN+"@codesandbox/sandpack-react@2.20.0?external=react,react-dom&bundle")]);const f={};for(const[path,v]of Object.entries(p.files))if(v.encoding!=="base64"&&!path.includes("node_modules/"))f["/"+path]={code:v.content};const root=D.createRoot(host);S.root?.unmount?.();S.root=root;root.render(R.createElement(M.Sandpack,{template:framework,files:f,customSetup:{dependencies:deps},theme:"dark",options:{showNavigator:true,showTabs:true,showLineNumbers:true,editorHeight:420,showConsole:true}}))}catch(e){host.textContent="Sandpack indisponível: "+e.message+". Preview HTML preservado.";console.error(e)}}
+async function openSandpack(){
+  window.IosHtmlBridge.flush?.();
+  const p=window.IosHtmlBridge.getActiveProject();
+  if(!p)return alert("Abra um projeto antes de iniciar o ambiente.");
+  let pkg={};try{pkg=JSON.parse(p.files["package.json"]?.content||"{}")}catch{}
+  const deps={...(pkg.dependencies||{}),...(pkg.devDependencies||{})};
+  if(deps.next)return alert("Next.js não está habilitado neste adaptador. Use o Preview HTML ou importe um projeto compatível.");
+  const isVite=!!deps.vite||String(pkg.scripts?.dev||"").includes("vite");
+  const isTs=Object.keys(p.files||{}).some(x=>/(\.tsx?|\.mts)$/i.test(x))||!!deps.typescript;
+  const framework=deps.vue&&!deps.react?"vue":deps.react?"react":deps["@angular/core"]?"angular":null;
+  if(!framework)return alert("Sandpack aceita projetos React, Vue ou Angular nesta integração. Backends e projetos sem framework compatível exigem outro runtime.");
+  const template=framework==="angular"?"angular":framework==="vue"?(isVite?(isTs?"vite-vue-ts":"vite-vue"):"vue"):(isVite?(isTs?"vite-react-ts":"vite-react"):(isTs?"react-ts":"react"));
+  if(!S.sandpackConsent){
+    if(!confirm("O Sandpack executa o projeto no ambiente do CodeSandbox. Os arquivos de código selecionados serão enviados ao serviço externo. Arquivos .env, credenciais, chaves, package.json e lockfiles serão excluídos. Continuar?"))return;
+    S.sandpackConsent=true;
+  }
+  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(ios&&template.startsWith("vite-")&&!confirm("Este projeto usa o runtime Vite/Nodebox do Sandpack. O suporte ao Safari iOS é beta e algumas combinações podem encerrar a aba. O Preview HTML original continuará preservado. Tentar mesmo assim?"))return;
+  const host=document.getElementById("sandpackRoot");
+  if(!host)return alert("Abra a área Arquivos do projeto para carregar o runtime.");
+  host.textContent="Preparando arquivos seguros para o Sandpack…";
+  try{
+    const [R,D,M]=await Promise.all([
+      import(CDN+"react@18.3.1"),
+      import(CDN+"react-dom@18.3.1/client?external=react"),
+      import(CDN+"@codesandbox/sandpack-react@2.20.0?external=react,react-dom&bundle")
+    ]);
+    const files={},blocked=/(^|\/)(\.env(?:\.[^/]*)?|\.npmrc|\.yarnrc|\.netrc|\.pypirc|\.gitconfig|\.vercel|\.supabase|\.ssh|\.git|node_modules|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|npm-shrinkwrap\.json)(\/|$)/i;
+    const secrets=/(^|\/)(credentials?|secrets?|firebase-adminsdk[^/]*)(\.[^/]*)?$/i;
+    const keyFiles=/\.(pem|key|p12|pfx|jks|keystore|crt|cer|der|sqlite|db)$/i;
+    let bytes=0,skipped=0;
+    for(const[path,file]of Object.entries(p.files||{})){
+      if(file.encoding==="base64"||blocked.test(path)||secrets.test(path)||keyFiles.test(path)){skipped++;continue}
+      const size=new TextEncoder().encode(file.content).byteLength;
+      if(size>512*1024||bytes+size>5*1024*1024||Object.keys(files).length>=500){skipped++;continue}
+      files["/"+path.replace(/^\/+/,"")]={code:file.content};bytes+=size;
+    }
+    if(!Object.keys(files).length)throw Error("Nenhum arquivo de código permitido dentro dos limites do runtime.");
+    const safeDeps=Object.fromEntries(Object.entries(deps).filter(([name,version])=>typeof version==="string"&&!/^(workspace:|file:|link:|git\+|https?:)/i.test(version)));
+    host.textContent="";
+    const root=D.createRoot(host);S.root?.unmount?.();S.root=root;
+    root.render(R.createElement(M.Sandpack,{template,files,customSetup:{dependencies:safeDeps},theme:"dark",options:{showNavigator:true,showTabs:true,showLineNumbers:true,editorHeight:420,showConsole:true,showConsoleButton:true}}));
+    if(skipped)console.info("Sandpack: "+skipped+" arquivos omitidos por segurança, tipo binário ou limite.");
+    host.scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){host.textContent="Sandpack indisponível: "+e.message+". O Preview HTML original continua disponível.";console.error("IosHtml Sandpack:",e)}
+}
 document.addEventListener("click",async e=>{const g=e.target.closest("[data-github-action]");if(g){try{const a=g.dataset.githubAction;if(a==="connect")location.href=API+"/start";if(a==="repositories")await listRepos();if(a==="disconnect"){await api("logout",{}, {method:"POST"});document.getElementById("ghRepositories").replaceChildren();await refreshGithub()}}catch(x){status(x.message,true)}return}const a=e.target.closest("[data-advanced-action]");if(!a)return;const v=a.dataset.advancedAction;if(v==="zip")document.getElementById("fZipAdvanced").click();if(v==="dexie-migrate")await migrateDexie();if(v==="dexie-rollback")await rollbackDexie();if(v==="sandpack")await openSandpack()});
 document.addEventListener("change",e=>{if(e.target.id==="fZipAdvanced"&&e.target.files[0]){const f=e.target.files[0];e.target.value="";importZip(f)}});
 function init(){const q=new URLSearchParams(location.search);if(q.has("github")||q.has("github_error")){if(q.has("github_error"))status("Falha OAuth GitHub: "+q.get("github_error"),true);history.replaceState({},"",location.pathname+location.hash)}const obs=new MutationObserver(()=>{const t=document.getElementById("edText");if(t&&!t.dataset.cm)mountEditor(t);if(S.viewHost&&!S.viewHost.isConnected){S.view?.destroy();S.view=null;S.viewHost=null}});obs.observe(document.getElementById("view")||document.body,{childList:true,subtree:true});const addZip=()=>{const old=document.querySelector('[data-action="importZip"]');if(old&&!document.querySelector('[data-advanced-action="zip"]')){const b=el("button","btn","Importar ZIP avançado");b.dataset.advancedAction="zip";old.parentElement.append(b)}};new MutationObserver(addZip).observe(document.getElementById("view")||document.body,{childList:true,subtree:true});addZip();window.IosHtmlAppReady?.then(()=>{refreshGithub();restoreDexie()})}
