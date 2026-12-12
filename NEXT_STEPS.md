@@ -121,3 +121,13 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 5. Reabrir a nova instalação e testar faixa superior, dock/safe areas, cinco abas, editor, importação HTML/ZIP/pasta, exportação/importação de backup e Preview fullscreen.
 6. Confirmar que os projetos existentes continuam presentes. Se não estiverem, restaurar a partir do backup validado sem apagar a origem até concluir a comparação.
 7. Produção só poderá ser atualizada após aprovação específica; o Preview não altera o domínio principal.
+
+## Validação do shell flex v21 no iPhone
+1. Abrir o PWA principal com internet, aguardar a atualização e fechar/reabrir normalmente; não desinstalar nem limpar dados.
+2. Na aba Ferramentas, executar Diagnóstico da tela e conferir `#top`, `#app`, `#view` e `#tabs`.
+3. Confirmar que `#top.top` está dentro de `#app`, que o topo de `#view` coincide com o fim do cabeçalho e que o fim de `#view` coincide com o início de `#tabs`.
+4. Confirmar que o fim de `#tabs` coincide com o fim do viewport e que os cinco botões ficam acima do indicador de início, com a safe area inferior dentro do dock.
+5. Testar rolagem longa em todas as abas e teclado aberto nos campos e no editor; confirmar que o dock não cobre o conteúdo e que o conteúdo não fica preso sob o cabeçalho.
+6. Testar Preview fullscreen, retorno, orientação vertical/horizontal e tema claro/escuro.
+7. Regressão: abrir projetos existentes, editar/salvar arquivo, importar HTML/ZIP/pasta e exportar backup. Não usar limpeza de dados ou reinstalação como teste.
+8. Enviar o JSON do diagnóstico e uma captura completa da tela para validar o posicionamento físico. HTTP 200 e inspeção de código não comprovam o resultado visual no aparelho.
