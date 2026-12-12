@@ -80,3 +80,17 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - [x] JavaScript principal, módulo avançado e service worker passaram na compilação estática; CSS passou na verificação estrutural de chaves.
 - [ ] Validar visualmente no PWA instalado em iPhone: Dynamic Island, faixa superior, dock inferior, teclado, rolagem e preview fullscreen.
 - [ ] Confirmar atualização do service worker v14 no dispositivo e executar regressão de navegação/editor/importação/backup.
+
+
+## Correção estrutural mobile — v15
+- [x] Consolidado o CSS em um único bloco principal e removida a camada visual v14 separada.
+- [x] Removida a combinação conflitante de inset:0 com altura explícita 100vh/100dvh no shell.
+- [x] Em PWA standalone/fullscreen, o limite inferior do shell considera env(safe-area-inset-bottom); nav.tabs mantém o padding seguro interno.
+- [x] Tela inicial reconstruída com CTA principal, grade regular de quatro ações e recursos secundários sob demanda.
+- [x] ZIP avançado agora é montado no slot dedicado, sem criar uma linha órfã na grade.
+- [x] Corrigido o botão Colar código, que antes não tinha tratamento para data-action=paste.
+- [x] URL e colagem permanecem funcionais, mas recolhidas inicialmente para reduzir altura da tela.
+- [x] Sintaxe estática do script principal, módulo avançado e service worker aprovada; CSS com chaves balanceadas.
+- [x] Cache do service worker atualizado para ioshtml-shell-v15.
+- [ ] Validar visualmente no PWA instalado em iPhone: faixa inferior, safe area, teclado, rolagem e dock.
+- [ ] Executar regressão manual no iPhone para ZIP comum/avançado, HTML, pasta, URL, colagem, favoritos, pesquisa, projetos recentes e Preview fullscreen.
