@@ -71,3 +71,8 @@
 - Navegação inferior refinada com indicador ativo discreto e safe areas preservadas.
 - Tema escuro mantido; editor, CodeMirror, Sandpack e Preview preservados.
 - Cache do service worker atualizado para ioshtml-shell-v16.
+
+## 2026-12-12 — Diagnóstico de viewport iOS/PWA v17
+- Adicionado painel de diagnóstico copiável em Ferramentas para medir viewport, visualViewport, safe areas e limites dos elementos estruturais.
+- Incrementado o cache PWA para ioshtml-shell-v17.
+- Nenhuma alteração de geometria/layout ou persistência; correção do dock fica condicionada aos dados reais do iPhone.
