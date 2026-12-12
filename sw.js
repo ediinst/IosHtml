@@ -1,4 +1,4 @@
-const CACHE = "ioshtml-shell-v11";
+const CACHE = "ioshtml-shell-v12";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -21,7 +21,7 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin) return;
   const scopeURL = new URL(self.registration.scope);
   const diagnosticPath = new URL("pwa-diagnostic/", scopeURL).pathname;
-  if (url.pathname.startsWith(diagnosticPath)) return;
+  if (url.pathname.startsWith(diagnosticPath) || url.pathname.startsWith(new URL("api/", scopeURL).pathname)) return;
   if (request.mode === "navigate") {
     const appIndexURL = new URL("index.html", scopeURL).href;
     const isAppShellNavigation = url.pathname === scopeURL.pathname || url.pathname === appIndexURL.replace(scopeURL.origin, "");
