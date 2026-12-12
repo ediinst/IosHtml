@@ -172,3 +172,5 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 **Limitações atuais:** o preview `srcdoc` continua não sendo um servidor de desenvolvimento. Imports de módulos complexos, builds/frameworks, backend, CORS e APIs externas podem exigir um runtime específico. A persistência principal ainda mantém conteúdo binário em Base64 no estado legado; o adaptador Dexie existente grava Blob, mas converte na fronteira com o estado da aplicação.
 
 - O explorador de arquivos também ganhou busca incremental por nome e caminho, sem reconstruir a tela inteira a cada tecla.
+
+**Validação da entrega (12/12/2026):** CI aprovado com 15 testes; publicação READY na URL oficial `https://edin-ioshtml.vercel.app`. Os testes automatizados não substituem a validação física no Safari/PWA do iPhone.
