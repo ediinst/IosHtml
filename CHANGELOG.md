@@ -54,3 +54,13 @@
 - Mantidos o cabeçalho opaco como filho direto de body, as cinco abas e o preview fullscreen sem novos controles.
 - Incrementado o cache PWA para v14.
 - Sem alterações em dados locais, IndexedDB, importadores, editor funcional, Sandpack, Dexie, zip.js ou API GitHub isolada.
+
+
+## 2026-12-12 — Correção estrutural e home v15
+- Substituída a sobreposição de CSS v14 por uma folha principal consolidada.
+- Refeito o shell flexível para evitar altura explícita conflitante com os insets; compensação inferior condicionada a standalone/fullscreen.
+- Reorganizada a home com Novo projeto em destaque, quatro ações em grade, ZIP avançado em slot próprio e URL/colagem recolhidas.
+- Corrigido o handler ausente de data-action=paste.
+- Atualizada a injeção de ZIP avançado no módulo workspace para usar [data-advanced-slot].
+- Atualizado o cache PWA para v15.
+- Preservados IndexedDB, importadores, arquivos de usuário, cinco abas, preview fullscreen e integração GitHub isolada.
