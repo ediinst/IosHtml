@@ -77,3 +77,10 @@
 ## Regra de alteração do viewport iOS/PWA
 Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o shell, consultar os registros WebKit relacionados e comparar a rota isolada `/pwa-diagnostic/auto/` com `/pwa-diagnostic/default/` no mesmo iPhone. Não inferir o comportamento físico a partir de `screen.height` ou de simulação desktop. Não publicar mudança no shell de produção sem medição real do PWA instalado, incluindo cabeçalho, dock e safe area inferior. Preservar IndexedDB e o PWA instalado.
 
+
+
+## Diagnóstico do topo iOS
+- Não tratar `meta apple-mobile-web-app-status-bar-style=default` no HTML atual como prova do valor capturado pelo ícone já instalado.
+- O histórico do repositório contém versão com `black-translucent` (commit `ecb687a0602caa67ce85da3a433ace5636d683e9`); o estado armazenado no shell do PWA não é legível via DOM.
+- Usar `/pwa-diagnostic/no-meta/` como instalação de teste separada; nunca orientar remoção do PWA principal ou limpeza do IndexedDB para este diagnóstico.
+- Interpretar o checker como estimativa do algoritmo público WebKit, não como confirmação do compositor iOS. Exigir comparação real no iPhone e, se disponível, Web Inspector.
