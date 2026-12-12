@@ -100,3 +100,8 @@ Sandpack filtra segredos e arquivos de configuração sensíveis antes de enviar
 ## Diagnóstico de viewport — localização v18
 - O painel é renderizado pelo template da aba Ferramentas (ea). Não deve aparecer na tela de Arquivos (Pr/Qs).
 - A delegação de eventos global trata os data-action viewportRefresh e viewportCopy.
+
+## Geometria do shell iOS/PWA — v19
+- #app é fixado ao viewport com inset:0, sem extensão negativa em modo standalone/fullscreen.
+- nav.tabs reserva a safe area inferior internamente por padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5px).
+- A safe area inferior deve ser contabilizada uma única vez; não replicar compensação no bottom de #app.
