@@ -131,3 +131,18 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 6. Testar Preview fullscreen, retorno, orientação vertical/horizontal e tema claro/escuro.
 7. Regressão: abrir projetos existentes, editar/salvar arquivo, importar HTML/ZIP/pasta e exportar backup. Não usar limpeza de dados ou reinstalação como teste.
 8. Enviar o JSON do diagnóstico e uma captura completa da tela para validar o posicionamento físico. HTTP 200 e inspeção de código não comprovam o resultado visual no aparelho.
+
+
+## Resultado da validação do shell v21 — 2026-12-12
+- [x] PWA standalone no iPhone: viewport 430 × 873 px.
+- [x] Cabeçalho 44 px, conteúdo 734 px, dock 95 px.
+- [x] `#app.bottom = #tabs.bottom = innerHeight = 873 px`; sem espaço residual abaixo do dock.
+- [x] Safe area inferior de 34 px está dentro do dock; não compensar os 59 px de diferença entre screen e viewport.
+- [x] Deployment de produção READY no commit `423fccd59d74d28c283f88dd42524b70bd6e81b2`, alias oficial `https://edin-ioshtml.vercel.app`.
+
+### Regressões ainda necessárias (não bloqueiam a confirmação da geometria portrait)
+1. Testar rolagem longa nas cinco abas e em telas internas extensas.
+2. Abrir teclado em campos, importação e editor; verificar viewport, foco e dock.
+3. Testar orientação landscape e retorno a portrait.
+4. Abrir Preview fullscreen e testar retorno.
+5. Regressão funcional com projeto de teste: criar, editar/salvar, importar HTML/ZIP/pasta e exportar backup. Não usar projetos pessoais como cobaia e não limpar IndexedDB.
