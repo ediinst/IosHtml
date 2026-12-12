@@ -18,7 +18,7 @@
 A aplicação mantém armazenamento em IndexedDB, com fallback em memória. Importadores suportam URL (CORS dependente), HTML/HTM, ZIP, pasta e código colado. Os limites operacionais estão documentados em README.md.
 
 ## Service worker
-- Cache versionado: `ioshtml-shell-v8`.
+- Cache versionado: `ioshtml-shell-v14`.
 - Instalação pré-carrega o shell e os ícones.
 - Navegação do shell raiz usa network-first e fallback offline restrito ao shell principal.
 - Rotas sob `/pwa-diagnostic/` passam sem interceptação pelo service worker.
@@ -54,7 +54,7 @@ As quatro variantes de `pwa-diagnostic/` possuem manifestos próprios. Não comp
 - CodeMirror 6.0.2: substitui visualmente textarea por editor avançado e sincroniza input para manter autosave existente. Fallback original em caso de falha.
 - Sandpack 2.20.0: execução sob demanda para React/Vue/Angular detectados em package.json; não substitui runtime backend.
 - GitHub: integração desativada na interface e no cliente; API OAuth preservada isoladamente em `api/github/[action].js` para possível ativação futura. Não é dependência dos fluxos ativos.
-- PWA: cache `ioshtml-shell-v13`; endpoints `/api/` ignorados pelo service worker.
+- PWA: cache `ioshtml-shell-v14`; endpoints `/api/` ignorados pelo service worker.
 
 A API isolada conserva os limites e verificações de segurança implementados anteriormente, mas não há fluxo cliente ativo nem validação end-to-end configurada.
 
