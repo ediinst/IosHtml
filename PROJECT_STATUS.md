@@ -23,3 +23,17 @@
 
 ## Limitação conhecida
 O blur é associado ao efeito de composição/scroll-edge do WebKit em PWAs instalados. Não existe API web oficial para desativar esse efeito. A publicação foi validada no Vercel, mas o resultado visual final depende de teste no dispositivo.
+
+
+## Importação — implementação no código-fonte
+- index.html atualizado na branch main com classificação de arquivos-fonte modernos, análise heurística de tecnologias e scripts, pré-validação de ZIP/pasta/HTML e verificação estimada de quota antes da leitura ou extração de conteúdo.
+- Restauração de backup passou a validar limite de arquivos, tamanho por arquivo, tamanho total, ID do projeto e caminhos declarados no manifesto.
+- Cache do service worker atualizado para ioshtml-shell-v9 para invalidar o shell anterior.
+- O esquema do IndexedDB não foi alterado; projetos existentes não foram migrados, apagados ou regravados em lote.
+
+## Validação pendente desta alteração
+- Confirmar sintaxe JavaScript estática após o commit.
+- Executar testes funcionais de ZIP, pasta, HTML, backup e análise de tecnologia.
+- Publicar todos os arquivos atuais no Vercel e verificar estado READY e árvore do deployment.
+- Validar importação e persistência no PWA instalado em iPhone; não há confirmação de dispositivo nesta etapa.
+- Limitações preservadas: importação por URL ainda depende de CORS e seu fluxo atual ainda lê a resposta como texto; streaming real, armazenamento por arquivo/Blob, runtime de módulos e build de frameworks não fazem parte desta alteração.
