@@ -226,3 +226,5 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - A falha `this.options.locations` foi causada pela colisão do helper global `qi` do preflight de armazenamento com o helper `qi` interno do Acorn no script clássico. O preflight do aplicativo agora se chama `checkStorageSpace`; HTML, pasta e ZIP usam esse nome.
 - O módulo ESM de inteligência declara `$` e `el` localmente.
 - E2E comprova que o `qi` global remanescente pertence ao Acorn, que `checkStorageSpace` existe, que o evento `change` ocorre e que o fluxo abre a revisão em Chromium/WebKit.
+
+- A importação por URL também usa `checkStorageSpace`; os quatro fluxos de importação (ZIP, HTML, pasta e URL) não chamam o identificador interno `qi` do Acorn.

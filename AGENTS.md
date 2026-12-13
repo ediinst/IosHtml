@@ -184,3 +184,5 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Evitar nomes globais curtos em scripts clássicos que incorporam bibliotecas. Não reutilizar nomes internos de parsers/compactadores; usar nomes explícitos e testar o binding global real.
 - Módulos ESM devem declarar seus próprios helpers DOM (`$`, `el`) e nunca depender de bindings locais do script inline.
 - O E2E deve validar a seleção real, o evento `change`, a revisão e renderização das áreas Salvos/Ferramentas nos motores Chromium e WebKit.
+
+- Garantir que o preflight `checkStorageSpace` seja usado por todos os fluxos: ZIP, HTML, pasta e URL. Não testar helper privado por `window`; provar o binding por teste de fonte e pelo fluxo real no navegador.

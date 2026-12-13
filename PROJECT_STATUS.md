@@ -304,3 +304,5 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Renomeado o helper do aplicativo para `checkStorageSpace` em importação HTML, pasta e ZIP.
 - Helpers DOM `$` e `el` declarados no módulo ESM de inteligência.
 - A suíte E2E agora verifica o binding global, evento `change`, importação MIME genérico, revisão, re-tentativa, biblioteca e grafo. A aprovação do CI e deployment desta revisão ainda deve ser confirmada.
+
+- Corrigida a última chamada residual do helper `qi` na importação por URL. Agora ZIP, HTML, pasta e URL usam `checkStorageSpace`; o teste de regressão exige exatamente quatro call sites e o E2E valida o fluxo real sem presumir que helper privado seja global.

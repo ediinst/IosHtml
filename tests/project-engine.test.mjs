@@ -260,6 +260,7 @@ test("storage preflight helper has a unique name, separate from Acorn's qi helpe
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /async function checkStorageSpace\(t,e="importação"\)/);
   assert.match(html, /await checkStorageSpace\(file\.size,"importação HTML"\)/);
+  assert.equal((html.match(/await checkStorageSpace\(/g) || []).length, 4);
   assert.doesNotMatch(html, /async function qi\(t,e="importação"\)/);
 });
 test("project intelligence module owns its DOM query and element helpers", () => {

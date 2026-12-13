@@ -212,3 +212,5 @@
 ## 2026-12-13 — correção final da colisão `qi`
 - Renomeado o preflight de armazenamento para `checkStorageSpace` nos fluxos HTML, pasta e ZIP, eliminando colisão com o helper global `qi` do Acorn.
 - Teste E2E verifica bindings globais, evento `change`, importação HTML, revisão e renderização da biblioteca/grafo em Chromium e WebKit.
+
+- Corrigida a chamada residual do preflight na importação por URL; os quatro fluxos usam o helper com nome exclusivo.
