@@ -166,3 +166,5 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Antes de restaurar, preservar automaticamente o conteúdo atual como ponto de retorno. Histórico usa chaves `v:<projectId>:<encodedPath>` no adaptador KV atual, sem mudar o schema do IndexedDB.
 - O histórico não faz parte do backup ZIP atual; documentar isso claramente. Migração Blob/ArrayBuffer continua bloqueada até backup completo real exportado e validado.
 - Exclusão permanente de projeto requer confirmação explícita e deve limpar chaves de histórico associadas; lixeira/restauração não deve apagar histórico.
+
+- Cache do shell atual: `ioshtml-shell-v25`. O histórico manual de arquivos não integra o ZIP de backup; nunca afirmar o contrário.
