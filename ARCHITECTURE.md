@@ -191,3 +191,6 @@ GitHub Actions run 44 validou a sintaxe dos quatro módulos principais e executo
 - A biblioteca de Salvos agrega assets de projetos e eventos recentes a partir dos registros locais.
 - `project-engine.js` retorna até 500 arestas de referência resolvidas e até 250 referências ausentes. Ferramentas exibe uma visão textual limitada a 40 arestas e 30 ausências.
 - O grafo é uma análise estática heurística; não é um grafo de runtime e não resolve todos os aliases ou módulos de frameworks.
+
+## CI de integração — 2026-12-13
+GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. Cobertura source-level; não substitui DOM real, IndexedDB, stress test ou Safari iOS.
