@@ -236,3 +236,5 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - O teste E2E passou em Chromium e WebKit para `.HTML` com MIME `application/octet-stream`, incluindo evento `change`, janela Revisar importação, aceitar, criação do projeto, conteúdo e ponto de entrada, rejeição de `.txt`, cancelamento e re-tentativa do mesmo arquivo.
 - CI `49162098074`: sucesso; 4/4 testes E2E aprovados, 0 falhas. Deployment de produção READY no commit `3890d0c1b50b9715fc5ecaef36b1cd9914eb1f05`.
 - Limitação explícita: ainda falta validar o seletor Arquivos e o PWA instalado em um iPhone físico.
+
+- Todos os `data-action` primários são tratados pelo listener delegado; ações de Dexie/Sandpack/ZIP avançado e ações de inteligência têm listeners nos módulos. Cancelamento de exclusão limpa o estado de confirmação sem mutar o projeto.

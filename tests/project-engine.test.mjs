@@ -274,3 +274,23 @@ test("service worker precaches the HTML importer under a fresh shell version", (
   assert.match(sw, /ioshtml-shell-v28/);
   assert.match(sw, /"\.\/modules\/html-import\.js"/);
 });
+
+test("every declared primary action has a delegated click-handler branch", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const handler = html.slice(html.indexOf('document.addEventListener("click"'), html.indexOf("function ga("));
+  const actions = [...new Set([...html.matchAll(/data-action=["']([^"']+)["']/g)].map(match => match[1]))];
+  const missing = actions.filter(action => !handler.includes('p==="' + action + '"'));
+  assert.deepEqual(missing, []);
+});
+test("advanced and project-intelligence actions have module handlers", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const advanced = readFileSync(new URL("../modules/advanced-workspace.js", import.meta.url), "utf8");
+  const intelligence = readFileSync(new URL("../modules/project-intelligence.js", import.meta.url), "utf8");
+  for (const action of ["dexie-migrate", "dexie-rollback"]) assert.ok(html.includes('data-advanced-action="' + action + '"'));
+  for (const action of ["dexie-migrate", "dexie-rollback", "zip", "sandpack"]) assert.ok(advanced.includes('"' + action + '"'));
+  for (const action of ["open", "meta", "analyze", "hit", "asset"]) assert.ok(intelligence.includes('b.dataset.piAction==="'+action+'"'));
+});
+test("cancelled dependency warning disarms the delete button without deleting the file", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /if\(refs\.length&&!confirm\([\s\S]{0,300}P\.confirm=null;wt\(\);return\}/);
+});

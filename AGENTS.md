@@ -194,3 +194,6 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - O teste E2E passou em Chromium e WebKit para `.HTML` com MIME `application/octet-stream`, incluindo evento `change`, janela Revisar importação, aceitar, criação do projeto, conteúdo e ponto de entrada, rejeição de `.txt`, cancelamento e re-tentativa do mesmo arquivo.
 - CI `49162098074`: sucesso; 4/4 testes E2E aprovados, 0 falhas. Deployment de produção READY no commit `3890d0c1b50b9715fc5ecaef36b1cd9914eb1f05`.
 - Limitação explícita: ainda falta validar o seletor Arquivos e o PWA instalado em um iPhone físico.
+
+- Ao cancelar confirmação de exclusão com dependências, limpar o estado de confirmação e rerenderizar; o botão deve voltar a dizer `Excluir arquivo` e o arquivo permanece intacto.
+- Cada `data-action` declarado deve ter branch no listener delegado; ações avançadas e de inteligência devem ter handlers nos módulos próprios.

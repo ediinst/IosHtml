@@ -256,3 +256,5 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 - O teste E2E passou em Chromium e WebKit para `.HTML` com MIME `application/octet-stream`, incluindo evento `change`, janela Revisar importação, aceitar, criação do projeto, conteúdo e ponto de entrada, rejeição de `.txt`, cancelamento e re-tentativa do mesmo arquivo.
 - CI `49162098074`: sucesso; 4/4 testes E2E aprovados, 0 falhas. Deployment de produção READY no commit `3890d0c1b50b9715fc5ecaef36b1cd9914eb1f05`.
 - Limitação explícita: ainda falta validar o seletor Arquivos e o PWA instalado em um iPhone físico.
+
+- [ ] Confirmar CI com cobertura estática de todos os botões e E2E do cancelamento que verifica desarme do botão, além de verificar produção com cache v29.
