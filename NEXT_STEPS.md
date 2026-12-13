@@ -194,3 +194,11 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 ## Evidência de CI — 2026-12-13
 - [x] Run 44: 17 testes aprovados, 0 falhas; sintaxe dos módulos de inteligência validada.
 - [ ] Validar a biblioteca, busca, análise e persistência no PWA instalado no iPhone; o CI não substitui essa etapa.
+
+
+## Pós-publicação — 2026-12-13
+1. Abrir somente `https://edin-ioshtml.vercel.app` no PWA instalado; aguardar o shell v24 atualizar e fechar/reabrir normalmente, sem desinstalar nem limpar dados.
+2. Em Salvos, criar metadados de um projeto de teste (categoria, tags e descrição), navegar para outra aba e voltar; confirmar persistência.
+3. Testar filtros, ordenação e busca por texto em arquivos; tocar num resultado e confirmar abertura do arquivo/linha.
+4. Executar Analisar em um projeto de teste e confirmar que o resumo permanece após fechar/reabrir o PWA.
+5. Enviar uma captura da área Salvos e o resultado dos fluxos para validar a camada visual real no iPhone.
