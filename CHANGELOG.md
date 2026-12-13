@@ -154,3 +154,12 @@
 - Adicionada busca incremental por nome/caminho no explorador de arquivos.
 
 - Validação automatizada: 15 testes aprovados; publicação de produção concluída em `edin-ioshtml.vercel.app`.
+
+
+## 2026-12-13 — Biblioteca e inteligência de projetos
+- Adicionada biblioteca de projetos em Salvos com categorias, tags, descrição, filtros e ordenação.
+- Adicionada busca local no conteúdo textual com arquivo, linha e trecho de contexto.
+- Adicionada análise estrutural sob demanda com resumo de saúde, frameworks, referências ausentes, problemas e assets.
+- Metadados e atividade são persistidos no registro existente do projeto; compatibilidade com projetos antigos sem metadados preservada.
+- Adicionados módulos puros de inteligência e testes de inventário, busca e imutabilidade; service worker atualizado para v24.
+- Nenhuma migração de armazenamento, exclusão de projetos ou alteração dos limites de importação foi realizada.
