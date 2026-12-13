@@ -152,7 +152,7 @@ test("explorador de arquivos filtra caminhos sem reconstruir a tela inteira", ()
   assert.match(html, /paths=Object\.keys\(t\)\.filter/);
 });
 
-import { projectStats, health, scanText } from "../modules/project-intelligence.js";
+import { projectStats, health, scanText } from "../modules/project-intelligence-core.js";
 test("project intelligence calcula inventário, pesquisa textual e saúde sem alterar arquivos", () => {
   const project = { files: {
     "index.html": { encoding: "utf8", content: "<h1>Projeto alfa</h1><script src='app.js'></script>" },
