@@ -159,3 +159,10 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Eventos de arquivo ficam limitados aos 40 mais recentes no próprio metadado do projeto.
 
 - GitHub Actions run 77 validou os módulos e aprovou 19 testes; inclui a paginação/filtros do explorador, ligações estáticas do grafo e integração de assets/atividade. Ainda exigir teste real do PWA no iPhone.
+
+
+## Histórico local e exclusão — 13/12/2026
+- Histórico manual é limitado a cinco versões por arquivo e 256 KB por versão; apenas arquivos UTF-8 editáveis são elegíveis. Não aumentar limites sem testes de quota/memória.
+- Antes de restaurar, preservar automaticamente o conteúdo atual como ponto de retorno. Histórico usa chaves `v:<projectId>:<encodedPath>` no adaptador KV atual, sem mudar o schema do IndexedDB.
+- O histórico não faz parte do backup ZIP atual; documentar isso claramente. Migração Blob/ArrayBuffer continua bloqueada até backup completo real exportado e validado.
+- Exclusão permanente de projeto requer confirmação explícita e deve limpar chaves de histórico associadas; lixeira/restauração não deve apagar histórico.
