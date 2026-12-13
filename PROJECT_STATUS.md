@@ -247,3 +247,11 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - O workflow verificou sintaxe de `project-engine.js`, `advanced-workspace.js`, `project-intelligence.js` e `project-intelligence-core.js`.
 - Testes adicionais cobrem busca assíncrona cancelável, limite de 80 resultados e imutabilidade dos dados do projeto.
 - Ainda não há teste de navegador automatizado nem confirmação visual/funcional no PWA instalado após a nova versão.
+
+
+## Publicação da biblioteca — 2026-12-13
+- Vercel deployment `dpl_B7cxgqkfdu9Q1iBVQPE8agMqMoeQ`, target production, estado READY, commit `bc502e6f456c00e0f8c2e4df407310859ba28689`.
+- Alias único de produção verificado: `https://edin-ioshtml.vercel.app`; consulta Vercel confirmou que o alias aponta para a nova implantação.
+- Runtime errors agregados no projeto: nenhum encontrado na janela consultada de 1 hora.
+- A validação HTTP externa direta não foi concluída neste ambiente; o deployment READY e o vínculo do alias foram confirmados pela API Vercel.
+- O PWA instalado não foi manipulado e não houve teste visual físico nesta etapa.
