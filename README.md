@@ -167,7 +167,7 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - A revisão estrutural agora reconhece referências em `srcset`, imports laterais de JavaScript e imports CSS.
 - O ZIP avançado exibe progresso e permite cancelar antes da criação do projeto.
 - O preview local agora tenta incorporar recursos `src`, `poster`, `srcset`, fontes de mídia e `@import` CSS.
-- O painel e os experimentos de diagnóstico de viewport foram removidos; o cache do PWA foi atualizado para v23.
+- O painel e os experimentos de diagnóstico de viewport foram removidos; o cache do PWA foi atualizado para v25.
 
 **Limitações atuais:** o preview `srcdoc` continua não sendo um servidor de desenvolvimento. Imports de módulos complexos, builds/frameworks, backend, CORS e APIs externas podem exigir um runtime específico. A persistência principal ainda mantém conteúdo binário em Base64 no estado legado; o adaptador Dexie existente grava Blob, mas converte na fronteira com o estado da aplicação.
 
@@ -207,3 +207,5 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - O histórico usa chaves adicionais no adaptador de armazenamento já existente; não altera a versão/esquema do IndexedDB e não migra projetos automaticamente.
 - O histórico é local e não é incluído no ZIP de backup completo nesta versão. Exporte o backup do projeto antes de alterações importantes.
 - A exclusão permanente na Lixeira agora exige confirmação; os pontos de restauração do projeto são limpos junto com a exclusão permanente.
+
+**Histórico e proteção:** o shell atual usa cache v25. CI run 91 aprovou 20 testes (0 falhas), incluindo histórico local limitado e confirmação de exclusão permanente.
