@@ -170,3 +170,11 @@ Resolução de recursos no preview:
 Diagnóstico de viewport e páginas experimentais foram removidos. O service worker agora usa `ioshtml-shell-v23`.
 
 - A busca do explorador mantém o campo montado e atualiza apenas `#fileTree`; a filtragem é por nome/caminho, não por conteúdo.
+
+
+## Catálogo e inteligência de projetos — 2026-12-13
+- `modules/project-intelligence-core.js`: funções puras para inventário, estimativa de tamanho, busca textual local e cálculo de saúde estrutural.
+- `modules/project-intelligence.js`: interface da biblioteca Salvos, filtros, ordenação, ações de metadados, análise e navegação para arquivos encontrados.
+- A ação `project/meta` persiste categoria, tags, descrição, atividade limitada e resumo de análise dentro de `project.meta`; não altera o esquema IndexedDB nem exige migração.
+- A busca textual percorre arquivos UTF-8 reconhecidos por extensão, ignora binários e arquivos acima de 1 MiB, e limita os resultados a 80 ocorrências. O índice é calculado sob demanda, não armazenado permanentemente.
+- Service worker v24 pré-carrega ambos os módulos de inteligência. A estratégia de navegação e o banco legado permanecem inalterados.
