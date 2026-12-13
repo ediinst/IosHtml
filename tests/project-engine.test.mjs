@@ -183,3 +183,12 @@ test("file tree uses bounded pagination and type filters", () => {
   assert.match(html, /id="fileType"/);
   assert.match(html, /P\.fileLimit\+=250/);
 });
+
+test("project intelligence UI includes local asset catalog, recent activity, and dependency graph", () => {
+  const moduleSource = readFileSync(new URL("../modules/project-intelligence.js", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(moduleSource, /Biblioteca de assets/);
+  assert.match(moduleSource, /Atividade recente/);
+  assert.match(moduleSource, /Grafo de dependências/);
+  assert.match(html, /Arquivo salvo:/);
+});
