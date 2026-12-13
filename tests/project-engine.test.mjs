@@ -152,7 +152,7 @@ test("explorador de arquivos filtra caminhos sem reconstruir a tela inteira", ()
   assert.match(html, /paths=Object\.keys\(t\)\.filter/);
 });
 
-import { projectStats, health, scanText } from "../modules/project-intelligence-core.js";
+import { projectStats, health, scanText, scanTextAsync } from "../modules/project-intelligence-core.js";
 test("project intelligence calcula inventário, pesquisa textual e saúde sem alterar arquivos", () => {
   const project = { files: {
     "index.html": { encoding: "utf8", content: "<h1>Projeto alfa</h1><script src='app.js'></script>" },
@@ -166,4 +166,12 @@ test("project intelligence calcula inventário, pesquisa textual e saúde sem al
   assert.equal(scanText(project, "projeto").length, 2);
   assert.ok(health({issues:[],missingReferenceCount:0,warnings:[]}) === 100);
   assert.equal(JSON.stringify(project), before);
+});
+
+test("busca textual assíncrona permite cancelamento e limita resultados", async () => {
+  const project = { files: Object.fromEntries(Array.from({length:250},(_,i)=>["src/file"+i+".js",{encoding:"utf8",content:"const value = 'needle';"}])) };
+  const cancelled = await scanTextAsync(project,"needle",{shouldCancel:()=>true});
+  assert.deepEqual(cancelled,[]);
+  const hits = await scanTextAsync(project,"needle");
+  assert.equal(hits.length,80);
 });
