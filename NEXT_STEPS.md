@@ -247,3 +247,5 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 4. Testar no iPhone/PWA a seleção pelo app Arquivos, importação, edição, preview e backup/restauração; WebKit Linux não substitui Safari iOS.
 
 - [ ] Confirmar CI após remover a asserção incorreta de que o helper privado do IIFE estaria em `window` e incluir a chamada da importação por URL no teste de colisão.
+
+- [ ] Confirmar CI Chromium/WebKit e confirmar que o PWA instalado recebe `ioshtml-shell-v28`.

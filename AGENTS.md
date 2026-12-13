@@ -186,3 +186,5 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - O E2E deve validar a seleção real, o evento `change`, a revisão e renderização das áreas Salvos/Ferramentas nos motores Chromium e WebKit.
 
 - Garantir que o preflight `checkStorageSpace` seja usado por todos os fluxos: ZIP, HTML, pasta e URL. Não testar helper privado por `window`; provar o binding por teste de fonte e pelo fluxo real no navegador.
+
+- Sempre incrementar a versão do cache do service worker quando `index.html` ou módulos pré-cacheados mudarem; o teste verifica a versão e a inclusão do leitor HTML.

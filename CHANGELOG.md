@@ -214,3 +214,5 @@
 - Teste E2E verifica bindings globais, evento `change`, importação HTML, revisão e renderização da biblioteca/grafo em Chromium e WebKit.
 
 - Corrigida a chamada residual do preflight na importação por URL; os quatro fluxos usam o helper com nome exclusivo.
+
+- Incrementado cache PWA para `ioshtml-shell-v28`; testes de navegador cobrem renderização da biblioteca e do grafo após importação.

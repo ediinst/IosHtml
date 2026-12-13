@@ -228,3 +228,5 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - `project-intelligence.js` define `$` e `el` no próprio escopo de módulo ES.
 
 - O preflight de armazenamento `checkStorageSpace` é usado nos quatro fluxos (ZIP, HTML, pasta e URL); permanece privado ao IIFE e é validado por teste de fonte e E2E.
+
+- O service worker usa cache `ioshtml-shell-v28`; o módulo `html-import.js` deve estar na lista `APP_SHELL`. Cada alteração do shell exige incremento de versão para atualizar o PWA.
