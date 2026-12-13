@@ -157,3 +157,5 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Filtros por tipo devem operar por extensão sem converter conteúdo nem alterar caminhos.
 - O inventário de assets e o grafo são locais. Referências resolvidas são heurísticas estáticas, não garantem execução nem resolução de aliases/build.
 - Eventos de arquivo ficam limitados aos 40 mais recentes no próprio metadado do projeto.
+
+- GitHub Actions run 77 validou os módulos e aprovou 19 testes; inclui a paginação/filtros do explorador, ligações estáticas do grafo e integração de assets/atividade. Ainda exigir teste real do PWA no iPhone.
