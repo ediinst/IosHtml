@@ -216,3 +216,12 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 
 ## Implantação de produção atual
 - Deployment `dpl_HCpodVS6BaUXZoqBBP7gBZBKD68U` READY; alias oficial `https://edin-ioshtml.vercel.app` apontando para a versão publicada.
+
+
+## Validação de histórico e recuperação — 2026-12-13
+1. Criar três versões de um arquivo de teste, alterar o conteúdo e restaurar cada versão; confirmar que o conteúdo atual também ficou disponível como ponto de retorno.
+2. Confirmar bloqueio de arquivos binários e de texto acima de 256 KB; verificar limite de cinco versões por arquivo.
+3. Enviar um projeto à Lixeira e restaurá-lo; confirmar que os pontos de restauração continuam disponíveis.
+4. Em um projeto de teste descartável, confirmar que a exclusão permanente exige confirmação e remove as chaves de histórico associadas.
+5. Exportar backup e confirmar/documentar que o histórico não está incluído no ZIP atual.
+6. Só planejar migração Blob/ArrayBuffer depois de backup real exportado e validado no PWA do usuário, com rollback testado.
