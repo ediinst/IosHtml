@@ -192,3 +192,13 @@ test("project intelligence UI includes local asset catalog, recent activity, and
   assert.match(moduleSource, /Grafo de dependências/);
   assert.match(html, /Arquivo salvo:/);
 });
+
+test("manual file history is bounded, local, and permanent purge requires confirmation", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /slice\(0,5\)/);
+  assert.match(html, /256 KB/);
+  assert.match(html, /getVersions:async/);
+  assert.match(html, /saveVersion:async/);
+  assert.match(html, /confirm\("Excluir permanentemente o projeto/);
+  assert.match(html, /key\.startsWith\("v:"\+s\+":"\)/);
+});
