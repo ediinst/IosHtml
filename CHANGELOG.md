@@ -183,3 +183,6 @@
 
 ### Testes de integração — 2026-12-13
 - GitHub Actions run 77: 19 testes aprovados, 0 falhas, com verificações de sintaxe dos módulos e testes de catálogo, busca, árvore e grafo.
+
+### Produção — 2026-12-13
+- Deployment ativo atualizado para `dpl_HCpodVS6BaUXZoqBBP7gBZBKD68U` (READY), com alias oficial `edin-ioshtml.vercel.app`.
