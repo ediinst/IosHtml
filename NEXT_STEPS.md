@@ -213,3 +213,6 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 ## CI atualizado — 2026-12-13
 - [x] Run 77: 19 testes aprovados, 0 falhas; sintaxe dos módulos e integração de árvore, assets e grafo validadas.
 - [ ] Validar os fluxos completos e a apresentação visual no PWA instalado no iPhone.
+
+## Implantação de produção atual
+- Deployment `dpl_HCpodVS6BaUXZoqBBP7gBZBKD68U` READY; alias oficial `https://edin-ioshtml.vercel.app` apontando para a versão publicada.
