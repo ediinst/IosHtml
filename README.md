@@ -196,3 +196,5 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - Filtros por código, estilos, marcação/documentos, assets/mídia e configuração complementam a busca por caminho.
 - Salvos inclui inventário de assets, atividade recente e resumo do grafo estático de dependências.
 - Ferramentas mostra ligações locais resolvidas e referências ausentes identificadas pelo analisador. A resolução continua heurística e não representa um grafo completo de runtime.
+
+**CI ampliado (13/12/2026):** run 77 aprovou 19 testes (0 falhas), incluindo referências locais resolvidas, paginação/filtros do explorador e integração do catálogo de assets/atividade/grafo. A inspeção visual real no iPhone continua pendente.
