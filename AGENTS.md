@@ -145,3 +145,5 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Não faça migração de IndexedDB nem reescreva arquivos para atualizar metadados. Use a ação `project/meta` e preserve todos os campos de arquivos.
 - `modules/project-intelligence-core.js` contém funções puras; `modules/project-intelligence.js` é a camada DOM. Busca textual deve ignorar Base64 e limitar a leitura por arquivo; não transmitir conteúdo para fora do dispositivo.
 - Alterações no catálogo exigem testes de inventário, busca textual, saúde e preservação imutável do objeto de projeto.
+
+- A busca em lote deve ceder o event loop periodicamente e interromper trabalho obsoleto por token de cancelamento; preserve o limite de 80 ocorrências.
