@@ -173,3 +173,10 @@
 
 ### Publicação — 2026-12-13
 - Publicada a biblioteca de projetos na implantação de produção `dpl_B7cxgqkfdu9Q1iBVQPE8agMqMoeQ` (READY), com o domínio oficial `edin-ioshtml.vercel.app` apontando para a versão publicada.
+
+
+## 2026-12-13 — Explorador e inteligência ampliada
+- Adicionada paginação de 250 arquivos por página e filtros por tipo ao explorador hierárquico.
+- Adicionada biblioteca local de assets e atividade recente na área Salvos.
+- Ampliado o analisador para expor referências locais resolvidas; Ferramentas exibe o grafo estático e referências ausentes.
+- Eventos de salvamento são registrados com limite de 40 por projeto.
