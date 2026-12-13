@@ -174,3 +174,10 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - O explorador de arquivos também ganhou busca incremental por nome e caminho, sem reconstruir a tela inteira a cada tecla.
 
 **Validação da entrega (12/12/2026):** CI aprovado com 15 testes; publicação READY na URL oficial `https://edin-ioshtml.vercel.app`. Os testes automatizados não substituem a validação física no Safari/PWA do iPhone.
+
+
+## Biblioteca e inteligência de projetos — 2026-12-13
+- A área **Salvos** agora funciona como biblioteca: filtro por categoria, ordenação por atualização/nome/tamanho/saúde, busca por nome/descrição/tags e metadados persistidos no próprio registro de projeto.
+- Busca textual percorre arquivos textuais locais (até 1 MiB por arquivo) e retorna caminho, linha e trecho; binários são ignorados. A busca é local e não envia conteúdo a serviços externos.
+- Análise estrutural sob demanda reaproveita `project-engine.js` e grava um resumo de saúde, frameworks, referências ausentes, problemas e assets no metadado do projeto.
+- A versão atual não migra o IndexedDB nem altera a representação Base64; o esquema antigo continua legível. Histórico restaurável e armazenamento Blob nativo permanecem etapas separadas.
