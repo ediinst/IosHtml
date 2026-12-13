@@ -189,3 +189,10 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 
 
 **Publicação de produção (13/12/2026):** build Vercel `dpl_B7cxgqkfdu9Q1iBVQPE8agMqMoeQ` concluído em READY e alias oficial `https://edin-ioshtml.vercel.app` apontando para essa implantação. O CI da camada de inteligência aprovou 17 testes; a validação física do PWA instalado permanece pendente.
+
+
+## Explorador, assets e dependências — 2026-12-13
+- A árvore hierárquica de Arquivos agora carrega até 250 arquivos por página e permite carregar lotes seguintes, preservando a hierarquia e o recolhimento de diretórios.
+- Filtros por código, estilos, marcação/documentos, assets/mídia e configuração complementam a busca por caminho.
+- Salvos inclui inventário de assets, atividade recente e resumo do grafo estático de dependências.
+- Ferramentas mostra ligações locais resolvidas e referências ausentes identificadas pelo analisador. A resolução continua heurística e não representa um grafo completo de runtime.
