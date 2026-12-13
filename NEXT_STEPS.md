@@ -225,3 +225,5 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 4. Em um projeto de teste descartável, confirmar que a exclusão permanente exige confirmação e remove as chaves de histórico associadas.
 5. Exportar backup e confirmar/documentar que o histórico não está incluído no ZIP atual.
 6. Só planejar migração Blob/ArrayBuffer depois de backup real exportado e validado no PWA do usuário, com rollback testado.
+
+- [x] CI run 91: 20 testes aprovados, 0 falhas; cache do shell atualizado para v25.
