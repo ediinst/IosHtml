@@ -199,7 +199,7 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 
 **CI ampliado (13/12/2026):** run 77 aprovou 19 testes (0 falhas), incluindo referências locais resolvidas, paginação/filtros do explorador e integração do catálogo de assets/atividade/grafo. A inspeção visual real no iPhone continua pendente.
 
-**Versão de produção atualizada (13/12/2026):** deployment `dpl_HCpodVS6BaUXZoqBBP7gBZBKD68U` READY, commit `79ff3a566d34fd7b4402483e59f71d90a1d39969`; o domínio oficial `https://edin-ioshtml.vercel.app` foi verificado apontando para essa implantação.
+**Versão de produção atualizada (13/12/2026):** deployment `dpl_CRQpKqvA9b3WPdCeQAgWA14QJjmc` READY, commit `a8be9be7aa7a4bfd7c4bc6d6712f2f7f27b15669`; o domínio oficial `https://edin-ioshtml.vercel.app` foi verificado apontando para essa implantação.
 
 
 ## Recuperação e histórico local — 2026-12-13
