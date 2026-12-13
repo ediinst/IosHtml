@@ -4,9 +4,9 @@
 - Aplicativo principal: index.html; PWA instalado preservado.
 - Repositório: https://github.com/ediinst/IosHtml, branch main.
 - Produção: https://edin-ioshtml.vercel.app.
-- Último deployment de produção verificado: `dpl_Auw6tgHp3eSxkvyP4w57JvcHBBhQ`, estado READY, commit `423fccd59d74d28c283f88dd42524b70bd6e81b2` (`Document full-height flex shell v21`).
+- Último deployment de produção verificado: `dpl_HCpodVS6BaUXZoqBBP7gBZBKD68U`, estado READY, commit `79ff3a566d34fd7b4402483e59f71d90a1d39969`.
 - Alias oficial de produção: https://edin-ioshtml.vercel.app (único endereço de teste/uso a fornecer).
-- Service worker: cache `ioshtml-shell-v21`.
+- Service worker: cache `ioshtml-shell-v25`.
 - Manifesto, identidade, ícones, rotas de diagnóstico e esquema IndexedDB preservados.
 - Correção anterior do cabeçalho fixo opaco permanece aplicada; validação visual no iPhone continua pendente.
 
@@ -281,3 +281,7 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Histórico local não é exportado no backup ZIP completo nesta versão.
 - Exclusão permanente da Lixeira agora exige confirmação; ao purgar projeto, chaves de histórico do projeto são removidas.
 - Migração de binários Base64 para Blob/ArrayBuffer e histórico completo de projeto continuam pendentes até existir backup real validado e teste de quota/rollback.
+
+## Histórico local — CI run 91
+- 20 testes aprovados, 0 falhas; sintaxe dos módulos principais validada.
+- Histórico manual local limitado a cinco snapshots por arquivo UTF-8 de até 256 KB; snapshot de retorno automático antes da restauração.
