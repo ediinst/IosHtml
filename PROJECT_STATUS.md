@@ -268,3 +268,8 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - GitHub Actions run 77: 19 testes aprovados, 0 falhas; sintaxe dos quatro módulos verificada.
 - Cobertura adicional: arestas locais resolvidas, árvore paginada, filtros por tipo, assets, atividade e integração do painel de grafo.
 - Não foram executados testes de navegador/DOM real, stress de 5.000 arquivos ou teste físico no iPhone nesta execução.
+
+## Produção atual — 2026-12-13
+- Deployment ativo: `dpl_HCpodVS6BaUXZoqBBP7gBZBKD68U`, READY, target production, commit `79ff3a566d34fd7b4402483e59f71d90a1d39969`.
+- Alias oficial `edin-ioshtml.vercel.app` confirmado no deployment ativo; nenhum endereço paralelo deve ser usado como link principal.
+- GitHub Actions run 77: 19 testes aprovados, 0 falhas.
