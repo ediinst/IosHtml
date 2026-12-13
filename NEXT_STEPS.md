@@ -202,3 +202,10 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 3. Testar filtros, ordenação e busca por texto em arquivos; tocar num resultado e confirmar abertura do arquivo/linha.
 4. Executar Analisar em um projeto de teste e confirmar que o resumo permanece após fechar/reabrir o PWA.
 5. Enviar uma captura da área Salvos e o resultado dos fluxos para validar a camada visual real no iPhone.
+
+
+## Validação do explorador e grafo — 2026-12-13
+1. Testar projeto com mais de 250 arquivos: filtros, busca, carregar mais, recolher diretórios e abrir arquivo sem perda de seleção.
+2. Conferir classificação de assets por extensão e navegação para arquivos binários/textuais.
+3. Comparar o grafo com projetos contendo imports relativos, CSS encadeado, aliases, imports dinâmicos e caminhos com maiúsculas/minúsculas; registrar falsos positivos/negativos.
+4. Avaliar virtualização por viewport somente se a paginação ainda causar pressão de memória em projetos grandes.
