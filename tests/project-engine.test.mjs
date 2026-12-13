@@ -175,3 +175,11 @@ test("busca textual assíncrona permite cancelamento e limita resultados", async
   const hits = await scanTextAsync(project,"needle");
   assert.equal(hits.length,80);
 });
+
+test("file tree uses bounded pagination and type filters", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /fileLimit:250/);
+  assert.match(html, /data-tree-more/);
+  assert.match(html, /id="fileType"/);
+  assert.match(html, /P\.fileLimit\+=250/);
+});
