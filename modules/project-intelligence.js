@@ -33,12 +33,27 @@ function renderLibrary(){
    const actions=el("div","pi-actions");
    for(const [act,label,primary]of [["open","Abrir",true],["meta","Organizar",false],["analyze","Analisar",false]]){const b=el("button","pi-btn"+(primary?" primary":""),label);b.type="button";b.dataset.piAction=act;b.dataset.projectId=p.id;actions.append(b)}
    card.append(actions);
-   if(meta.analysis){const report=el("div","pi-report");const line=el("div","","Saúde estrutural: "+meta.analysis.score+"/100 · "+(meta.analysis.frameworks||[]).join(", "));report.append(line);const bar=el("div","pi-progress"),fill=el("i");fill.style.width=meta.analysis.score+"%";bar.append(fill);report.append(bar,el("div","",meta.analysis.missing+" referência(s) ausente(s) · "+meta.analysis.issues+" problema(s) · "+meta.analysis.assets+" assets"));card.append(report)}
+   if(meta.analysis){const report=el("div","pi-report");const line=el("div","","Saúde estrutural: "+meta.analysis.score+"/100 · "+(meta.analysis.frameworks||[]).join(", "));report.append(line,el("div","","Grafo: "+(meta.analysis.edges||0)+" ligações locais · "+(meta.analysis.nodes||st.files)+" arquivos"));const bar=el("div","pi-progress"),fill=el("i");fill.style.width=meta.analysis.score+"%";bar.append(fill);report.append(bar,el("div","",meta.analysis.missing+" referência(s) ausente(s) · "+meta.analysis.issues+" problema(s) · "+meta.analysis.assets+" assets"));card.append(report)}
    list.append(card);
   }
  }
  search.addEventListener("input",draw);cat.addEventListener("change",draw);sort.addEventListener("change",draw);draw();
  contentSearch.addEventListener("input",async()=>{const token=++searchToken,q=contentSearch.value.trim();contentResults.replaceChildren();if(q.length<2)return;contentResults.append(el("div","pi-empty","Pesquisando conteúdo…"));await new Promise(r=>setTimeout(r,90));if(token!==searchToken)return;const hits=[];for(const p of projects){const part=await scanTextAsync(p,q,{shouldCancel:()=>token!==searchToken});if(token!==searchToken)return;for(const hit of part){hits.push({...hit,projectId:p.id,projectName:p.name});if(hits.length>=80)break}if(hits.length>=80)break}if(token!==searchToken)return;contentResults.replaceChildren();if(!hits.length){contentResults.append(el("div","pi-empty","Nenhuma ocorrência encontrada."));return}for(const hit of hits){const b=el("button","pi-hit"),strong=el("b","",hit.projectName+" · "+hit.path+":"+hit.line),span=el("span","",hit.excerpt);b.append(strong,span);b.dataset.piAction="hit";b.dataset.projectId=hit.projectId;b.dataset.path=hit.path;contentResults.append(b)}});
+}
+function renderGraph(){
+ const bridge=window.IosHtmlBridge,p=bridge?.getActiveProject(),view=$("#view");
+ if(!p||!view||document.querySelector('[data-tab="tools"]')?.getAttribute("aria-current")!=="page"||$("#pi-graph"))return;
+ import("./project-engine.js").then(engine=>{
+  if(document.querySelector('[data-tab="tools"]')?.getAttribute("aria-current")!=="page"||$("#pi-graph"))return;
+  const r=engine.analyzeProject(p.files||{}),root=el("section","pi-wrap");root.id="pi-graph";
+  const head=el("div","pi-head"),h=el("div");h.append(el("h2","","Grafo de dependências"),el("div","pi-sub","Referências locais identificadas por análise estática"));head.append(h);root.append(head);
+  const stats=el("div","pi-stats");for(const [n,l] of [[r.counts.files,"Arquivos"],[r.resolvedReferenceCount||0,"Ligações"],[r.missingReferenceCount,"Ausentes"]]){const x=el("div","pi-stat");x.append(el("b","",String(n)),el("span","",l));stats.append(x)}root.append(stats);
+  root.append(el("div","pi-meta","Tecnologias: "+(r.frameworks.join(", ")||"não identificadas")+" · Runtime sugerido: "+r.runtime+" · Entrada: "+(r.entry||"não definida")));
+  const list=el("div","pi-results");for(const edge of (r.resolvedReferences||[]).slice(0,40)){const row=el("div","pi-hit");row.append(el("b","",edge.from),el("span","","→ "+edge.target+" · "+edge.ref));list.append(row)}
+  if(!r.resolvedReferenceCount)list.append(el("div","pi-empty","Nenhuma referência local resolvida foi identificada."));root.append(el("div","pi-project-name","Referências resolvidas"),list);
+  if(r.missingReferences.length){const missing=el("div","pi-results");for(const edge of r.missingReferences.slice(0,30)){const row=el("div","pi-hit");row.append(el("b","",edge.from),el("span","","→ "+edge.ref));missing.append(row)}root.append(el("div","pi-project-name","Referências ausentes"),missing)}
+  view.prepend(root);
+ }).catch(err=>console.error("Project graph:",err));
 }
 function formatBytes(n){return n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB"}
 function metaEditor(p){
@@ -50,7 +65,7 @@ function metaEditor(p){
 }
 async function analyze(p){
  const engine=await import("./project-engine.js"),r=engine.analyzeProject(p.files||{}),score=health(r);
- const meta={...(p.meta||{}),analysis:{at:Date.now(),score,frameworks:r.frameworks,missing:r.missingReferenceCount,issues:r.issues.length,warnings:r.warnings.length,assets:r.counts.images+r.counts.fonts+r.counts.audio+r.counts.video+r.counts.models,entry:r.entry,runtime:r.runtime}};
+ const meta={...(p.meta||{}),analysis:{at:Date.now(),score,frameworks:r.frameworks,missing:r.missingReferenceCount,edges:r.resolvedReferenceCount||0,nodes:Object.keys(p.files||{}).length,issues:r.issues.length,warnings:r.warnings.length,assets:r.counts.images+r.counts.fonts+r.counts.audio+r.counts.video+r.counts.models,entry:r.entry,runtime:r.runtime}};
  window.IosHtmlBridge.dispatch({type:"project/meta",id:p.id,meta,activity:"analyzed",label:"Análise estrutural executada"});
  renderLibrary();
 }
@@ -62,7 +77,7 @@ document.addEventListener("click",e=>{
  if(b.dataset.piAction==="analyze")analyze(p).catch(err=>alert("Falha na análise: "+err.message));
  if(b.dataset.piAction==="hit"||b.dataset.piAction==="asset")bridge.openFile(p.id,b.dataset.path);
 });
-const observer=new MutationObserver(()=>{const active=document.querySelector('[data-tab="saved"]')?.getAttribute("aria-current")==="page";if(active){if(!$("#pi-library"))renderLibrary()}else if($("#pi-library")){mounted=null}});
+const observer=new MutationObserver(()=>{const saved=document.querySelector('[data-tab="saved"]')?.getAttribute("aria-current")==="page",tools=document.querySelector('[data-tab="tools"]')?.getAttribute("aria-current")==="page";if(saved){if(!$("#pi-library"))renderLibrary()}else if($("#pi-library")){mounted=null}if(tools){if(!$("#pi-graph"))renderGraph()}else if($("#pi-graph"))$("#pi-graph").remove()});
 observer.observe(document.getElementById("view")||document.body,{childList:true,subtree:true});
 window.IosHtmlProjectIntelligence={projectStats,health,scanText,render:renderLibrary};
 window.IosHtmlAppReady?.then(()=>{if(document.querySelector('[data-tab="saved"]')?.getAttribute("aria-current")==="page")renderLibrary()});
