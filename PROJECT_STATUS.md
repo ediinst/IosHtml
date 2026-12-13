@@ -4,7 +4,7 @@
 - Aplicativo principal: index.html; PWA instalado preservado.
 - Repositório: https://github.com/ediinst/IosHtml, branch main.
 - Produção: https://edin-ioshtml.vercel.app.
-- Último deployment de produção verificado: `dpl_HCpodVS6BaUXZoqBBP7gBZBKD68U`, estado READY, commit `79ff3a566d34fd7b4402483e59f71d90a1d39969`.
+- Último deployment de produção verificado: `dpl_CRQpKqvA9b3WPdCeQAgWA14QJjmc`, estado READY, commit `a8be9be7aa7a4bfd7c4bc6d6712f2f7f27b15669`.
 - Alias oficial de produção: https://edin-ioshtml.vercel.app (único endereço de teste/uso a fornecer).
 - Service worker: cache `ioshtml-shell-v25`.
 - Manifesto, identidade, ícones, rotas de diagnóstico e esquema IndexedDB preservados.
@@ -270,7 +270,7 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Não foram executados testes de navegador/DOM real, stress de 5.000 arquivos ou teste físico no iPhone nesta execução.
 
 ## Produção atual — 2026-12-13
-- Deployment ativo: `dpl_HCpodVS6BaUXZoqBBP7gBZBKD68U`, READY, target production, commit `79ff3a566d34fd7b4402483e59f71d90a1d39969`.
+- Deployment ativo: `dpl_CRQpKqvA9b3WPdCeQAgWA14QJjmc`, READY, target production, commit `a8be9be7aa7a4bfd7c4bc6d6712f2f7f27b15669`.
 - Alias oficial `edin-ioshtml.vercel.app` confirmado no deployment ativo; nenhum endereço paralelo deve ser usado como link principal.
 - GitHub Actions run 77: 19 testes aprovados, 0 falhas.
 
