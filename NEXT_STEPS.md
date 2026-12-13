@@ -209,3 +209,7 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 2. Conferir classificação de assets por extensão e navegação para arquivos binários/textuais.
 3. Comparar o grafo com projetos contendo imports relativos, CSS encadeado, aliases, imports dinâmicos e caminhos com maiúsculas/minúsculas; registrar falsos positivos/negativos.
 4. Avaliar virtualização por viewport somente se a paginação ainda causar pressão de memória em projetos grandes.
+
+## CI atualizado — 2026-12-13
+- [x] Run 77: 19 testes aprovados, 0 falhas; sintaxe dos módulos e integração de árvore, assets e grafo validadas.
+- [ ] Validar os fluxos completos e a apresentação visual no PWA instalado no iPhone.
