@@ -185,7 +185,7 @@
 - GitHub Actions run 77: 19 testes aprovados, 0 falhas, com verificações de sintaxe dos módulos e testes de catálogo, busca, árvore e grafo.
 
 ### Produção — 2026-12-13
-- Deployment ativo atualizado para `dpl_HCpodVS6BaUXZoqBBP7gBZBKD68U` (READY), com alias oficial `edin-ioshtml.vercel.app`.
+- Deployment ativo atualizado para `dpl_CRQpKqvA9b3WPdCeQAgWA14QJjmc` (READY), com alias oficial `edin-ioshtml.vercel.app`.
 
 
 ## 2026-12-13 — Histórico e proteção de dados
@@ -194,3 +194,5 @@
 - Service worker atualizado para cache v25. Nenhuma migração ou limpeza do IndexedDB foi executada.
 
 - Service worker atualizado para `ioshtml-shell-v25`; CI run 91 aprovou 20 testes, 0 falhas.
+
+- Implantação de produção final após o cache v25 e histórico local: `dpl_CRQpKqvA9b3WPdCeQAgWA14QJjmc` READY; alias oficial confirmado.
