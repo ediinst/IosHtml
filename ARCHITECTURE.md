@@ -194,3 +194,11 @@ GitHub Actions run 44 validou a sintaxe dos quatro módulos principais e executo
 
 ## CI de integração — 2026-12-13
 GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. Cobertura source-level; não substitui DOM real, IndexedDB, stress test ou Safari iOS.
+
+
+## Histórico de arquivos e recuperação — 2026-12-13
+- O histórico manual usa chaves `v:<projectId>:<encodeURIComponent(path)>` no adaptador KV já usado pelo app; não cria object store nem altera `schemaVersion`.
+- Cada chave mantém até cinco snapshots UTF-8 de no máximo 256 KB cada. Antes de restaurar, o conteúdo atual é inserido como snapshot de retorno.
+- O ZIP de backup exporta registros de projeto, não as chaves de histórico; o histórico permanece local nesta versão.
+- A exclusão permanente exige confirmação e a persistência remove as chaves de histórico quando um projeto é purgado. Enviar à lixeira mantém os snapshots.
+- A conversão do armazenamento Base64 para Blob/ArrayBuffer segue adiada até backup real validado, migração transacional e rollback comprovados.
