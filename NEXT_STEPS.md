@@ -189,3 +189,8 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 8. Executar teste físico no iPhone: teclado, rolagem, troca de abas, projetos grandes, modo offline e atualização do shell v24.
 
 9. Medir no iPhone a responsividade da busca assíncrona em bibliotecas com múltiplos projetos grandes e ajustar o tamanho do lote com evidência.
+
+
+## Evidência de CI — 2026-12-13
+- [x] Run 44: 17 testes aprovados, 0 falhas; sintaxe dos módulos de inteligência validada.
+- [ ] Validar a biblioteca, busca, análise e persistência no PWA instalado no iPhone; o CI não substitui essa etapa.
