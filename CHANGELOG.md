@@ -180,3 +180,6 @@
 - Adicionada biblioteca local de assets e atividade recente na área Salvos.
 - Ampliado o analisador para expor referências locais resolvidas; Ferramentas exibe o grafo estático e referências ausentes.
 - Eventos de salvamento são registrados com limite de 40 por projeto.
+
+### Testes de integração — 2026-12-13
+- GitHub Actions run 77: 19 testes aprovados, 0 falhas, com verificações de sintaxe dos módulos e testes de catálogo, busca, árvore e grafo.
