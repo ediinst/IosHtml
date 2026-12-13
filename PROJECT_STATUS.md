@@ -263,3 +263,8 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Atividade recente agrega organização, análise e salvamentos de arquivo, com retenção de 40 eventos por projeto.
 - Analisador agora expõe referências locais resolvidas além das ausentes; Ferramentas mostra uma visão textual do grafo (arquivos e ligações).
 - Grafo estático é heurístico; não resolve integralmente aliases, módulos dinâmicos, dependências npm ou comportamento de runtime.
+
+## CI do explorador e grafo — 2026-12-13
+- GitHub Actions run 77: 19 testes aprovados, 0 falhas; sintaxe dos quatro módulos verificada.
+- Cobertura adicional: arestas locais resolvidas, árvore paginada, filtros por tipo, assets, atividade e integração do painel de grafo.
+- Não foram executados testes de navegador/DOM real, stress de 5.000 arquivos ou teste físico no iPhone nesta execução.
