@@ -258,3 +258,10 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 - Limitação explícita: ainda falta validar o seletor Arquivos e o PWA instalado em um iPhone físico.
 
 - [ ] Confirmar CI com cobertura estática de todos os botões e E2E do cancelamento que verifica desarme do botão, além de verificar produção com cache v29.
+
+## Validação concluída — 2026-12-13
+- [x] CI `49162744762`: 35 testes unitários aprovados.
+- [x] E2E Chromium e WebKit: 4/4 aprovados (importação HTML com MIME genérico, revisão/aceitação, rejeição `.txt`, cancelamento/re-tentativa, backup/histórico e cancelamento de exclusão).
+- [x] Cobertura estática confirma branch para as 28 ações primárias e handlers para ações avançadas/inteligência.
+- [x] Produção `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw` READY; alias oficial `https://edin-ioshtml.vercel.app`; cache `ioshtml-shell-v29`.
+- [ ] Testar no iPhone físico: Arquivos → importar `.html` → aceitar revisão → abrir/editar → Preview; WebKit Linux não substitui Safari iOS.

@@ -238,3 +238,8 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - Limitação explícita: ainda falta validar o seletor Arquivos e o PWA instalado em um iPhone físico.
 
 - Todos os `data-action` primários são tratados pelo listener delegado; ações de Dexie/Sandpack/ZIP avançado e ações de inteligência têm listeners nos módulos. Cancelamento de exclusão limpa o estado de confirmação sem mutar o projeto.
+
+## Cache e fluxos de importação — estado atual
+- Cache ativo: `ioshtml-shell-v29`; `modules/html-import.js` está incluído no `APP_SHELL`.
+- `checkStorageSpace` é o preflight privado do IIFE e é usado por HTML, ZIP, pasta e URL. O `qi` interno do Acorn permanece exclusivo do parser.
+- O módulo ESM `project-intelligence.js` declara `$` e `el` localmente; não depende de bindings privados do script inline.

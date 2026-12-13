@@ -224,3 +224,10 @@
 - Limitação explícita: ainda falta validar o seletor Arquivos e o PWA instalado em um iPhone físico.
 
 - Corrigido o estado visual após cancelar exclusão referenciada; substituição em lote agora informa que o salvamento automático será executado. Cache PWA v29.
+
+## 2026-12-13 — release v29 e auditoria de ações
+- Cache PWA incrementado para `ioshtml-shell-v29`.
+- Corrigida a colisão `qi`/Acorn que impedia a verificação de armazenamento e bloqueava importações; os quatro fluxos usam `checkStorageSpace`.
+- Cobertura estática adicionada para as 28 ações primárias, handlers avançados e handlers de inteligência.
+- Cancelar exclusão com referência não remove o arquivo nem mostra sucesso; o estado de confirmação é limpo. Mensagem de substituição em lote alinhada ao autosave.
+- CI `49162744762`: 35 testes unitários e 4 E2E Chromium/WebKit aprovados. Produção READY em `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw`.

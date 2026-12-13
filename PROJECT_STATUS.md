@@ -316,3 +316,10 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Limitação explícita: ainda falta validar o seletor Arquivos e o PWA instalado em um iPhone físico.
 
 - Auditoria de ações: teste estático confirma que todos os `data-action` primários têm branch delegado e que ações avançadas/inteligência têm handlers. Cancelar aviso de exclusão agora desarma o botão sem remover arquivo. Cache PWA v29.
+
+## Estado atual — 2026-12-13
+- Raiz da falha HTML identificada e corrigida: `qi` duplicado no IIFE sobrescrevia o preflight de armazenamento e acionava o parser Acorn com argumentos incorretos. `checkStorageSpace` agora é usado em HTML, ZIP, pasta e URL.
+- Corrigidos helpers ESM ausentes (`$`, `el`), estado visual do cancelamento de exclusão e mensagem de substituição em lote.
+- Testes: CI `49162744762` aprovado; 35/35 unitários e 4/4 E2E em Chromium/WebKit. E2E confirma importação `.HTML` com `application/octet-stream`, projeto, conteúdo e entry; rejeição de `.txt`; cancelamento e nova seleção do mesmo arquivo; backup e histórico; cancelamento seguro da exclusão; renderização Biblioteca/Grafo.
+- Produção: `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw` READY, commit `05c10136bef77fc7dec9bf8cec6edda815fad5c6`, domínio `https://edin-ioshtml.vercel.app`, cache `ioshtml-shell-v29`.
+- Limitação pendente: nenhuma execução física no iPhone/Safari instalado foi realizada.

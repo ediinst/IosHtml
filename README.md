@@ -238,3 +238,10 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - Limitação explícita: ainda falta validar o seletor Arquivos e o PWA instalado em um iPhone físico.
 
 - Cache PWA incrementado para `ioshtml-shell-v29` após ajustes de confirmação de exclusão e mensagens do editor.
+
+## Validação final publicada — 2026-12-13
+- Causa raiz do HTML: colisão de declaração `qi` entre o preflight de quota e o parser Acorn no mesmo IIFE. Corrigido com `checkStorageSpace` nos quatro fluxos: HTML, ZIP, pasta e URL.
+- CI `49162744762`: sucesso; 35 testes unitários e 4/4 testes E2E aprovados. Chromium e WebKit validaram `.HTML` com MIME genérico, revisão, aceitação, rejeição de `.txt`, cancelamento e nova seleção do mesmo arquivo.
+- Produção: deployment `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw` READY, commit `05c10136bef77fc7dec9bf8cec6edda815fad5c6`, alias oficial `https://edin-ioshtml.vercel.app`, cache PWA `ioshtml-shell-v29`.
+- A auditoria estática mapeia 28 ações primárias e confirma branches para todas; ações avançadas e de inteligência também têm handlers. E2E não clica individualmente em todos os controles.
+- Pendente: teste físico no iPhone pelo app Arquivos e PWA instalado. WebKit em CI não equivale a Safari iOS.

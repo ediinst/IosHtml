@@ -197,3 +197,8 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 
 - Ao cancelar confirmação de exclusão com dependências, limpar o estado de confirmação e rerenderizar; o botão deve voltar a dizer `Excluir arquivo` e o arquivo permanece intacto.
 - Cada `data-action` declarado deve ter branch no listener delegado; ações avançadas e de inteligência devem ter handlers nos módulos próprios.
+
+## Regra de validação final
+- O helper de quota é `checkStorageSpace`; o identificador `qi` pertence ao parser Acorn e não deve ser reutilizado no IIFE.
+- Cobertura final CI `49162744762`: 35 testes unitários + 4 E2E Chromium/WebKit; deployment de produção `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw` READY no domínio oficial.
+- Nunca declarar teste físico Safari iOS sem execução em iPhone real; WebKit Linux é apenas evidência complementar.
