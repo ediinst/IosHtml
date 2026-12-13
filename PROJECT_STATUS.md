@@ -230,3 +230,11 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - HTTP: raiz, `modules/project-engine.js`, `modules/advanced-workspace.js` e `sw.js` retornaram 200; rota experimental `/pwa-diagnostic/default/` retornou 404.
 - A raiz publicada contém a busca de arquivos e não contém o painel/ações de diagnóstico de viewport.
 - Não foi executado teste físico no iPhone. A exceção original ainda precisa de confirmação funcional nos fluxos reais após atualização do PWA.
+
+
+## Biblioteca e inteligência — 2026-12-13
+- Implementado catálogo na área Salvos: categoria, tags, descrição, busca de metadados, ordenação por data/nome/tamanho/saúde e estatísticas agregadas.
+- Implementada busca local no conteúdo de arquivos textuais, com localização por arquivo/linha e limite de 1 MiB por arquivo; binários são excluídos.
+- Implementada análise estrutural manual por projeto, reutilizando `project-engine.js`; o resumo é persistido em `project.meta.analysis`.
+- Metadados são compatíveis com registros antigos e persistidos no registro de projeto já existente. Nenhuma migração, exclusão ou limpeza do IndexedDB foi executada.
+- Armazenamento Blob nativo, histórico restaurável, virtualização do explorador e testes físicos iOS continuam pendentes; não declarar essas etapas como concluídas.
