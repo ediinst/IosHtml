@@ -186,3 +186,6 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 
 
 **Validação automatizada da biblioteca (13/12/2026):** GitHub Actions run 44 aprovou 17 testes (0 falhas), incluindo sintaxe dos dois módulos de inteligência, inventário, busca local, cancelamento em lotes e preservação do objeto de projeto. A validação física no iPhone ainda depende de teste no dispositivo.
+
+
+**Publicação de produção (13/12/2026):** build Vercel `dpl_B7cxgqkfdu9Q1iBVQPE8agMqMoeQ` concluído em READY e alias oficial `https://edin-ioshtml.vercel.app` apontando para essa implantação. O CI da camada de inteligência aprovou 17 testes; a validação física do PWA instalado permanece pendente.
