@@ -150,3 +150,10 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 
 
 - Evidência de CI da biblioteca em 13/12/2026: run 44 aprovou 17 testes e verificou sintaxe de `project-intelligence.js` e `project-intelligence-core.js`. Não confundir esse resultado com teste visual no iPhone.
+
+
+## Explorador e grafo — 13/12/2026
+- A árvore hierárquica deve preservar diretórios recolhíveis, busca e seleção; a paginação limita a 250 arquivos por render e o botão de continuação não pode apagar o filtro atual.
+- Filtros por tipo devem operar por extensão sem converter conteúdo nem alterar caminhos.
+- O inventário de assets e o grafo são locais. Referências resolvidas são heurísticas estáticas, não garantem execução nem resolução de aliases/build.
+- Eventos de arquivo ficam limitados aos 40 mais recentes no próprio metadado do projeto.
