@@ -177,3 +177,5 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Executar testes Node e E2E Chromium/WebKit antes de publicar.
 
 - Ao cancelar confirmação de exclusão de arquivo com referências, interromper a ação antes de limpar estado ou emitir mensagem de sucesso; cobrir por teste E2E.
+
+- Módulos ESM não herdam variáveis locais do script inline; declarar helpers DOM (`$`, `el`) no próprio módulo e testar renderização de biblioteca/grafo.

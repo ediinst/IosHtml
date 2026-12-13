@@ -206,3 +206,5 @@
 - CI passa a executar fluxos E2E em Chromium e WebKit.
 
 - Corrigida a confirmação de exclusão de arquivo referenciado: cancelar preserva arquivo e contexto do editor.
+
+- Corrigido escopo dos helpers DOM no módulo de inteligência; adicionada identificação por etapa e stack no fluxo de importação HTML.

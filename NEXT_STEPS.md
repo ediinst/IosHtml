@@ -237,3 +237,5 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 6. Não limpar cache/dados nem executar migração de armazenamento nesses testes.
 
 - [ ] Confirmar o novo teste E2E de cancelamento da exclusão com referência estática no CI.
+
+- [ ] Validar renderização das áreas Salvos e Ferramentas após correção dos helpers ESM e confirmar causa exata da falha do leitor HTML pelo log de etapa.

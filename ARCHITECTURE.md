@@ -219,3 +219,5 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - Limites de importação permanecem; nenhuma limpeza/migração de IndexedDB é executada.
 
 - Exclusão de arquivo referenciado é em duas etapas; se o usuário rejeitar o segundo diálogo, o fluxo termina sem mutação de estado nem toast de sucesso.
+
+- `project-intelligence.js` define seus próprios helpers DOM; módulos ESM não compartilham os bindings locais do script inline. Importação HTML registra etapa e stack para diagnóstico de falhas.

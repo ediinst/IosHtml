@@ -296,3 +296,5 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Não foi executado teste físico no iPhone; WebKit de CI não equivale ao Safari iOS instalado.
 
 - Corrigido o ramo de cancelamento ao excluir arquivo referenciado: cancelamento não limpa o editor nem mostra sucesso indevido; teste E2E adicionado.
+
+- Corrigido erro de escopo ESM no módulo de inteligência (`$`/`el` indefinidos), que impedia renderização confiável das áreas Salvos/Ferramentas. O importador HTML agora identifica a etapa de falha no log técnico.

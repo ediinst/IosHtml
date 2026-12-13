@@ -219,3 +219,5 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - Testes funcionais de navegador usam Chromium e WebKit no GitHub Actions; isso não substitui validação física no Safari/PWA do iPhone.
 
 - Proteção adicional: cancelar o aviso de exclusão de arquivo referenciado mantém o arquivo e o editor abertos; não exibe confirmação falsa de exclusão.
+
+- Corrigido módulo de inteligência que usava `$` e `el` sem declará-los no próprio escopo ESM; as funções de biblioteca e grafo agora têm helpers locais.
