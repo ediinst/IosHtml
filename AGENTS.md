@@ -147,3 +147,6 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Alterações no catálogo exigem testes de inventário, busca textual, saúde e preservação imutável do objeto de projeto.
 
 - A busca em lote deve ceder o event loop periodicamente e interromper trabalho obsoleto por token de cancelamento; preserve o limite de 80 ocorrências.
+
+
+- Evidência de CI da biblioteca em 13/12/2026: run 44 aprovou 17 testes e verificou sintaxe de `project-intelligence.js` e `project-intelligence-core.js`. Não confundir esse resultado com teste visual no iPhone.
