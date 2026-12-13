@@ -184,3 +184,10 @@ Diagnóstico de viewport e páginas experimentais foram removidos. O service wor
 
 ## Verificação da camada de inteligência — 2026-12-13
 GitHub Actions run 44 validou a sintaxe dos quatro módulos principais e executou 17 testes (0 falhas). Essa cobertura é de Node.js/source-level; não comprova renderização DOM, IndexedDB real, Safari/WebKit ou comportamento do PWA instalado.
+
+
+## Explorador, assets e grafo — 2026-12-13
+- `Js()` constrói a árvore hierárquica usando `P.fileLimit` (250 por página) e `P.fileType`; o botão de continuação mantém filtro e recolhimento existentes. A busca por caminho continua atualizando somente `#fileTree`.
+- A biblioteca de Salvos agrega assets de projetos e eventos recentes a partir dos registros locais.
+- `project-engine.js` retorna até 500 arestas de referência resolvidas e até 250 referências ausentes. Ferramentas exibe uma visão textual limitada a 40 arestas e 30 ausências.
+- O grafo é uma análise estática heurística; não é um grafo de runtime e não resolve todos os aliases ou módulos de frameworks.
