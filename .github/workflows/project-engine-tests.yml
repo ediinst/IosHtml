@@ -12,6 +12,7 @@ on:
       - "index.html"
       - "sw.js"
       - "tests/project-engine.test.mjs"
+      - "tests/import-flow.e2e.mjs"
       - "README.md"
       - "AGENTS.md"
       - "PROJECT_STATUS.md"
