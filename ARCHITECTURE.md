@@ -18,7 +18,7 @@
 A aplicação mantém armazenamento em IndexedDB, com fallback em memória. Importadores suportam URL (CORS dependente), HTML/HTM, ZIP, pasta e código colado. Os limites operacionais estão documentados em README.md.
 
 ## Service worker
-- Cache versionado: `ioshtml-shell-v21`.
+- Cache versionado: `ioshtml-shell-v25`.
 - Instalação pré-carrega o shell e os ícones.
 - Navegação do shell raiz usa network-first e fallback offline restrito ao shell principal.
 - Rotas sob `/pwa-diagnostic/` passam sem interceptação pelo service worker.
@@ -202,3 +202,5 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - O ZIP de backup exporta registros de projeto, não as chaves de histórico; o histórico permanece local nesta versão.
 - A exclusão permanente exige confirmação e a persistência remove as chaves de histórico quando um projeto é purgado. Enviar à lixeira mantém os snapshots.
 - A conversão do armazenamento Base64 para Blob/ArrayBuffer segue adiada até backup real validado, migração transacional e rollback comprovados.
+
+- Cache ativo do service worker: `ioshtml-shell-v25`, incluindo os módulos de catálogo e inteligência.
