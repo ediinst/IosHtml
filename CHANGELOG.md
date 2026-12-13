@@ -163,3 +163,5 @@
 - Metadados e atividade são persistidos no registro existente do projeto; compatibilidade com projetos antigos sem metadados preservada.
 - Adicionados módulos puros de inteligência e testes de inventário, busca e imutabilidade; service worker atualizado para v24.
 - Nenhuma migração de armazenamento, exclusão de projetos ou alteração dos limites de importação foi realizada.
+
+- Otimizada a biblioteca para pré-calcular inventários por renderização e pesquisar conteúdo em lotes assíncronos canceláveis, com limite de resultados.
