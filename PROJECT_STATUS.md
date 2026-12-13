@@ -238,3 +238,5 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Implementada análise estrutural manual por projeto, reutilizando `project-engine.js`; o resumo é persistido em `project.meta.analysis`.
 - Metadados são compatíveis com registros antigos e persistidos no registro de projeto já existente. Nenhuma migração, exclusão ou limpeza do IndexedDB foi executada.
 - Armazenamento Blob nativo, histórico restaurável, virtualização do explorador e testes físicos iOS continuam pendentes; não declarar essas etapas como concluídas.
+
+- Busca textual otimizada em lotes assíncronos com cancelamento de consultas substituídas e teto de 80 ocorrências; estatísticas de projeto pré-calculadas por renderização para evitar múltiplas varreduras repetidas.
