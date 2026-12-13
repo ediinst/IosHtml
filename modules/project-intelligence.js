@@ -22,7 +22,7 @@ function renderLibrary(){
  function draw(){
   const q=search.value.trim().toLocaleLowerCase(),category=cat.value,order=sort.value;
   let rows=projects.filter(p=>(category==="Todas"||(p.meta?.category||"Geral")===category)&&(!q||[p.name,p.meta?.description,...(p.meta?.tags||[])].join(" ").toLocaleLowerCase().includes(q)));
-  rows.sort((a,b)=>order==="name"?a.name.localeCompare(b.name,"pt-BR",{numeric:true}):order==="size"?projectStats(b).bytes-projectStats(a).bytes:order==="health"?(Number(a.meta?.analysis?.score??-1)-Number(b.meta?.analysis?.score??-1)):b.updatedAt-a.updatedAt);
+  rows.sort((a,b)=>order==="name"?a.name.localeCompare(b.name,"pt-BR",{numeric:true}):order==="size"?projectStats(b).bytes-projectStats(a).bytes:order==="health"?(Number(b.meta?.analysis?.score??-1)-Number(a.meta?.analysis?.score??-1)):b.updatedAt-a.updatedAt);
   list.replaceChildren();
   if(!rows.length){list.append(el("div","pi-empty","Nenhum projeto corresponde aos filtros."));return}
   for(const p of rows){
