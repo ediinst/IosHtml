@@ -192,3 +192,5 @@
 - Adicionados pontos de restauração manuais para arquivos de texto (até cinco versões de 256 KB por arquivo), com snapshot automático antes da restauração.
 - A exclusão permanente de projetos agora exige confirmação e remove o histórico associado; enviar para a Lixeira mantém o histórico.
 - Service worker atualizado para cache v25. Nenhuma migração ou limpeza do IndexedDB foi executada.
+
+- Service worker atualizado para `ioshtml-shell-v25`; CI run 91 aprovou 20 testes, 0 falhas.
