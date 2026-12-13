@@ -255,3 +255,11 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Runtime errors agregados no projeto: nenhum encontrado na janela consultada de 1 hora.
 - A validação HTTP externa direta não foi concluída neste ambiente; o deployment READY e o vínculo do alias foram confirmados pela API Vercel.
 - O PWA instalado não foi manipulado e não houve teste visual físico nesta etapa.
+
+
+## Explorador e inteligência ampliada — 2026-12-13
+- Árvore de arquivos paginada em lotes de 250 arquivos, com filtro por tipo e busca de caminho; mantém árvore hierárquica e diretórios recolhíveis.
+- Biblioteca de assets por categoria (imagem, fonte, áudio, vídeo, modelo 3D e documento), com busca e navegação até o arquivo.
+- Atividade recente agrega organização, análise e salvamentos de arquivo, com retenção de 40 eventos por projeto.
+- Analisador agora expõe referências locais resolvidas além das ausentes; Ferramentas mostra uma visão textual do grafo (arquivos e ligações).
+- Grafo estático é heurístico; não resolve integralmente aliases, módulos dinâmicos, dependências npm ou comportamento de runtime.
