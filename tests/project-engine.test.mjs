@@ -151,3 +151,19 @@ test("explorador de arquivos filtra caminhos sem reconstruir a tela inteira", ()
   assert.match(html, /P\.fileQuery=t\.target\.value/);
   assert.match(html, /paths=Object\.keys\(t\)\.filter/);
 });
+
+import { projectStats, health, scanText } from "../modules/project-intelligence.js";
+test("project intelligence calcula inventário, pesquisa textual e saúde sem alterar arquivos", () => {
+  const project = { files: {
+    "index.html": { encoding: "utf8", content: "<h1>Projeto alfa</h1><script src='app.js'></script>" },
+    "app.js": { encoding: "utf8", content: "const title = 'Projeto alfa';" },
+    "asset.png": { encoding: "base64", content: "AAAA" }
+  }};
+  const before = JSON.stringify(project);
+  const stats = projectStats(project);
+  assert.equal(stats.files, 3);
+  assert.equal(stats.binary, 1);
+  assert.equal(scanText(project, "projeto").length, 2);
+  assert.ok(health({issues:[],missingReferenceCount:0,warnings:[]}) === 100);
+  assert.equal(JSON.stringify(project), before);
+});
