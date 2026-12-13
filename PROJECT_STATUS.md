@@ -273,3 +273,11 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Deployment ativo: `dpl_HCpodVS6BaUXZoqBBP7gBZBKD68U`, READY, target production, commit `79ff3a566d34fd7b4402483e59f71d90a1d39969`.
 - Alias oficial `edin-ioshtml.vercel.app` confirmado no deployment ativo; nenhum endereço paralelo deve ser usado como link principal.
 - GitHub Actions run 77: 19 testes aprovados, 0 falhas.
+
+
+## Histórico e recuperação — 2026-12-13
+- Implementados pontos de restauração manuais para arquivos de texto de até 256 KB, com retenção de cinco versões por arquivo e restauração com snapshot automático do conteúdo atual.
+- Histórico armazenado em chaves KV adicionais no adaptador atual; nenhum upgrade de schema IndexedDB, migração automática ou limpeza de dados foi executado.
+- Histórico local não é exportado no backup ZIP completo nesta versão.
+- Exclusão permanente da Lixeira agora exige confirmação; ao purgar projeto, chaves de histórico do projeto são removidas.
+- Migração de binários Base64 para Blob/ArrayBuffer e histórico completo de projeto continuam pendentes até existir backup real validado e teste de quota/rollback.
