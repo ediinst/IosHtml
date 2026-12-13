@@ -240,3 +240,10 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Armazenamento Blob nativo, histórico restaurável, virtualização do explorador e testes físicos iOS continuam pendentes; não declarar essas etapas como concluídas.
 
 - Busca textual otimizada em lotes assíncronos com cancelamento de consultas substituídas e teto de 80 ocorrências; estatísticas de projeto pré-calculadas por renderização para evitar múltiplas varreduras repetidas.
+
+
+## CI da biblioteca — 2026-12-13
+- GitHub Actions run 44, commit `1d05ab60b5bb3606750546adcd4e3633f152a908`: 17 testes aprovados, 0 falhas.
+- O workflow verificou sintaxe de `project-engine.js`, `advanced-workspace.js`, `project-intelligence.js` e `project-intelligence-core.js`.
+- Testes adicionais cobrem busca assíncrona cancelável, limite de 80 resultados e imutabilidade dos dados do projeto.
+- Ainda não há teste de navegador automatizado nem confirmação visual/funcional no PWA instalado após a nova versão.
