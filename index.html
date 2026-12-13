@@ -367,7 +367,7 @@ async function la(file){
   stage="leitura do arquivo";const parsed=await importer.readHtmlFile(file,{maxBytes:Yr.maxFileBytes});
   stage="análise e revisão";const files={[parsed.path]:{content:parsed.content,encoding:"utf8"}};
   await ye(files,{accepted:[{path:parsed.path}],rejected:[],warnings:[],totalBytes:parsed.size},parsed.projectName);
- }catch(error){console.error("[IosHtml import HTML] etapa: "+stage,error?.stack||error);throw new Error("Etapa "+stage+": "+(error?.message||String(error)))}
+ }catch(error){console.warn("[IosHtml import HTML] etapa: "+stage,error?.stack||error);throw new Error("Etapa "+stage+": "+(error?.message||String(error)))}
 }
 async function ha(t){
  const engine=await import("./modules/project-engine.js");
