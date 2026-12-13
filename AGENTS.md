@@ -138,3 +138,10 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Alterações no pipeline exigem testes de scanner, normalização de pasta, compilação dos scripts inline, fluxo de importação e ZIP progressivo.
 
 - A busca do explorador deve atualizar somente a árvore de arquivos; não substituir o campo de busca a cada tecla nem provocar perda de foco.
+
+
+## Biblioteca e inteligência de projetos — 13/12/2026
+- Metadados de organização vivem em `project.meta` dentro do registro existente: categoria, tags, descrição, atividade limitada a 40 eventos e resumo de análise. Mantenha compatibilidade com projetos antigos sem `meta`.
+- Não faça migração de IndexedDB nem reescreva arquivos para atualizar metadados. Use a ação `project/meta` e preserve todos os campos de arquivos.
+- `modules/project-intelligence-core.js` contém funções puras; `modules/project-intelligence.js` é a camada DOM. Busca textual deve ignorar Base64 e limitar a leitura por arquivo; não transmitir conteúdo para fora do dispositivo.
+- Alterações no catálogo exigem testes de inventário, busca textual, saúde e preservação imutável do objeto de projeto.
