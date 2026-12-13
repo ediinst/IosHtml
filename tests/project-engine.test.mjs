@@ -255,3 +255,15 @@ test("rename and delete warn when static local references point to the file", ()
   assert.match(html, /Renomear não reescreve automaticamente essas referências/);
   assert.match(html, /Excluí-lo pode quebrar o projeto/);
 });
+
+test("storage preflight helper has a unique name, separate from Acorn's qi helper", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /async function checkStorageSpace\(t,e="importação"\)/);
+  assert.match(html, /await checkStorageSpace\(file\.size,"importação HTML"\)/);
+  assert.doesNotMatch(html, /async function qi\(t,e="importação"\)/);
+});
+test("project intelligence module owns its DOM query and element helpers", () => {
+  const source = readFileSync(new URL("../modules/project-intelligence.js", import.meta.url), "utf8");
+  assert.match(source, /const \$\s*=\s*selector\s*=>\s*document\.querySelector\(selector\)/);
+  assert.match(source, /const el\s*=/);
+});

@@ -221,3 +221,8 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - Exclusão de arquivo referenciado é em duas etapas; se o usuário rejeitar o segundo diálogo, o fluxo termina sem mutação de estado nem toast de sucesso.
 
 - `project-intelligence.js` define seus próprios helpers DOM; módulos ESM não compartilham os bindings locais do script inline. Importação HTML registra etapa e stack para diagnóstico de falhas.
+
+## Preflight de armazenamento e escopo global
+- O preflight chama-se `checkStorageSpace`; não reutiliza `qi`, identificador interno do Acorn embutido no script clássico.
+- O teste de navegador inspeciona `window.qi` e `window.checkStorageSpace` para comprovar que o helper de aplicação não é sobrescrito.
+- `project-intelligence.js` define `$` e `el` no próprio escopo de módulo ES.

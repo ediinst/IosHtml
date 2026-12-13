@@ -239,3 +239,9 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 - [ ] Confirmar o novo teste E2E de cancelamento da exclusão com referência estática no CI.
 
 - [ ] Validar renderização das áreas Salvos e Ferramentas após correção dos helpers ESM e confirmar causa exata da falha do leitor HTML pelo log de etapa.
+
+## Validação após correção da colisão global
+1. Confirmar a suíte Node e os fluxos E2E Chromium/WebKit, incluindo o binding global `qi`, MIME genérico, evento `change`, revisão e nova tentativa.
+2. Confirmar renderização da Biblioteca/Salvos e do Grafo/Ferramentas.
+3. Confirmar deployment READY no domínio oficial `https://edin-ioshtml.vercel.app`.
+4. Testar no iPhone/PWA a seleção pelo app Arquivos, importação, edição, preview e backup/restauração; WebKit Linux não substitui Safari iOS.

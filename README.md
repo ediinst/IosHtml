@@ -221,3 +221,8 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - Proteção adicional: cancelar o aviso de exclusão de arquivo referenciado mantém o arquivo e o editor abertos; não exibe confirmação falsa de exclusão.
 
 - Corrigido módulo de inteligência que usava `$` e `el` sem declará-los no próprio escopo ESM; as funções de biblioteca e grafo agora têm helpers locais.
+
+## Causa raiz e validação do importador — 2026-12-13
+- A falha `this.options.locations` foi causada pela colisão do helper global `qi` do preflight de armazenamento com o helper `qi` interno do Acorn no script clássico. O preflight do aplicativo agora se chama `checkStorageSpace`; HTML, pasta e ZIP usam esse nome.
+- O módulo ESM de inteligência declara `$` e `el` localmente.
+- E2E comprova que o `qi` global remanescente pertence ao Acorn, que `checkStorageSpace` existe, que o evento `change` ocorre e que o fluxo abre a revisão em Chromium/WebKit.

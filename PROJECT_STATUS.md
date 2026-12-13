@@ -298,3 +298,9 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Corrigido o ramo de cancelamento ao excluir arquivo referenciado: cancelamento não limpa o editor nem mostra sucesso indevido; teste E2E adicionado.
 
 - Corrigido erro de escopo ESM no módulo de inteligência (`$`/`el` indefinidos), que impedia renderização confiável das áreas Salvos/Ferramentas. O importador HTML agora identifica a etapa de falha no log técnico.
+
+## Causa raiz do importador HTML — 2026-12-13
+- Reproduzido em Chromium e WebKit: o preflight do aplicativo chamava `qi`, mas o binding global havia sido substituído pelo helper interno `qi` do Acorn, resultando em acesso a `this.options.locations` sem contexto.
+- Renomeado o helper do aplicativo para `checkStorageSpace` em importação HTML, pasta e ZIP.
+- Helpers DOM `$` e `el` declarados no módulo ESM de inteligência.
+- A suíte E2E agora verifica o binding global, evento `change`, importação MIME genérico, revisão, re-tentativa, biblioteca e grafo. A aprovação do CI e deployment desta revisão ainda deve ser confirmada.
