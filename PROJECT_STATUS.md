@@ -294,3 +294,5 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Renomeio e exclusão avisam quando há referências estáticas identificadas; atividades de organização e arquivos passam a ser registradas.
 - CI ampliado para testes de navegador Chromium/WebKit. Resultado de CI e deployment ainda deve ser confirmado.
 - Não foi executado teste físico no iPhone; WebKit de CI não equivale ao Safari iOS instalado.
+
+- Corrigido o ramo de cancelamento ao excluir arquivo referenciado: cancelamento não limpa o editor nem mostra sucesso indevido; teste E2E adicionado.

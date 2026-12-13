@@ -13,12 +13,12 @@ async function startServer(){
 }
 for(const [name,engine] of [["Chromium",chromium],["WebKit",webkit]]){
  test(name+" HTML import accepts generic MIME, creates project, and permits same-file retry",async()=>{
-  const {server,url}=await startServer(),browser=await engine.launch({headless:true}),context=await browser.newContext({serviceWorkers:"block"}),page=await context.newPage(),pageErrors=[],consoleMessages=[];page.on("pageerror",e=>pageErrors.push(e.message));page.on("console",m=>consoleMessages.push(m.type()+": "+m.text()));
+  const {server,url}=await startServer(),browser=await engine.launch({headless:true}),context=await browser.newContext({serviceWorkers:"block"}),page=await context.newPage(),pageErrors=[];page.on("pageerror",e=>pageErrors.push(e.message));
   try{
    await page.goto(url,{waitUntil:"domcontentloaded"});await page.waitForFunction(()=>window.IosHtmlAppReady instanceof Promise);await page.evaluate(()=>window.IosHtmlAppReady);
    let choose=page.waitForEvent("filechooser");await page.locator('[data-action="importHtml"]').click();let picker=await choose;
    await picker.setFiles({name:"Projeto.HTML",mimeType:"application/octet-stream",buffer:Buffer.from("<!doctype html><html><head><title>Projeto Importado</title></head><body><h1>OK</h1></body></html>")});
-   await page.waitForTimeout(1200);const diagnostic=await page.evaluate(()=>({changes:window.__fileChanges||null,notice:document.querySelector(".notice")?.innerText||null,view:document.querySelector("#view")?.innerText||"",inputValue:document.querySelector("#fHtml")?.value,bridge:!!window.IosHtmlBridge}));if(!await page.locator('[role="dialog"] #ipe-title').count())assert.fail(JSON.stringify({diagnostic,pageErrors,consoleMessages}));assert.match(await page.locator('[role="dialog"]').innerText(),/Projeto Importado/);
+   await page.locator('[role="dialog"] #ipe-title').waitFor();assert.match(await page.locator('[role="dialog"]').innerText(),/Projeto Importado/);
    await page.getByRole("button",{name:"Aceitar projeto"}).click();await page.waitForFunction(()=>window.IosHtmlBridge.getActiveProject()?.name==="Projeto Importado");
    const imported=await page.evaluate(()=>{const p=window.IosHtmlBridge.getActiveProject();return {name:p.name,entry:p.entry,files:Object.keys(p.files),content:p.files[p.entry]?.content,input:document.querySelector("#fHtml").value}});
    assert.equal(imported.entry,"Projeto.HTML");assert.deepEqual(imported.files,["Projeto.HTML"]);assert.match(imported.content,/<h1>OK<\/h1>/);assert.equal(imported.input,"");
@@ -43,5 +43,16 @@ test("browser backup round-trip preserves metadata and local file history",async
   const restored=await page.evaluate(()=>Object.values(window.IosHtmlBridge.getState().projects).find(p=>p.id!=="backup-test"&&p.name==="Backup Test"));
   assert.equal(restored.meta.category,"Jogo");assert.deepEqual(restored.meta.tags,["tag-a"]);assert.equal(restored.meta.description,"Descrição preservada");assert.equal(restored.meta.analysis.score,91);
   const versions=await page.evaluate(async id=>window.IosHtmlBridge.getVersions(id,"index.html"),restored.id);assert.equal(versions.length,1);assert.equal(versions[0].content,"<html><body>versão anterior</body></html>");
+ }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
+});
+
+test("cancelling dependency-protected file deletion keeps the file and editor state",async()=>{
+ const {server,url}=await startServer(),browser=await chromium.launch({headless:true}),context=await browser.newContext({serviceWorkers:"block"}),page=await context.newPage();
+ try{
+  await page.goto(url,{waitUntil:"domcontentloaded"});await page.waitForFunction(()=>window.IosHtmlAppReady instanceof Promise);await page.evaluate(()=>window.IosHtmlAppReady);
+  await page.evaluate(()=>{const b=window.IosHtmlBridge;b.dispatch({type:"project/create",id:"delete-protection",name:"Delete Protection"});b.dispatch({type:"file/write",projectId:"delete-protection",path:"index.html",content:'<html><script src="./app.js"></script></html>'});b.dispatch({type:"file/write",projectId:"delete-protection",path:"app.js",content:"console.log('keep me')"});b.dispatch({type:"project/setEntry",id:"delete-protection",path:"index.html"});b.openFile("delete-protection","app.js")});
+  const remove=page.locator('[data-action="deleteFile"]');await remove.waitFor();await remove.click();page.once("dialog",dialog=>dialog.dismiss());await remove.click();
+  const state=await page.evaluate(()=>({file:window.IosHtmlBridge.getActiveProject()?.files["app.js"]?.content,active:window.IosHtmlBridge.getActiveProject()?.name}));
+  assert.equal(state.file,"console.log('keep me')");assert.equal(state.active,"Delete Protection");assert.doesNotMatch(await page.locator("#view").innerText(),/Arquivo excluído/);
  }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
 });

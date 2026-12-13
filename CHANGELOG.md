@@ -204,3 +204,5 @@
 - Backup v2 preserva metadados, atividade, análise e histórico local; compatibilidade de leitura v1 mantida.
 - Renomeio/exclusão alerta sobre referências locais estáticas; eventos de arquivo e organização registrados na atividade.
 - CI passa a executar fluxos E2E em Chromium e WebKit.
+
+- Corrigida a confirmação de exclusão de arquivo referenciado: cancelar preserva arquivo e contexto do editor.

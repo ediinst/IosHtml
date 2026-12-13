@@ -175,3 +175,5 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Mudanças de caminho/exclusão precisam alertar sobre referências locais detectáveis; não prometer reescrita automática.
 - Validar busca por conteúdo com linhas LF/CRLF e trechos normalizados; inventários grandes devem paginar sem truncamento silencioso.
 - Executar testes Node e E2E Chromium/WebKit antes de publicar.
+
+- Ao cancelar confirmação de exclusão de arquivo com referências, interromper a ação antes de limpar estado ou emitir mensagem de sucesso; cobrir por teste E2E.

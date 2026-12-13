@@ -9,6 +9,7 @@ on:
       - "modules/advanced-workspace.js"
       - "modules/project-intelligence.js"
       - "modules/project-intelligence-core.js"
+      - "modules/html-import.js"
       - "index.html"
       - "sw.js"
       - "tests/project-engine.test.mjs"

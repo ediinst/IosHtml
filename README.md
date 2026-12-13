@@ -217,3 +217,5 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - Backup v2 preserva categoria, tags, descrição, atividade, análise e até cinco versões locais por arquivo de texto. A restauração continua aceitando backup v1.
 - Renomear/excluir arquivos com referências locais identificadas apresenta aviso antes de continuar; referências não são reescritas automaticamente.
 - Testes funcionais de navegador usam Chromium e WebKit no GitHub Actions; isso não substitui validação física no Safari/PWA do iPhone.
+
+- Proteção adicional: cancelar o aviso de exclusão de arquivo referenciado mantém o arquivo e o editor abertos; não exibe confirmação falsa de exclusão.

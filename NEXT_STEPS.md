@@ -235,3 +235,5 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 4. Testar backup/restauração de projeto com categoria, tags, descrição, análise e versões anteriores; conferir contagem e conteúdo.
 5. Testar busca em arquivos LF/CRLF, inventário acima de 500 assets e avisos ao renomear/excluir dependências.
 6. Não limpar cache/dados nem executar migração de armazenamento nesses testes.
+
+- [ ] Confirmar o novo teste E2E de cancelamento da exclusão com referência estática no CI.

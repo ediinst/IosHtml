@@ -217,3 +217,5 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - Conteúdo fica em `projects/<id>/...`; histórico de até cinco versões de texto por arquivo fica em `history/<id>/...`.
 - Restauração valida caminhos, arquivos e histórico, gera novos IDs e aceita também manifesto v1.
 - Limites de importação permanecem; nenhuma limpeza/migração de IndexedDB é executada.
+
+- Exclusão de arquivo referenciado é em duas etapas; se o usuário rejeitar o segundo diálogo, o fluxo termina sem mutação de estado nem toast de sucesso.
