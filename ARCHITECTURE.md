@@ -178,3 +178,5 @@ Diagnóstico de viewport e páginas experimentais foram removidos. O service wor
 - A ação `project/meta` persiste categoria, tags, descrição, atividade limitada e resumo de análise dentro de `project.meta`; não altera o esquema IndexedDB nem exige migração.
 - A busca textual percorre arquivos UTF-8 reconhecidos por extensão, ignora binários e arquivos acima de 1 MiB, e limita os resultados a 80 ocorrências. O índice é calculado sob demanda, não armazenado permanentemente.
 - Service worker v24 pré-carrega ambos os módulos de inteligência. A estratégia de navegação e o banco legado permanecem inalterados.
+
+- A busca textual assíncrona percorre arquivos em lotes de 80, cede o event loop e cancela consultas substituídas; o catálogo calcula as estatísticas uma vez por renderização e reutiliza o resultado na ordenação.
