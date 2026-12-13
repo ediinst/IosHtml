@@ -200,3 +200,10 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 **CI ampliado (13/12/2026):** run 77 aprovou 19 testes (0 falhas), incluindo referências locais resolvidas, paginação/filtros do explorador e integração do catálogo de assets/atividade/grafo. A inspeção visual real no iPhone continua pendente.
 
 **Versão de produção atualizada (13/12/2026):** deployment `dpl_HCpodVS6BaUXZoqBBP7gBZBKD68U` READY, commit `79ff3a566d34fd7b4402483e59f71d90a1d39969`; o domínio oficial `https://edin-ioshtml.vercel.app` foi verificado apontando para essa implantação.
+
+
+## Recuperação e histórico local — 2026-12-13
+- Arquivos de texto podem receber até cinco pontos de restauração manuais por arquivo, limitados a 256 KB por versão. O estado atual é salvo antes de restaurar uma versão anterior.
+- O histórico usa chaves adicionais no adaptador de armazenamento já existente; não altera a versão/esquema do IndexedDB e não migra projetos automaticamente.
+- O histórico é local e não é incluído no ZIP de backup completo nesta versão. Exporte o backup do projeto antes de alterações importantes.
+- A exclusão permanente na Lixeira agora exige confirmação; os pontos de restauração do projeto são limpos junto com a exclusão permanente.
