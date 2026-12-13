@@ -165,3 +165,7 @@
 - Nenhuma migração de armazenamento, exclusão de projetos ou alteração dos limites de importação foi realizada.
 
 - Otimizada a biblioteca para pré-calcular inventários por renderização e pesquisar conteúdo em lotes assíncronos canceláveis, com limite de resultados.
+
+
+### Validação — 2026-12-13
+- GitHub Actions run 44: 17 testes aprovados, 0 falhas; verificação de sintaxe dos módulos de inteligência adicionada ao workflow.
