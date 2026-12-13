@@ -1,5 +1,5 @@
 const CACHE = "ioshtml-shell-v24";
-const APP_SHELL = ["./", "./index.html", "./modules/project-engine.js", "./modules/advanced-workspace.js", "./modules/project-intelligence.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
+const APP_SHELL = ["./", "./index.html", "./modules/project-engine.js", "./modules/advanced-workspace.js", "./modules/project-intelligence.js", "./modules/project-intelligence-core.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
