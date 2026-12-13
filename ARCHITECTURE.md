@@ -180,3 +180,7 @@ Diagnóstico de viewport e páginas experimentais foram removidos. O service wor
 - Service worker v24 pré-carrega ambos os módulos de inteligência. A estratégia de navegação e o banco legado permanecem inalterados.
 
 - A busca textual assíncrona percorre arquivos em lotes de 80, cede o event loop e cancela consultas substituídas; o catálogo calcula as estatísticas uma vez por renderização e reutiliza o resultado na ordenação.
+
+
+## Verificação da camada de inteligência — 2026-12-13
+GitHub Actions run 44 validou a sintaxe dos quatro módulos principais e executou 17 testes (0 falhas). Essa cobertura é de Node.js/source-level; não comprova renderização DOM, IndexedDB real, Safari/WebKit ou comportamento do PWA instalado.
