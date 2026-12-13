@@ -186,3 +186,9 @@
 
 ### Produção — 2026-12-13
 - Deployment ativo atualizado para `dpl_HCpodVS6BaUXZoqBBP7gBZBKD68U` (READY), com alias oficial `edin-ioshtml.vercel.app`.
+
+
+## 2026-12-13 — Histórico e proteção de dados
+- Adicionados pontos de restauração manuais para arquivos de texto (até cinco versões de 256 KB por arquivo), com snapshot automático antes da restauração.
+- A exclusão permanente de projetos agora exige confirmação e remove o histórico associado; enviar para a Lixeira mantém o histórico.
+- Service worker atualizado para cache v25. Nenhuma migração ou limpeza do IndexedDB foi executada.
