@@ -215,7 +215,7 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 - [ ] Validar os fluxos completos e a apresentação visual no PWA instalado no iPhone.
 
 ## Implantação de produção atual
-- Deployment `dpl_HCpodVS6BaUXZoqBBP7gBZBKD68U` READY; alias oficial `https://edin-ioshtml.vercel.app` apontando para a versão publicada.
+- Deployment `dpl_CRQpKqvA9b3WPdCeQAgWA14QJjmc` READY; alias oficial `https://edin-ioshtml.vercel.app` apontando para a versão publicada.
 
 
 ## Validação de histórico e recuperação — 2026-12-13
