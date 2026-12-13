@@ -187,3 +187,5 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 6. Planejar migração Blob/ArrayBuffer apenas após backup exportado e validado; manter leitura do formato legado e rollback transacional.
 7. Completar grafo de dependências com resolução de módulos/aliases e distinguir referências heurísticas de dependências confirmadas.
 8. Executar teste físico no iPhone: teclado, rolagem, troca de abas, projetos grandes, modo offline e atualização do shell v24.
+
+9. Medir no iPhone a responsividade da busca assíncrona em bibliotecas com múltiplos projetos grandes e ajustar o tamanho do lote com evidência.
