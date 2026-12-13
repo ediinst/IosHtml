@@ -13,12 +13,12 @@ async function startServer(){
 }
 for(const [name,engine] of [["Chromium",chromium],["WebKit",webkit]]){
  test(name+" HTML import accepts generic MIME, creates project, and permits same-file retry",async()=>{
-  const {server,url}=await startServer(),browser=await engine.launch({headless:true}),context=await browser.newContext({serviceWorkers:"block"}),page=await context.newPage(),pageErrors=[];page.on("pageerror",e=>pageErrors.push(e.message));
+  const {server,url}=await startServer(),browser=await engine.launch({headless:true}),context=await browser.newContext({serviceWorkers:"block"}),page=await context.newPage(),pageErrors=[];page.on("pageerror",e=>pageErrors.push(e.message));page.on("console",m=>{if(m.type()==="error")pageErrors.push(m.text())});page.on("requestfailed",r=>pageErrors.push("REQUEST "+r.url()+" "+r.failure()?.errorText));
   try{
    await page.goto(url,{waitUntil:"domcontentloaded"});await page.waitForFunction(()=>window.IosHtmlAppReady instanceof Promise);await page.evaluate(()=>window.IosHtmlAppReady);
    let choose=page.waitForEvent("filechooser");await page.locator('[data-action="importHtml"]').click();let picker=await choose;
    await picker.setFiles({name:"Projeto.HTML",mimeType:"application/octet-stream",buffer:Buffer.from("<!doctype html><html><head><title>Projeto Importado</title></head><body><h1>OK</h1></body></html>")});
-   await page.locator('[role="dialog"] #ipe-title').waitFor();assert.match(await page.locator('[role="dialog"]').innerText(),/Projeto Importado/);
+   await page.waitForFunction(()=>document.querySelector(".ipe-dialog")||document.querySelector(".notice"),null,{timeout:10000});const diagnostic=await page.evaluate(()=>({dialog:!!document.querySelector(".ipe-dialog"),notice:document.querySelector(".notice")?.innerText,files:document.querySelector("#fHtml")?.files?.length,active:window.IosHtmlBridge?.getActiveProject()?.name}));assert.ok(diagnostic.dialog,JSON.stringify({diagnostic,pageErrors}));assert.match(await page.locator('[role="dialog"]').innerText(),/Projeto Importado/);
    await page.getByRole("button",{name:"Aceitar projeto"}).click();await page.waitForFunction(()=>window.IosHtmlBridge.getActiveProject()?.name==="Projeto Importado");
    const imported=await page.evaluate(()=>{const p=window.IosHtmlBridge.getActiveProject();return {name:p.name,entry:p.entry,files:Object.keys(p.files),content:p.files[p.entry]?.content,input:document.querySelector("#fHtml").value}});
    assert.equal(imported.entry,"Projeto.HTML");assert.deepEqual(imported.files,["Projeto.HTML"]);assert.match(imported.content,/<h1>OK<\/h1>/);assert.equal(imported.input,"");
