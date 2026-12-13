@@ -181,3 +181,5 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - Busca textual percorre arquivos textuais locais (até 1 MiB por arquivo) e retorna caminho, linha e trecho; binários são ignorados. A busca é local e não envia conteúdo a serviços externos.
 - Análise estrutural sob demanda reaproveita `project-engine.js` e grava um resumo de saúde, frameworks, referências ausentes, problemas e assets no metadado do projeto.
 - A versão atual não migra o IndexedDB nem altera a representação Base64; o esquema antigo continua legível. Histórico restaurável e armazenamento Blob nativo permanecem etapas separadas.
+
+- A busca textual percorre os arquivos em lotes assíncronos, interrompe consultas substituídas e limita resultados a 80 ocorrências para reduzir bloqueios da interface em projetos grandes.
