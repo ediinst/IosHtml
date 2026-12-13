@@ -211,8 +211,14 @@
 
 ## 2026-12-13 — correção final da colisão `qi`
 - Renomeado o preflight de armazenamento para `checkStorageSpace` nos fluxos HTML, pasta e ZIP, eliminando colisão com o helper global `qi` do Acorn.
-- Teste E2E verifica bindings globais, evento `change`, importação HTML, revisão e renderização da biblioteca/grafo em Chromium e WebKit.
+- Testes estáticos verificam o helper privado; E2E confirma evento `change`, importação HTML com MIME genérico, revisão, gravação, rejeição, cancelamento e re-tentativa em Chromium/WebKit. CI final: 4 E2E aprovados, 0 falhas.
 
 - Corrigida a chamada residual do preflight na importação por URL; os quatro fluxos usam o helper com nome exclusivo.
 
 - Incrementado cache PWA para `ioshtml-shell-v28`; testes de navegador cobrem renderização da biblioteca e do grafo após importação.
+
+
+## Evidência final da correção HTML — 2026-12-13
+- O teste E2E passou em Chromium e WebKit para `.HTML` com MIME `application/octet-stream`, incluindo evento `change`, janela Revisar importação, aceitar, criação do projeto, conteúdo e ponto de entrada, rejeição de `.txt`, cancelamento e re-tentativa do mesmo arquivo.
+- CI `49162098074`: sucesso; 4/4 testes E2E aprovados, 0 falhas. Deployment de produção READY no commit `3890d0c1b50b9715fc5ecaef36b1cd9914eb1f05`.
+- Limitação explícita: ainda falta validar o seletor Arquivos e o PWA instalado em um iPhone físico.

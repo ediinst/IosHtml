@@ -225,8 +225,14 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 ## Causa raiz e validação do importador — 2026-12-13
 - A falha `this.options.locations` foi causada pela colisão do helper global `qi` do preflight de armazenamento com o helper `qi` interno do Acorn no script clássico. O preflight do aplicativo agora se chama `checkStorageSpace`; HTML, pasta e ZIP usam esse nome.
 - O módulo ESM de inteligência declara `$` e `el` localmente.
-- E2E comprova que o `qi` global remanescente pertence ao Acorn, que `checkStorageSpace` existe, que o evento `change` ocorre e que o fluxo abre a revisão em Chromium/WebKit.
+- Testes estáticos comprovam o helper `checkStorageSpace` e sua separação do identificador interno do Acorn; E2E comprova evento `change`, revisão, gravação, cancelamento e re-tentativa em Chromium/WebKit. Execução final CI 49162098074: 4 E2E aprovados, 0 falhas.
 
 - A importação por URL também usa `checkStorageSpace`; os quatro fluxos de importação (ZIP, HTML, pasta e URL) não chamam o identificador interno `qi` do Acorn.
 
 - Cache do shell PWA atualizado para `ioshtml-shell-v28`, incluindo o leitor HTML, para que a correção chegue aos PWA instalados após a atualização do service worker.
+
+
+## Evidência final da correção HTML — 2026-12-13
+- O teste E2E passou em Chromium e WebKit para `.HTML` com MIME `application/octet-stream`, incluindo evento `change`, janela Revisar importação, aceitar, criação do projeto, conteúdo e ponto de entrada, rejeição de `.txt`, cancelamento e re-tentativa do mesmo arquivo.
+- CI `49162098074`: sucesso; 4/4 testes E2E aprovados, 0 falhas. Deployment de produção READY no commit `3890d0c1b50b9715fc5ecaef36b1cd9914eb1f05`.
+- Limitação explícita: ainda falta validar o seletor Arquivos e o PWA instalado em um iPhone físico.

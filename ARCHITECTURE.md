@@ -224,9 +224,15 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 
 ## Preflight de armazenamento e escopo global
 - O preflight chama-se `checkStorageSpace`; não reutiliza `qi`, identificador interno do Acorn embutido no script clássico.
-- O teste de navegador inspeciona `window.qi` e `window.checkStorageSpace` para comprovar que o helper de aplicação não é sobrescrito.
+- Testes estáticos verificam a declaração e os quatro call sites de `checkStorageSpace`; o E2E confirma o fluxo real em Chromium e WebKit sem exigir que o helper privado do IIFE seja exposto em `window`.
 - `project-intelligence.js` define `$` e `el` no próprio escopo de módulo ES.
 
 - O preflight de armazenamento `checkStorageSpace` é usado nos quatro fluxos (ZIP, HTML, pasta e URL); permanece privado ao IIFE e é validado por teste de fonte e E2E.
 
 - O service worker usa cache `ioshtml-shell-v28`; o módulo `html-import.js` deve estar na lista `APP_SHELL`. Cada alteração do shell exige incremento de versão para atualizar o PWA.
+
+
+## Evidência final da correção HTML — 2026-12-13
+- O teste E2E passou em Chromium e WebKit para `.HTML` com MIME `application/octet-stream`, incluindo evento `change`, janela Revisar importação, aceitar, criação do projeto, conteúdo e ponto de entrada, rejeição de `.txt`, cancelamento e re-tentativa do mesmo arquivo.
+- CI `49162098074`: sucesso; 4/4 testes E2E aprovados, 0 falhas. Deployment de produção READY no commit `3890d0c1b50b9715fc5ecaef36b1cd9914eb1f05`.
+- Limitação explícita: ainda falta validar o seletor Arquivos e o PWA instalado em um iPhone físico.

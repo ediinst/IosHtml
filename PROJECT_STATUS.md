@@ -303,8 +303,14 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Reproduzido em Chromium e WebKit: o preflight do aplicativo chamava `qi`, mas o binding global havia sido substituído pelo helper interno `qi` do Acorn, resultando em acesso a `this.options.locations` sem contexto.
 - Renomeado o helper do aplicativo para `checkStorageSpace` em importação HTML, pasta e ZIP.
 - Helpers DOM `$` e `el` declarados no módulo ESM de inteligência.
-- A suíte E2E agora verifica o binding global, evento `change`, importação MIME genérico, revisão, re-tentativa, biblioteca e grafo. A aprovação do CI e deployment desta revisão ainda deve ser confirmada.
+- A suíte E2E verifica evento `change`, importação `.HTML` com MIME genérico, revisão, gravação, rejeição de texto, cancelamento, re-tentativa e renderização da Biblioteca/Grafo. CI 49162098074 aprovado; deployment de produção READY no commit `3890d0c1b50b9715fc5ecaef36b1cd9914eb1f05`, alias oficial atribuído.
 
 - Corrigida a última chamada residual do helper `qi` na importação por URL. Agora ZIP, HTML, pasta e URL usam `checkStorageSpace`; o teste de regressão exige exatamente quatro call sites e o E2E valida o fluxo real sem presumir que helper privado seja global.
 
 - Service worker atualizado para `ioshtml-shell-v28` após a correção do importador. E2E também valida a renderização das áreas Biblioteca/Salvos e Grafo/Ferramentas em Chromium e WebKit.
+
+
+## Evidência final da correção HTML — 2026-12-13
+- O teste E2E passou em Chromium e WebKit para `.HTML` com MIME `application/octet-stream`, incluindo evento `change`, janela Revisar importação, aceitar, criação do projeto, conteúdo e ponto de entrada, rejeição de `.txt`, cancelamento e re-tentativa do mesmo arquivo.
+- CI `49162098074`: sucesso; 4/4 testes E2E aprovados, 0 falhas. Deployment de produção READY no commit `3890d0c1b50b9715fc5ecaef36b1cd9914eb1f05`.
+- Limitação explícita: ainda falta validar o seletor Arquivos e o PWA instalado em um iPhone físico.

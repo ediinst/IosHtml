@@ -236,16 +236,23 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 5. Testar busca em arquivos LF/CRLF, inventário acima de 500 assets e avisos ao renomear/excluir dependências.
 6. Não limpar cache/dados nem executar migração de armazenamento nesses testes.
 
-- [ ] Confirmar o novo teste E2E de cancelamento da exclusão com referência estática no CI.
+- [x] Confirmado no CI E2E: cancelar exclusão de arquivo referenciado mantém arquivo e estado do editor.
 
-- [ ] Validar renderização das áreas Salvos e Ferramentas após correção dos helpers ESM e confirmar causa exata da falha do leitor HTML pelo log de etapa.
+- [x] Validada a renderização de Salvos/Ferramentas; causa raiz do leitor confirmada pelo stack `this.options.locations` no preflight.
 
 ## Validação após correção da colisão global
-1. Confirmar a suíte Node e os fluxos E2E Chromium/WebKit, incluindo o binding global `qi`, MIME genérico, evento `change`, revisão e nova tentativa.
-2. Confirmar renderização da Biblioteca/Salvos e do Grafo/Ferramentas.
-3. Confirmar deployment READY no domínio oficial `https://edin-ioshtml.vercel.app`.
-4. Testar no iPhone/PWA a seleção pelo app Arquivos, importação, edição, preview e backup/restauração; WebKit Linux não substitui Safari iOS.
+1. [x] CI 49162098074: verificações de sintaxe, testes de engine e 4 E2E aprovados em Chromium/WebKit.
+2. [x] Biblioteca/Salvos e Grafo/Ferramentas renderizados no E2E.
+3. [x] Deployment `dpl_BnWF38JVmN14MoGjPexMgScxBNi3` READY e alias oficial `https://edin-ioshtml.vercel.app` atribuído.
+4. [ ] Testar no iPhone/PWA a seleção pelo app Arquivos, importação, edição e Preview; WebKit Linux não substitui Safari iOS.
 
-- [ ] Confirmar CI após remover a asserção incorreta de que o helper privado do IIFE estaria em `window` e incluir a chamada da importação por URL no teste de colisão.
+- [x] Removida a asserção incorreta sobre expor o helper privado em `window`; os testes verificam fonte e comportamento real.
 
-- [ ] Confirmar CI Chromium/WebKit e confirmar que o PWA instalado recebe `ioshtml-shell-v28`.
+- [x] CI Chromium/WebKit aprovado; produção publicada com `ioshtml-shell-v28`.
+- [ ] Confirmar a atualização do service worker no PWA instalado após reabrir o app.
+
+
+## Evidência final da correção HTML — 2026-12-13
+- O teste E2E passou em Chromium e WebKit para `.HTML` com MIME `application/octet-stream`, incluindo evento `change`, janela Revisar importação, aceitar, criação do projeto, conteúdo e ponto de entrada, rejeição de `.txt`, cancelamento e re-tentativa do mesmo arquivo.
+- CI `49162098074`: sucesso; 4/4 testes E2E aprovados, 0 falhas. Deployment de produção READY no commit `3890d0c1b50b9715fc5ecaef36b1cd9914eb1f05`.
+- Limitação explícita: ainda falta validar o seletor Arquivos e o PWA instalado em um iPhone físico.
