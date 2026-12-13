@@ -176,3 +176,14 @@ A conexão GitHub está fora do fluxo ativo. A API serverless permanece isolada,
 Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e os testes de pressão de memória.
 
 - A busca por caminho/nome já foi adicionada; ainda falta indexação incremental do conteúdo textual dos arquivos e testes de desempenho em projetos grandes.
+
+
+## Biblioteca e inteligência — próximos incrementos (13/12/2026)
+1. Validar no iPhone/PWA categorias, tags, descrição, filtros, ordenação e persistência após fechar/reabrir, sem limpar IndexedDB.
+2. Testar busca textual em projetos pequenos e próximos de 5.000 arquivos; medir latência, consumo de memória e comportamento ao cancelar/trocar rapidamente a consulta.
+3. Evoluir a busca para índice incremental persistente somente após definir invalidação por arquivo e limites de armazenamento.
+4. Implementar paginação/virtualização real da árvore hierárquica sem quebrar diretórios recolhíveis, seleção e busca existente.
+5. Implementar histórico por arquivo e restauração seletiva em armazenamento isolado, com limites de quota e testes de rollback.
+6. Planejar migração Blob/ArrayBuffer apenas após backup exportado e validado; manter leitura do formato legado e rollback transacional.
+7. Completar grafo de dependências com resolução de módulos/aliases e distinguir referências heurísticas de dependências confirmadas.
+8. Executar teste físico no iPhone: teclado, rolagem, troca de abas, projetos grandes, modo offline e atualização do shell v24.
