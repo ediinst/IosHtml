@@ -204,3 +204,16 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - A conversão do armazenamento Base64 para Blob/ArrayBuffer segue adiada até backup real validado, migração transacional e rollback comprovados.
 
 - Cache ativo do service worker: `ioshtml-shell-v25`, incluindo os módulos de catálogo e inteligência.
+
+## Fluxo de importação HTML
+1. O input `#fHtml` usa aceitação ampla para não excluir arquivos cujo MIME seja genérico no seletor iOS.
+2. O listener captura o `File` e limpa imediatamente o input, antes da leitura assíncrona.
+3. `modules/html-import.js` valida tamanho, nome/extensão, MIME e assinatura textual HTML; MIME genérico não bloqueia arquivo `.html`/`.htm`.
+4. O conteúdo segue para `ye()` → `analyzeProject()` → `reviewImport()` → `IosHtmlBridge.importProject()`.
+5. O ponto de entrada é selecionado entre os arquivos HTML; cancelamento não cria projeto.
+
+## Backup v2
+- `ioshtml-backup.json` versiona o manifesto e preserva metadados do projeto.
+- Conteúdo fica em `projects/<id>/...`; histórico de até cinco versões de texto por arquivo fica em `history/<id>/...`.
+- Restauração valida caminhos, arquivos e histórico, gera novos IDs e aceita também manifesto v1.
+- Limites de importação permanecem; nenhuma limpeza/migração de IndexedDB é executada.

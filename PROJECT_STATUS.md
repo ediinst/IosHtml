@@ -285,3 +285,12 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 ## Histórico local — CI run 91
 - 20 testes aprovados, 0 falhas; sintaxe dos módulos principais validada.
 - Histórico manual local limitado a cinco snapshots por arquivo UTF-8 de até 256 KB; snapshot de retorno automático antes da restauração.
+
+## Auditoria e correções funcionais — 2026-12-13
+- Corrigido o fluxo de seleção HTML para não depender de MIME específico, reconhecer conteúdo HTML, aceitar `.html`/`.htm` sem diferenciar caixa e permitir nova seleção do mesmo arquivo após falha/cancelamento.
+- Busca assíncrona corrigida para linha real e trecho normalizado.
+- Inventário de assets sem truncamento fixo de 500; resultados paginados em blocos de 80.
+- Backup v2 preserva metadados e até cinco versões por arquivo; restauração mantém compatibilidade com backup v1.
+- Renomeio e exclusão avisam quando há referências estáticas identificadas; atividades de organização e arquivos passam a ser registradas.
+- CI ampliado para testes de navegador Chromium/WebKit. Resultado de CI e deployment ainda deve ser confirmado.
+- Não foi executado teste físico no iPhone; WebKit de CI não equivale ao Safari iOS instalado.

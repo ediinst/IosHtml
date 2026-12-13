@@ -38,3 +38,6 @@ jobs:
       - run: node --experimental-default-type=module --check modules/project-intelligence.js
       - run: node --experimental-default-type=module --check modules/project-intelligence-core.js
       - run: node --experimental-default-type=module --test tests/project-engine.test.mjs
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node --experimental-default-type=module --test tests/import-flow.e2e.mjs

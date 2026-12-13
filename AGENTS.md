@@ -168,3 +168,10 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Exclusão permanente de projeto requer confirmação explícita e deve limpar chaves de histórico associadas; lixeira/restauração não deve apagar histórico.
 
 - Cache do shell atual: `ioshtml-shell-v25`. O histórico manual de arquivos não integra o ZIP de backup; nunca afirmar o contrário.
+
+## Importação e recuperação — regras adicionais
+- Não confiar exclusivamente em `File.type`: Safari/iOS pode entregar MIME genérico. Validar extensão e conteúdo com fallback de leitura; limpar o input antes de qualquer `await` para permitir re-seleção do mesmo arquivo.
+- Nunca descartar metadados ou histórico durante backup/restauração. Backup v2 preserva metadados e versões, mantendo leitura compatível com v1.
+- Mudanças de caminho/exclusão precisam alertar sobre referências locais detectáveis; não prometer reescrita automática.
+- Validar busca por conteúdo com linhas LF/CRLF e trechos normalizados; inventários grandes devem paginar sem truncamento silencioso.
+- Executar testes Node e E2E Chromium/WebKit antes de publicar.

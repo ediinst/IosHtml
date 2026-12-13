@@ -196,3 +196,11 @@
 - Service worker atualizado para `ioshtml-shell-v25`; CI run 91 aprovou 20 testes, 0 falhas.
 
 - Implantação de produção final após o cache v25 e histórico local: `dpl_CRQpKqvA9b3WPdCeQAgWA14QJjmc` READY; alias oficial confirmado.
+
+## 2026-12-13 — confiabilidade dos fluxos
+- Corrigida leitura/identificação de arquivos HTML com MIME genérico, detecção de conteúdo e limpeza antecipada do input para nova tentativa.
+- Corrigida linha e normalização de trechos na busca textual assíncrona.
+- Removido truncamento silencioso do inventário de assets; paginação incremental.
+- Backup v2 preserva metadados, atividade, análise e histórico local; compatibilidade de leitura v1 mantida.
+- Renomeio/exclusão alerta sobre referências locais estáticas; eventos de arquivo e organização registrados na atividade.
+- CI passa a executar fluxos E2E em Chromium e WebKit.

@@ -209,3 +209,11 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - A exclusão permanente na Lixeira agora exige confirmação; os pontos de restauração do projeto são limpos junto com a exclusão permanente.
 
 **Histórico e proteção:** o shell atual usa cache v25. CI run 91 aprovou 20 testes (0 falhas), incluindo histórico local limitado e confirmação de exclusão permanente.
+
+## Importação HTML e confiabilidade funcional (2026-12-13)
+- O seletor HTML aceita `.html`/`.htm` mesmo quando iOS fornece MIME genérico; validação combina nome/extensão e conteúdo, com mensagem explícita para arquivos incompatíveis.
+- O campo de seleção é limpo antes da leitura assíncrona, permitindo tentar novamente o mesmo arquivo após erro ou cancelamento.
+- Busca textual assíncrona retorna linha e trecho normalizados; inventário de assets não descarta itens após 500 e oferece paginação.
+- Backup v2 preserva categoria, tags, descrição, atividade, análise e até cinco versões locais por arquivo de texto. A restauração continua aceitando backup v1.
+- Renomear/excluir arquivos com referências locais identificadas apresenta aviso antes de continuar; referências não são reescritas automaticamente.
+- Testes funcionais de navegador usam Chromium e WebKit no GitHub Actions; isso não substitui validação física no Safari/PWA do iPhone.

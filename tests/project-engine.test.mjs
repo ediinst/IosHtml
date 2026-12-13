@@ -202,3 +202,56 @@ test("manual file history is bounded, local, and permanent purge requires confir
   assert.match(html, /confirm\("Excluir permanentemente o projeto/);
   assert.match(html, /key\.startsWith\("v:"\+s\+":"\)/);
 });
+
+import { readHtmlFile } from "../modules/html-import.js";
+test("HTML import accepts extension even when iOS reports an octet-stream MIME", async () => {
+  const file = { name: "Minha Página.HTML", type: "application/octet-stream", size: 35, text: async () => "<!doctype html><title>Teste</title>" };
+  const result = await readHtmlFile(file);
+  assert.equal(result.path, "Minha Página.HTML");
+  assert.equal(result.projectName, "Teste");
+  assert.match(result.content, /doctype html/i);
+});
+test("HTML import recognizes HTML content when extension and MIME are missing", async () => {
+  const file = { name: "documento.bin", type: "application/octet-stream", size: 28, text: async () => "<html><body>conteúdo</body></html>" };
+  const result = await readHtmlFile(file);
+  assert.equal(result.path, "index.html");
+});
+test("HTML import rejects unrelated files with an actionable message", async () => {
+  const file = { name: "not-html.txt", type: "text/plain", size: 9, text: async () => "just text" };
+  await assert.rejects(readHtmlFile(file), /não parece ser HTML/i);
+});
+test("HTML import enforces size before reading", async () => {
+  let read = false;
+  const file = { name: "large.html", size: 100, text: async () => { read = true; return "<html/>"; } };
+  await assert.rejects(readHtmlFile(file, { maxBytes: 10 }), /acima do limite/i);
+  assert.equal(read, false);
+});
+test("async content search reports real line numbers and normalized excerpts", async () => {
+  const project = { files: { "index.html": { encoding: "utf8", content: "linha 1\nALVO\nlinha 3" } } };
+  const hits = await scanTextAsync(project, "alvo");
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].line, 2);
+  assert.equal(hits[0].excerpt, "linha 1 ALVO linha 3");
+});
+test("asset catalog no longer truncates its source inventory at 500 entries", () => {
+  const source = readFileSync(new URL("../modules/project-intelligence.js", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /assetRows=projects\.flatMap\([\s\S]{0,1200}\.slice\(0,500\)/);
+  assert.match(source, /Mostrar mais assets/);
+});
+test("HTML import clears file input before asynchronous processing and permits MIME fallback", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /else if\(e==="fHtml"\)\{const file=t\.target\.files\?\.\[0\];t\.target\.value="";if\(file\)await la\(file\)\}/);
+  assert.match(html, /accept="\.html,\.htm,text\/html,application\/xhtml\+xml,\*\/\*"/);
+});
+test("backup format v2 stores metadata and file histories while retaining v1 compatibility", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /format:vr,version:2/);
+  assert.match(html, /historyPath/);
+  assert.match(html, /\[1,2\]\.includes\(manifest\.version\)/);
+  assert.match(html, /backup-restore/);
+});
+test("rename and delete warn when static local references point to the file", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /Renomear não reescreve automaticamente essas referências/);
+  assert.match(html, /Excluí-lo pode quebrar o projeto/);
+});

@@ -227,3 +227,11 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 6. Só planejar migração Blob/ArrayBuffer depois de backup real exportado e validado no PWA do usuário, com rollback testado.
 
 - [x] CI run 91: 20 testes aprovados, 0 falhas; cache do shell atualizado para v25.
+
+## Validação pendente após correções funcionais (2026-12-13)
+1. Confirmar GitHub Actions com testes unitários e E2E Chromium/WebKit aprovados.
+2. Confirmar implantação READY no projeto existente e verificar apenas https://edin-ioshtml.vercel.app.
+3. No iPhone, testar seleção de `.html` no app Arquivos, MIME genérico, cancelamento, erro e nova seleção do mesmo arquivo.
+4. Testar backup/restauração de projeto com categoria, tags, descrição, análise e versões anteriores; conferir contagem e conteúdo.
+5. Testar busca em arquivos LF/CRLF, inventário acima de 500 assets e avisos ao renomear/excluir dependências.
+6. Não limpar cache/dados nem executar migração de armazenamento nesses testes.
