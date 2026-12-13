@@ -169,3 +169,7 @@
 
 ### Validação — 2026-12-13
 - GitHub Actions run 44: 17 testes aprovados, 0 falhas; verificação de sintaxe dos módulos de inteligência adicionada ao workflow.
+
+
+### Publicação — 2026-12-13
+- Publicada a biblioteca de projetos na implantação de produção `dpl_B7cxgqkfdu9Q1iBVQPE8agMqMoeQ` (READY), com o domínio oficial `edin-ioshtml.vercel.app` apontando para a versão publicada.
