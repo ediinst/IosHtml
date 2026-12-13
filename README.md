@@ -183,3 +183,6 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - A versão atual não migra o IndexedDB nem altera a representação Base64; o esquema antigo continua legível. Histórico restaurável e armazenamento Blob nativo permanecem etapas separadas.
 
 - A busca textual percorre os arquivos em lotes assíncronos, interrompe consultas substituídas e limita resultados a 80 ocorrências para reduzir bloqueios da interface em projetos grandes.
+
+
+**Validação automatizada da biblioteca (13/12/2026):** GitHub Actions run 44 aprovou 17 testes (0 falhas), incluindo sintaxe dos dois módulos de inteligência, inventário, busca local, cancelamento em lotes e preservação do objeto de projeto. A validação física no iPhone ainda depende de teste no dispositivo.
