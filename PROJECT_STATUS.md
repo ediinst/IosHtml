@@ -332,3 +332,6 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Frontend da branch foi alterado para exigir senha mestra antes de concluir a importação, enviar os arquivos à nuvem, adicionar acesso à lista de projetos remotos e sincronizar alterações enquanto a senha permanece em memória.
 - Não há evidência ainda de upload/restore real, teste de senha incorreta, rate limit, teste iOS ou deploy preview funcional. A conexão SQL do Supabase falha com `28P01 password authentication failed`; a migração SQL planejada não foi aplicada. O desenho atual evita essa dependência usando Storage.
 - Limitações: CORS da função ainda está restrito ao domínio oficial; exclusões podem deixar objetos órfãos; não publicar antes dos testes de integração.
+
+- Ajuste adicional: criada rota `api/cloud.js` para proxy same-origin; allowlist inclui domínio oficial e alias estável de preview. O frontend passou a chamar `/api/cloud`, evitando CORS cross-origin no endpoint de controle.
+- Preview inicial READY no deployment `dpl_DRaMufabu2WxH7VKAHJ2QAUQ6Yop`; após o ajuste de restauração de backup, novo deployment será gerado para o commit mais recente. Nenhum teste funcional de upload foi concluído.
