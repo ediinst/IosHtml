@@ -243,3 +243,12 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - Cache ativo: `ioshtml-shell-v29`; `modules/html-import.js` está incluído no `APP_SHELL`.
 - `checkStorageSpace` é o preflight privado do IIFE e é usado por HTML, ZIP, pasta e URL. O `qi` interno do Acorn permanece exclusivo do parser.
 - O módulo ESM `project-intelligence.js` declara `$` e `el` localmente; não depende de bindings privados do script inline.
+
+
+## Armazenamento remoto de projetos (branch em validação)
+- Frontend: `index.html` mantém o modelo local existente e adiciona uma camada cloud-first para importações. A senha é mantida apenas em memória na sessão e enviada por HTTPS ao endpoint de autenticação.
+- API: Supabase Edge Function `ioshtml-cloud` com JWT obrigatório; valida a senha via PBKDF2-HMAC-SHA-256, cria bucket privado sob demanda e administra manifestos/URLs assinadas.
+- Storage: bucket privado `ioshtml-projects`; cada projeto usa `projects/{id}/manifest.json` e `projects/{id}/files/{path}`. O navegador envia arquivos com signed upload tokens; downloads usam signed URLs temporárias.
+- Segurança: chave administrativa só é lida de `SUPABASE_SECRET_KEYS` no runtime da Edge Function; frontend contém apenas chave anon/publicável. Respostas são `no-store`; a rota de API não deve entrar no cache do Service Worker.
+- Consistência: importação só cria estado local após o commit do manifesto remoto. IndexedDB continua cache local para edição/offline; alterações são sincronizadas quando a sessão está desbloqueada.
+- Limitações conhecidas nesta versão: CORS limitado ao domínio oficial; rate limit é memória por instância e não distribuído; exclusões de arquivos podem deixar objetos órfãos; nenhum teste de integração/restore foi concluído ainda.
