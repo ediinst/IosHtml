@@ -259,3 +259,6 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 ### Proxy de API cloud
 - A branch inclui `api/cloud.js`, proxy same-origin com allowlist explícita para o domínio oficial e o alias estável da branch de preview. Ele encaminha somente JSON para a Edge Function, não persiste senha e não registra o corpo da requisição.
 - Upload/download de objetos continua direto no Supabase Storage por tokens/URLs assinados; o proxy não transporta arquivos grandes.
+
+### Diagnóstico da listagem em nuvem — 2026-12-14
+O projeto de teste já tinha objetos `files/...` e `manifest.json` no bucket privado. A função `ioshtml-cloud` foi atualizada para localizar manifests pelo nome do diretório e validar o ID do manifesto, sem depender dos metadados opcionais de pasta retornados pelo Storage. A versão 2 está ativa. A validação final de listagem/restauração no navegador ainda depende de teste funcional no preview.
