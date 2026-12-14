@@ -405,6 +405,7 @@ jszip/dist/jszip.min.js:
 </script>
 <script type="importmap">{"imports":{"react":"https://esm.sh/react@18.3.1","react/":"https://esm.sh/react@18.3.1/","react-dom":"https://esm.sh/react-dom@18.3.1","react-dom/":"https://esm.sh/react-dom@18.3.1/"}}</script>
 <script>
+(()=>{
 const CDN="https://esm.sh/",S={db:null,Dexie:null,cm:null,zip:null,root:null,view:null,viewHost:null,cancelImport:false};
 const textExt=/\.(html?|css|mjs|cjs|js|jsx|ts|tsx|json|md|mdx|txt|xml|svg|yml|yaml|toml|ini|py|sh|sql|graphql|vue|svelte|astro|php|scss|sass|less|env|gitignore|gitattributes)$/i;
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -522,8 +523,10 @@ function init(){const obs=new MutationObserver(()=>{const t=document.getElementB
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 window.IosHtmlAdvanced={migrateDexie,importZip,openSandpack};
 
+})();
 </script>
 <script>
+(()=>{
 const TEXT_EXT=/\.(html?|css|m?js|c?js|jsx|tsx?|json|md|mdx|txt|xml|svg|ya?ml|toml|ini|py|sh|sql|graphql|vue|svelte|astro|php|scss|sass|less)$/i;
 const byteLength=s=>new TextEncoder().encode(String(s||"")).length;
 function projectStats(p){const files=Object.entries(p.files||{});let total=0,binary=0,assets=0;for(const[path,f]of files){total+=f.encoding==="base64"?Math.floor(String(f.content||"").length*.75):byteLength(f.content);if(f.encoding==="base64")binary++;if(/\.(png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|mp3|wav|ogg|m4a|mp4|webm|mov|glb|gltf|pdf)$/i.test(path))assets++}return{files:files.length,bytes:total,binary,assets}}
@@ -533,8 +536,10 @@ function scanText(project,query){const q=query.trim().toLocaleLowerCase();if(q.l
 async function scanTextAsync(project,query,options={}){const q=String(query||"").trim().toLocaleLowerCase();if(q.length<2)return[];const hits=[],entries=Object.entries(project.files||{}),cancelled=options.shouldCancel||(()=>false);for(let i=0;i<entries.length;i++){if(cancelled())return[];const[path,file]=entries[i];if(file.encoding!=="base64"&&TEXT_EXT.test(path)){const content=String(file.content||"");if(content.length<=1024*1024){const lower=content.toLocaleLowerCase();let at=0;while((at=lower.indexOf(q,at))!==-1&&hits.length<80){const line=content.slice(0,at).split("\n").length;hits.push({path,line,excerpt:content.slice(Math.max(0,at-55),Math.min(content.length,at+q.length+70)).replace(/\s+/g," ").trim()});at+=q.length}}}if(hits.length>=80)break;if(i>0&&i%80===0)await new Promise(resolve=>setTimeout(resolve,0))}return hits}
 
 window.IosHtmlProjectCore={TEXT_EXT,projectStats,health,scanText,scanTextAsync};
+})();
 </script>
 <script>
+(()=>{
 const MAX_FILES=5000,MAX_FILE=50*1024*1024,MAX_TOTAL=200*1024*1024;
 const TEXT_EXT=/\.(html?|css|m?js|c?js|jsx|tsx?|json|md|mdx|txt|xml|svg|ya?ml|toml|ini|py|sh|sql|graphql|vue|svelte|astro|php|scss|sass|less|env)$/i;
 const MIME_EXT=/\.(png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|mp3|wav|ogg|m4a|mp4|webm|mov|glb|gltf|obj|stl|fbx|hdr|exr|wasm|pdf|zip)$/i;
@@ -634,8 +639,10 @@ function reviewImport({name,report=analyzeProject({})}){
 async function reviewAndImport(name,files,entry){const report=analyzeProject(files);const ok=await reviewImport({name,report});if(!ok)return false;window.IosHtmlBridge.importProject(name,files,entry||report.entry);return true}
 
 window.IosHtmlEngine={analyzeProject,reviewImport,reviewAndImport,normalizePath,normalizeFolderFiles};
+})();
 </script>
 <script>
+(()=>{
 const DEFAULT_MAX_HTML_BYTES=50*1024*1024;
 const HTML_EXTENSION=/\.html?$/i;
 const HTML_CONTENT=/(?:<!doctype\s+html\b|<html\b|<(?:head|body|title|meta|script|style|div|main|section|article|header|footer|nav|p|h[1-6]|form|table|svg|canvas)\b)/i;
@@ -657,8 +664,10 @@ async function readHtmlFile(file,{maxBytes=DEFAULT_MAX_HTML_BYTES}={}){
 }
 export {DEFAULT_MAX_HTML_BYTES};
 window.IosHtmlHtmlImport={readHtmlFile,DEFAULT_MAX_HTML_BYTES};
+})();
 </script>
 <script>
+(()=>{
 const {projectStats,health,scanText,scanTextAsync}=window.IosHtmlProjectCore;
 const $ = selector => document.querySelector(selector);
 const el = (tag, className = "", text = "") => { const node = document.createElement(tag); if (className) node.className = className; if (text !== "") node.textContent = text; return node; };
@@ -745,6 +754,7 @@ observer.observe(document.getElementById("view")||document.body,{childList:true,
 window.IosHtmlProjectIntelligence={projectStats,health,scanText,render:renderLibrary};
 window.IosHtmlAppReady?.then(()=>{if(document.querySelector('[data-tab="saved"]')?.getAttribute("aria-current")==="page")renderLibrary()});
 
+})();
 </script>
 </body>
 </html>
