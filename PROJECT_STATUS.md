@@ -335,3 +335,10 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 
 - Ajuste adicional: criada rota `api/cloud.js` para proxy same-origin; allowlist inclui domínio oficial e alias estável de preview. O frontend passou a chamar `/api/cloud`, evitando CORS cross-origin no endpoint de controle.
 - Preview inicial READY no deployment `dpl_DRaMufabu2WxH7VKAHJ2QAUQ6Yop`; após o ajuste de restauração de backup, novo deployment será gerado para o commit mais recente. Nenhum teste funcional de upload foi concluído.
+
+## Atualização — correção da descoberta de projetos na nuvem (2026-12-14)
+- Evidência: o bucket privado `ioshtml-projects` continha `projects/{id}/files/...` e `projects/{id}/manifest.json`.
+- Causa provável tratada: a descoberta de projetos dependia da forma dos metadados retornados para diretórios pelo Storage.
+- Correção aplicada: ação `list` agora valida nomes de diretórios e procura o manifesto correspondente, sem depender dos metadados opcionais da pasta.
+- Supabase Edge Function `ioshtml-cloud`: versão 2, estado ACTIVE.
+- Pendente: confirmar no preview, pelo navegador, que a lista exibe o projeto existente e que a restauração baixa todos os arquivos. Produção web não foi atualizada.
