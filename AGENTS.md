@@ -216,3 +216,6 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Chamadas de controle usam `/api/cloud` no mesmo domínio. O proxy `api/cloud.js` aceita somente origens explicitamente listadas; ao criar novo alias de preview, atualizar a allowlist antes do teste.
 - O proxy encaminha a senha sem armazená-la ou registrá-la; não adicionar logs de body/headers de autenticação.
 - Arquivos grandes usam URLs/tokens assinados diretamente no Storage, nunca passar payload binário pelo limite da função Vercel.
+
+## Estado operacional da nuvem — 2026-12-14
+A função Supabase `ioshtml-cloud` está na versão 2. Na ação `list`, não depender de `id`/metadados opcionais dos itens de pasta: iterar nomes de diretório válidos e confirmar a existência de `manifest.json` cujo `id` corresponda ao diretório. O Storage já continha um projeto de teste (HTML + manifest). Não afirmar validação de interface até testar listagem e restauração no preview.
