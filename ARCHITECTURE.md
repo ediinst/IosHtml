@@ -252,3 +252,5 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - Segurança: chave administrativa só é lida de `SUPABASE_SECRET_KEYS` no runtime da Edge Function; frontend contém apenas chave anon/publicável. Respostas são `no-store`; a rota de API não deve entrar no cache do Service Worker.
 - Consistência: importação só cria estado local após o commit do manifesto remoto. IndexedDB continua cache local para edição/offline; alterações são sincronizadas quando a sessão está desbloqueada.
 - Limitações conhecidas nesta versão: CORS limitado ao domínio oficial; rate limit é memória por instância e não distribuído; exclusões de arquivos podem deixar objetos órfãos; nenhum teste de integração/restore foi concluído ainda.
+
+- Proxy de controle: `api/cloud.js` no Vercel, com allowlist explícita de origens. Ele encaminha JSON ao Edge Function com a origem server-side esperada; upload/download binário continua direto ao Storage por signed URLs/tokens.
