@@ -238,3 +238,5 @@
 - Branch `feat/cloud-project-storage` adiciona importação cloud-first, ação para listar/restaurar projetos remotos e sincronização de alterações de arquivos em sessão desbloqueada.
 - Incrementado cache PWA para v30.
 - Sem alteração em `main` ou produção. Testes de integração e Safari iOS ainda pendentes; não marcar como concluído.
+
+- Adicionado proxy same-origin `api/cloud.js` para chamadas de controle da nuvem; allowlist inclui domínio oficial e alias estável de preview. Restauração de backup também passou a exigir commit cloud-first.
