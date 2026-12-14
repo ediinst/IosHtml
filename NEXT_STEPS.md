@@ -265,3 +265,14 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 - [x] Cobertura estática confirma branch para as 28 ações primárias e handlers para ações avançadas/inteligência.
 - [x] Produção `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw` READY; alias oficial `https://edin-ioshtml.vercel.app`; cache `ioshtml-shell-v29`.
 - [ ] Testar no iPhone físico: Arquivos → importar `.html` → aceitar revisão → abrir/editar → Preview; WebKit Linux não substitui Safari iOS.
+
+
+## Próximos passos — armazenamento em nuvem
+- [ ] Corrigir CORS da Edge Function para aceitar o domínio de preview específico do projeto sem abrir origem indiscriminadamente.
+- [ ] Testar senha válida/inválida, limite de tentativas e ausência de senha em bundle/logs.
+- [ ] Testar upload assinado e commit para HTML, ZIP e pasta; interromper rede durante upload e confirmar que não aparece sucesso falso.
+- [ ] Testar listagem e restauração em outro navegador/dispositivo após limpar IndexedDB.
+- [ ] Implementar remoção de objetos remotos ao excluir arquivos e limpeza de uploads incompletos.
+- [ ] Testar sincronização de edição/renomeação/exclusão e concorrência; confirmar integridade do manifesto.
+- [ ] Validar quotas/custos do Storage e limites reais de upload; não assumir gratuidade permanente.
+- [ ] Executar CI/E2E, preview Vercel e teste no PWA instalado em iPhone físico antes de mesclar/publicar.
