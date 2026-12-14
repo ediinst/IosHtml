@@ -231,3 +231,10 @@
 - Cobertura estática adicionada para as 28 ações primárias, handlers avançados e handlers de inteligência.
 - Cancelar exclusão com referência não remove o arquivo nem mostra sucesso; o estado de confirmação é limpo. Mensagem de substituição em lote alinhada ao autosave.
 - CI `49162744762`: 35 testes unitários e 4 E2E Chromium/WebKit aprovados. Produção READY em `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw`.
+
+
+## 2026-12-14 — armazenamento em nuvem (branch, não publicado)
+- Adicionada Edge Function `ioshtml-cloud` no Supabase, com JWT obrigatório, verificação PBKDF2 da senha mestra e Storage privado.
+- Branch `feat/cloud-project-storage` adiciona importação cloud-first, ação para listar/restaurar projetos remotos e sincronização de alterações de arquivos em sessão desbloqueada.
+- Incrementado cache PWA para v30.
+- Sem alteração em `main` ou produção. Testes de integração e Safari iOS ainda pendentes; não marcar como concluído.
