@@ -323,3 +323,12 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Testes: CI `49162744762` aprovado; 35/35 unitários e 4/4 E2E em Chromium/WebKit. E2E confirma importação `.HTML` com `application/octet-stream`, projeto, conteúdo e entry; rejeição de `.txt`; cancelamento e nova seleção do mesmo arquivo; backup e histórico; cancelamento seguro da exclusão; renderização Biblioteca/Grafo.
 - Produção: `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw` READY, commit `05c10136bef77fc7dec9bf8cec6edda815fad5c6`, domínio `https://edin-ioshtml.vercel.app`, cache `ioshtml-shell-v29`.
 - Limitação pendente: nenhuma execução física no iPhone/Safari instalado foi realizada.
+
+
+## 2026-12-14 — armazenamento remoto (em validação, não publicado)
+- Criada branch `feat/cloud-project-storage`; `main` e o deployment de produção permanecem intactos.
+- Deploy da Edge Function `ioshtml-cloud` no projeto Supabase `lwzydideaahmhjhopbnr`: status ACTIVE, versão 1, JWT verification habilitada.
+- A função usa Storage privado e URLs assinadas; não depende de criar tabela SQL.
+- Frontend da branch foi alterado para exigir senha mestra antes de concluir a importação, enviar os arquivos à nuvem, adicionar acesso à lista de projetos remotos e sincronizar alterações enquanto a senha permanece em memória.
+- Não há evidência ainda de upload/restore real, teste de senha incorreta, rate limit, teste iOS ou deploy preview funcional. A conexão SQL do Supabase falha com `28P01 password authentication failed`; a migração SQL planejada não foi aplicada. O desenho atual evita essa dependência usando Storage.
+- Limitações: CORS da função ainda está restrito ao domínio oficial; exclusões podem deixar objetos órfãos; não publicar antes dos testes de integração.
