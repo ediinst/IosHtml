@@ -271,7 +271,7 @@ test("project intelligence module owns its DOM query and element helpers", () =>
 
 test("service worker precaches the HTML importer under a fresh shell version", () => {
   const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /ioshtml-shell-v29/);
+  assert.match(sw, /ioshtml-shell-v30/);
   assert.match(sw, /"\.\/modules\/html-import\.js"/);
 });
 
@@ -294,3 +294,6 @@ test("cancelled dependency warning disarms the delete button without deleting th
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /if\(refs\.length&&!confirm\([\s\S]{0,300}P\.confirm=null;wt\(\);return\}/);
 });
+
+import { buildModuleGraph as buildPreviewModuleGraph } from "../modules/preview-runtime.js";
+test("preview module runtime resolves local modules and keeps the iframe isolated",()=>{const files={"index.html":{encoding:"utf8",content:'<script type="importmap">{"imports":{"three":"./vendor/three.js"}}</script>'},"src/main.js":{encoding:"utf8",content:'import {value} from "./value.js"; import * as THREE from "three";'},"src/value.js":{encoding:"utf8",content:'export const value=1;'},"vendor/three.js":{encoding:"utf8",content:'export const REVISION="170";'}};const graph=buildPreviewModuleGraph(files,"index.html",["src/main.js"]);assert.equal(Object.keys(graph.modules).length,3);assert.match(graph.modules["src/main.js"],/__IOSHTML_MODULE:vendor\/three\.js__/)});
