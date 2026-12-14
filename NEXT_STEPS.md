@@ -276,3 +276,5 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 - [ ] Testar sincronização de edição/renomeação/exclusão e concorrência; confirmar integridade do manifesto.
 - [ ] Validar quotas/custos do Storage e limites reais de upload; não assumir gratuidade permanente.
 - [ ] Executar CI/E2E, preview Vercel e teste no PWA instalado em iPhone físico antes de mesclar/publicar.
+
+- [ ] Validar a allowlist do proxy com o alias estável da branch e com o domínio oficial; atualizar a allowlist se o alias mudar.
