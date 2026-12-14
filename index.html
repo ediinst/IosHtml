@@ -143,7 +143,7 @@ window.addEventListener('message',function(e){if(e.source!==p)return;var d=e.dat
   if(!t[target]||!u(t[target])){a.push({kind:"ausente",ref});return "<!-- ausente: "+re(ref)+" -->"}
   n.add(target);return "<style data-src=\""+re(target)+"\">"+inlineCss(target)+"</style>";
  });
- html=html.replace(/<script\b([^>]*)src\s*=\s*["']([^"']+)["']([^>]*)><\/script>/gi,(tag,before,ref,after)=>{const target=fe(e,ref);if(!target){a.push({kind:"bloqueado",ref});return r?tag:"<!-- bloqueado: "+re(ref)+" -->"}if(!t[target]||!u(t[target])){a.push({kind:"ausente",ref});return "<!-- ausente: "+re(ref)+" -->"}n.add(target);if(/\btype\s*=\s*["']module["']/i.test(before+" "+after)){moduleEntries.push(target);return "<script"+before+" data-ioshtml-module=\""+re(target)+"\""+after+"></script>"}return "<script"+before+after+">"+t[target].content.replace(/<\/script/gi,"<\\/script")+"</script>"});
+ html=html.replace(/<script\b([^>]*)src\s*=\s*["']([^"']+)["']([^>]*)><\/script>/gi,(tag,before,ref,after)=>{const target=fe(e,ref);if(!target){a.push({kind:"bloqueado",ref});return r?tag:"<!-- bloqueado: "+re(ref)+" -->"}if(!t[target]||!u(t[target])){a.push({kind:"ausente",ref});return "<!-- ausente: "+re(ref)+" -->"}n.add(target);if(/\btype\s*=\s*["']module["']/i.test(before+" "+after)){moduleEntries.push(target);return "<script"+before+" data-ioshtml-module=\""+re(target)+"\""+after+"><\/script>"}return "<script"+before+after+">"+t[target].content.replace(/<\/script/gi,"<\\/script")+"<\/script>"});
  html=html.replace(/<(img|source|video|audio|track|input|embed|object)\b[^>]*>/gi,tag=>{
   let out=tag.replace(/(\s(?:src|poster|data)\s*=\s*)(["'])([^"']+)\2/gi,(full,prefix,quote,ref)=>{
    const url=rewrite(e,ref);return url?prefix+quote+url+quote:full;
