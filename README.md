@@ -254,3 +254,8 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - A senha mestra é verificada no servidor por PBKDF2-HMAC-SHA-256 (600.000 iterações) com comparação constante. O texto da senha não está no bundle; o código da função contém somente o verificador derivado. Há limitação de tentativas por instância.
 - O IndexedDB permanece como cache de trabalho local. Projetos vinculados à nuvem sincronizam alterações de arquivos enquanto a sessão mantém a senha em memória; após recarregar, desbloqueie novamente pela ação **Projetos na nuvem**.
 - Limitações ainda abertas: exclusões de arquivos podem deixar objetos órfãos no bucket; autenticação/rate-limit ainda precisam de teste de ponta a ponta; a sincronização ainda precisa ser validada no domínio de preview e em Safari iOS. Não considerar este recurso publicado.
+
+
+### Proxy de API cloud
+- A branch inclui `api/cloud.js`, proxy same-origin com allowlist explícita para o domínio oficial e o alias estável da branch de preview. Ele encaminha somente JSON para a Edge Function, não persiste senha e não registra o corpo da requisição.
+- Upload/download de objetos continua direto no Supabase Storage por tokens/URLs assinados; o proxy não transporta arquivos grandes.
