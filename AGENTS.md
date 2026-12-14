@@ -210,3 +210,9 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Bucket privado `ioshtml-projects`; manifestos e arquivos ficam sob `projects/{id}/`. A senha mestra é validada por PBKDF2, nunca registrar a senha em logs, source maps, bundle ou documentação.
 - O IndexedDB é cache local; a importação só deve confirmar sucesso depois do commit remoto.
 - Atenção: a função atualmente só permite CORS no domínio oficial e o suporte a exclusão remota de arquivos ainda não foi validado. Atualizar esses pontos antes de testar preview/publicar.
+
+
+### Proxy cloud e preview
+- Chamadas de controle usam `/api/cloud` no mesmo domínio. O proxy `api/cloud.js` aceita somente origens explicitamente listadas; ao criar novo alias de preview, atualizar a allowlist antes do teste.
+- O proxy encaminha a senha sem armazená-la ou registrá-la; não adicionar logs de body/headers de autenticação.
+- Arquivos grandes usam URLs/tokens assinados diretamente no Storage, nunca passar payload binário pelo limite da função Vercel.
