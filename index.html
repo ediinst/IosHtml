@@ -139,11 +139,11 @@ window.addEventListener('message',function(e){if(e.source!==p)return;var d=e.dat
   if(!/rel\s*=\s*["']?stylesheet/i.test(tag))return tag;
   const ref=(tag.match(/href\s*=\s*["']([^"']+)["']/i)||[])[1];if(!ref)return tag;
   const target=fe(e,ref);
-  if(!target)return r?tag:"<!-- bloqueado: "+re(ref)+" -->";
+  if(!target)return r&&/^(?:https?:)?\/\//i.test(ref)?tag:"<!-- bloqueado: "+re(ref)+" -->";
   if(!t[target]||!u(t[target])){a.push({kind:"ausente",ref});return "<!-- ausente: "+re(ref)+" -->"}
   n.add(target);return "<style data-src=\""+re(target)+"\">"+inlineCss(target)+"</style>";
  });
- html=html.replace(/<script\b([^>]*)src\s*=\s*["']([^"']+)["']([^>]*)><\/script>/gi,(tag,before,ref,after)=>{const target=fe(e,ref);if(!target){a.push({kind:"bloqueado",ref});return r?tag:"<!-- bloqueado: "+re(ref)+" -->"}if(!t[target]||!u(t[target])){a.push({kind:"ausente",ref});return "<!-- ausente: "+re(ref)+" -->"}n.add(target);if(/\btype\s*=\s*["']module["']/i.test(before+" "+after)){moduleEntries.push(target);return "<template data-ioshtml-module=\""+re(target)+"\"></template>"}return "<script"+before+after+">"+t[target].content.replace(/<\/script/gi,"<\\/script")+"<\/script>"});
+ html=html.replace(/<script\b([^>]*)src\s*=\s*["']([^"']+)["']([^>]*)><\/script>/gi,(tag,before,ref,after)=>{const target=fe(e,ref);if(!target){if(r&&/^(?:https?:)?\/\//i.test(ref))return tag;a.push({kind:"bloqueado",ref});return "<!-- bloqueado: "+re(ref)+" -->"}if(!t[target]||!u(t[target])){a.push({kind:"ausente",ref});return "<!-- ausente: "+re(ref)+" -->"}n.add(target);if(/\btype\s*=\s*["']module["']/i.test(before+" "+after)){moduleEntries.push(target);return "<template data-ioshtml-module=\""+re(target)+"\"></template>"}return "<script"+before+after+">"+t[target].content.replace(/<\/script/gi,"<\\/script")+"<\/script>"});
  html=html.replace(/<(img|source|video|audio|track|input|embed|object)\b[^>]*>/gi,tag=>{
   let out=tag.replace(/(\s(?:src|poster|data)\s*=\s*)(["'])([^"']+)\2/gi,(full,prefix,quote,ref)=>{
    const url=rewrite(e,ref);return url?prefix+quote+url+quote:full;
