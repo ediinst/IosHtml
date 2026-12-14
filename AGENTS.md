@@ -202,3 +202,11 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - O helper de quota é `checkStorageSpace`; o identificador `qi` pertence ao parser Acorn e não deve ser reutilizado no IIFE.
 - Cobertura final CI `49162744762`: 35 testes unitários + 4 E2E Chromium/WebKit; deployment de produção `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw` READY no domínio oficial.
 - Nunca declarar teste físico Safari iOS sem execução em iPhone real; WebKit Linux é apenas evidência complementar.
+
+
+## Armazenamento em nuvem (branch `feat/cloud-project-storage`)
+- Não publicar nem mesclar a branch sem validar o fluxo completo HTML/ZIP/pasta, upload assinado, commit de manifesto, listagem e restauração.
+- Edge Function: `ioshtml-cloud`, Supabase project `lwzydideaahmhjhopbnr`, `verify_jwt=true`. Ela usa a chave administrativa somente no runtime do Supabase; nunca colocar essa chave no frontend.
+- Bucket privado `ioshtml-projects`; manifestos e arquivos ficam sob `projects/{id}/`. A senha mestra é validada por PBKDF2, nunca registrar a senha em logs, source maps, bundle ou documentação.
+- O IndexedDB é cache local; a importação só deve confirmar sucesso depois do commit remoto.
+- Atenção: a função atualmente só permite CORS no domínio oficial e o suporte a exclusão remota de arquivos ainda não foi validado. Atualizar esses pontos antes de testar preview/publicar.
