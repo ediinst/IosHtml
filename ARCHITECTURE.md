@@ -254,3 +254,6 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - Limitações conhecidas nesta versão: CORS limitado ao domínio oficial; rate limit é memória por instância e não distribuído; exclusões de arquivos podem deixar objetos órfãos; nenhum teste de integração/restore foi concluído ainda. A origem do navegador é mediada por `api/cloud.js`, com allowlist explícita para produção e preview estável.
 
 - Proxy de controle: `api/cloud.js` no Vercel, com allowlist explícita de origens. Ele encaminha JSON ao Edge Function com a origem server-side esperada; upload/download binário continua direto ao Storage por signed URLs/tokens.
+
+## Listagem do armazenamento em nuvem — atualização 2026-12-14
+A descoberta de projetos não deve depender de propriedades opcionais de metadados dos itens de pasta do Supabase Storage. A ação `list` percorre os nomes de diretório válidos em `projects/`, lê `manifest.json` e só retorna entradas cujo `manifest.id` corresponde ao nome do diretório. Isso mantém a validação da identidade do projeto e tolera variações na representação de pastas do Storage. A Edge Function ativa está na versão 2. Teste real de listagem/restauração pelo navegador continua pendente.
