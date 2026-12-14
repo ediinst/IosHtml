@@ -265,3 +265,10 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 - [x] Cobertura estática confirma branch para as 28 ações primárias e handlers para ações avançadas/inteligência.
 - [x] Produção `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw` READY; alias oficial `https://edin-ioshtml.vercel.app`; cache `ioshtml-shell-v29`.
 - [ ] Testar no iPhone físico: Arquivos → importar `.html` → aceitar revisão → abrir/editar → Preview; WebKit Linux não substitui Safari iOS.
+
+
+## Validação do preview de módulos (v30)
+1. Confirmar no iPhone físico que o preview do Rancho 3D resolve `three` e `three/addons/` a partir de `vendor/three/`, sem CDN.
+2. Testar scripts CDN antigos com consentimento explícito e verificar o comportamento quando a rede/CDN falhar.
+3. Validar assets GLB/glTF referenciados por módulos, imports CSS complexos e ciclos de módulos; esses casos ainda não devem ser considerados cobertos sem teste próprio.
+4. Manter testes WebKit/Chromium e diferenciar essa evidência de execução no Safari iOS instalado.

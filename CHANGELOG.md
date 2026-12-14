@@ -231,3 +231,11 @@
 - Cobertura estática adicionada para as 28 ações primárias, handlers avançados e handlers de inteligência.
 - Cancelar exclusão com referência não remove o arquivo nem mostra sucesso; o estado de confirmação é limpo. Mensagem de substituição em lote alinhada ao autosave.
 - CI `49162744762`: 35 testes unitários e 4 E2E Chromium/WebKit aprovados. Produção READY em `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw`.
+
+
+## 2026-12-14 — preview seguro de módulos ES (v30)
+- Corrigida a conversão incorreta de scripts `type=module` em scripts inline sem resolução dos imports locais.
+- Adicionado grafo de módulos locais com import maps, imports relativos, reexports, imports dinâmicos literais e CSS importado.
+- Scripts/estilos/imports remotos agora exigem consentimento explícito. O iframe permanece isolado e sem `allow-same-origin`.
+- Adicionados relatórios de erro de carregamento e watchdog de 60 segundos para telas de inicialização persistentes.
+- Service worker atualizado para `ioshtml-shell-v30` e pré-carrega `modules/preview-runtime.js`.

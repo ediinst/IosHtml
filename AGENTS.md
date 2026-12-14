@@ -202,3 +202,10 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - O helper de quota é `checkStorageSpace`; o identificador `qi` pertence ao parser Acorn e não deve ser reutilizado no IIFE.
 - Cobertura final CI `49162744762`: 35 testes unitários + 4 E2E Chromium/WebKit; deployment de produção `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw` READY no domínio oficial.
 - Nunca declarar teste físico Safari iOS sem execução em iPhone real; WebKit Linux é apenas evidência complementar.
+
+
+## Preview seguro de projetos importados
+- Preservar o iframe sandbox sem `allow-same-origin`; nunca remover o isolamento para resolver imports.
+- Resolver módulos ES locais dentro do contexto isolado, com import maps e dependências locais. Não afirmar suporte universal a Node/npm, build Vite/Next ou backend.
+- Scripts, módulos e folhas de estilo externos exigem consentimento explícito por preview; a recusa deve cancelar a execução e explicar a dependência.
+- Manter tratamento visível de falha de carregamento e timeout da tela de inicialização. Atualizar `sw.js` e os testes sempre que o módulo de preview mudar.

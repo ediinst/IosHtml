@@ -245,3 +245,11 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - Produção: deployment `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw` READY, commit `05c10136bef77fc7dec9bf8cec6edda815fad5c6`, alias oficial `https://edin-ioshtml.vercel.app`, cache PWA `ioshtml-shell-v29`.
 - A auditoria estática mapeia 28 ações primárias e confirma branches para todas; ações avançadas e de inteligência também têm handlers. E2E não clica individualmente em todos os controles.
 - Pendente: teste físico no iPhone pelo app Arquivos e PWA instalado. WebKit em CI não equivale a Safari iOS.
+
+
+## Preview de módulos e dependências externas — 2026-12-14
+- O preview preserva o isolamento do iframe (`sandbox=allow-scripts allow-forms`); não habilitar `allow-same-origin` para projetos importados.
+- Módulos ES locais são resolvidos como grafo a partir dos scripts `type=module`, com suporte a imports relativos, reexports, `import()` literal, import maps locais e CSS importado por side effect. Os módulos são executados por Blob URLs criadas dentro do iframe isolado.
+- Dependências externas (scripts, estilos e imports remotos) são listadas e exigem consentimento explícito antes da execução. Recusar impede iniciar o preview, em vez de deixar o projeto preso em uma tela de carregamento.
+- O preview registra erros de carregamento/rejeições e apresenta diagnóstico quando uma tela de inicialização permanece ativa por 60 segundos.
+- Limitação: projetos que exigem Node/npm, build de framework, imports dinâmicos calculados ou ciclos de módulos precisam de bundle/runtime próprio; não são tratados como HTML estático.

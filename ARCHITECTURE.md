@@ -243,3 +243,11 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - Cache ativo: `ioshtml-shell-v29`; `modules/html-import.js` está incluído no `APP_SHELL`.
 - `checkStorageSpace` é o preflight privado do IIFE e é usado por HTML, ZIP, pasta e URL. O `qi` interno do Acorn permanece exclusivo do parser.
 - O módulo ESM `project-intelligence.js` declara `$` e `el` localmente; não depende de bindings privados do script inline.
+
+
+## Preview de módulos e dependências externas — 2026-12-14
+- O preview preserva o isolamento do iframe (`sandbox=allow-scripts allow-forms`); não habilitar `allow-same-origin` para projetos importados.
+- Módulos ES locais são resolvidos como grafo a partir dos scripts `type=module`, com suporte a imports relativos, reexports, `import()` literal, import maps locais e CSS importado por side effect. Os módulos são executados por Blob URLs criadas dentro do iframe isolado.
+- Dependências externas (scripts, estilos e imports remotos) são listadas e exigem consentimento explícito antes da execução. Recusar impede iniciar o preview, em vez de deixar o projeto preso em uma tela de carregamento.
+- O preview registra erros de carregamento/rejeições e apresenta diagnóstico quando uma tela de inicialização permanece ativa por 60 segundos.
+- Limitação: projetos que exigem Node/npm, build de framework, imports dinâmicos calculados ou ciclos de módulos precisam de bundle/runtime próprio; não são tratados como HTML estático.

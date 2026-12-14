@@ -323,3 +323,11 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Testes: CI `49162744762` aprovado; 35/35 unitários e 4/4 E2E em Chromium/WebKit. E2E confirma importação `.HTML` com `application/octet-stream`, projeto, conteúdo e entry; rejeição de `.txt`; cancelamento e nova seleção do mesmo arquivo; backup e histórico; cancelamento seguro da exclusão; renderização Biblioteca/Grafo.
 - Produção: `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw` READY, commit `05c10136bef77fc7dec9bf8cec6edda815fad5c6`, domínio `https://edin-ioshtml.vercel.app`, cache `ioshtml-shell-v29`.
 - Limitação pendente: nenhuma execução física no iPhone/Safari instalado foi realizada.
+
+
+## Preview de módulos e dependências externas — 2026-12-14
+- O preview preserva o isolamento do iframe (`sandbox=allow-scripts allow-forms`); não habilitar `allow-same-origin` para projetos importados.
+- Módulos ES locais são resolvidos como grafo a partir dos scripts `type=module`, com suporte a imports relativos, reexports, `import()` literal, import maps locais e CSS importado por side effect. Os módulos são executados por Blob URLs criadas dentro do iframe isolado.
+- Dependências externas (scripts, estilos e imports remotos) são listadas e exigem consentimento explícito antes da execução. Recusar impede iniciar o preview, em vez de deixar o projeto preso em uma tela de carregamento.
+- O preview registra erros de carregamento/rejeições e apresenta diagnóstico quando uma tela de inicialização permanece ativa por 60 segundos.
+- Limitação: projetos que exigem Node/npm, build de framework, imports dinâmicos calculados ou ciclos de módulos precisam de bundle/runtime próprio; não são tratados como HTML estático.
