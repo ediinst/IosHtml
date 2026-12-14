@@ -268,7 +268,7 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 
 
 ## Próximos passos — armazenamento em nuvem
-- [ ] Corrigir CORS da Edge Function para aceitar o domínio de preview específico do projeto sem abrir origem indiscriminadamente.
+- [ ] Validar o proxy same-origin em produção e no alias estável de preview; manter a allowlist restrita.
 - [ ] Testar senha válida/inválida, limite de tentativas e ausência de senha em bundle/logs.
 - [ ] Testar upload assinado e commit para HTML, ZIP e pasta; interromper rede durante upload e confirmar que não aparece sucesso falso.
 - [ ] Testar listagem e restauração em outro navegador/dispositivo após limpar IndexedDB.
