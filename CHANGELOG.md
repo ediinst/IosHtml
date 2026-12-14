@@ -240,3 +240,8 @@
 - Sem alteração em `main` ou produção. Testes de integração e Safari iOS ainda pendentes; não marcar como concluído.
 
 - Adicionado proxy same-origin `api/cloud.js` para chamadas de controle da nuvem; allowlist inclui domínio oficial e alias estável de preview. Restauração de backup também passou a exigir commit cloud-first.
+
+## 2026-12-14 — Correção da listagem da nuvem
+- Atualizada a Edge Function `ioshtml-cloud` para descobrir projetos pelo manifesto, sem depender de metadados opcionais das pastas do Storage.
+- Preservados os objetos já existentes no bucket privado.
+- A função está ativa na versão 2; validação final de UI e restauração ainda pendente.
