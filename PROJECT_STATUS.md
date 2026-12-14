@@ -330,7 +330,7 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Deploy da Edge Function `ioshtml-cloud` no projeto Supabase `lwzydideaahmhjhopbnr`: status ACTIVE, versão 1, JWT verification habilitada.
 - A função usa Storage privado e URLs assinadas; não depende de criar tabela SQL.
 - Frontend da branch foi alterado para exigir senha mestra antes de concluir a importação, enviar os arquivos à nuvem, adicionar acesso à lista de projetos remotos e sincronizar alterações enquanto a senha permanece em memória.
-- Não há evidência ainda de upload/restore real, teste de senha incorreta, rate limit, teste iOS ou deploy preview funcional. A conexão SQL do Supabase falha com `28P01 password authentication failed`; a migração SQL planejada não foi aplicada. O desenho atual evita essa dependência usando Storage.
+- Preview Vercel: deployment `dpl_5M73BfJUJ6xy5kHswgiU8GDDNHoE` READY para o commit `6561ad45b22df511dd0c33e9fed035b740611052`; alias estável `https://edin-ioshtml-git-feat-cloud-project-storage-py4c24fgpg-8471.vercel.app`. O build estático foi concluído, mas não equivale a teste funcional do upload. A conexão SQL do Supabase falha com `28P01 password authentication failed`; a migração SQL planejada não foi aplicada. O desenho atual evita essa dependência usando Storage.
 - Limitações: CORS da função ainda está restrito ao domínio oficial; exclusões podem deixar objetos órfãos; não publicar antes dos testes de integração.
 
 - Ajuste adicional: criada rota `api/cloud.js` para proxy same-origin; allowlist inclui domínio oficial e alias estável de preview. O frontend passou a chamar `/api/cloud`, evitando CORS cross-origin no endpoint de controle.
