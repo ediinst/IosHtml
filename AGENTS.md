@@ -209,7 +209,7 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Edge Function: `ioshtml-cloud`, Supabase project `lwzydideaahmhjhopbnr`, `verify_jwt=true`. Ela usa a chave administrativa somente no runtime do Supabase; nunca colocar essa chave no frontend.
 - Bucket privado `ioshtml-projects`; manifestos e arquivos ficam sob `projects/{id}/`. A senha mestra é validada por PBKDF2, nunca registrar a senha em logs, source maps, bundle ou documentação.
 - O IndexedDB é cache local; a importação só deve confirmar sucesso depois do commit remoto.
-- Atenção: a função atualmente só permite CORS no domínio oficial e o suporte a exclusão remota de arquivos ainda não foi validado. Atualizar esses pontos antes de testar preview/publicar.
+- A Edge Function aceita a origem oficial; o navegador deve usar o proxy same-origin `api/cloud.js`, cuja allowlist contém o domínio oficial e o alias estável da branch. Não chamar a Edge Function diretamente do frontend.
 
 
 ### Proxy cloud e preview
