@@ -278,3 +278,10 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 - [ ] Executar CI/E2E, preview Vercel e teste no PWA instalado em iPhone físico antes de mesclar/publicar.
 
 - [ ] Validar a allowlist do proxy com o alias estável da branch e com o domínio oficial; atualizar a allowlist se o alias mudar.
+
+## Validação pendente — nuvem (2026-12-14)
+1. Abrir o preview `https://edin-ioshtml-git-feat-cloud-project-storage-py4c24fgpg-8471.vercel.app/` com a versão atualizada do app.
+2. Abrir **Projetos na nuvem** e confirmar que o projeto existente aparece.
+3. Restaurar o projeto e conferir nome, arquivo de entrada e conteúdo.
+4. Editar um arquivo, aguardar sincronização e confirmar atualização após recarregar e desbloquear novamente.
+5. Não publicar em produção até esses fluxos passarem.
