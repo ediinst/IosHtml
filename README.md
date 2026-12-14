@@ -245,3 +245,12 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - Produção: deployment `dpl_J3yLSyiknHC8HXMCv49qUc4uoraw` READY, commit `05c10136bef77fc7dec9bf8cec6edda815fad5c6`, alias oficial `https://edin-ioshtml.vercel.app`, cache PWA `ioshtml-shell-v29`.
 - A auditoria estática mapeia 28 ações primárias e confirma branches para todas; ações avançadas e de inteligência também têm handlers. E2E não clica individualmente em todos os controles.
 - Pendente: teste físico no iPhone pelo app Arquivos e PWA instalado. WebKit em CI não equivale a Safari iOS.
+
+
+## Armazenamento em nuvem — implementação em branch
+- Branch isolada: `feat/cloud-project-storage`; a produção não foi alterada.
+- Importações aceitas pelo fluxo principal passam primeiro pelo endpoint Supabase Edge Function `ioshtml-cloud`; somente após o commit remoto o projeto entra no estado local do editor.
+- Objetos ficam no bucket privado `ioshtml-projects`; o bucket é criado sob demanda pelo serviço. O navegador usa URLs assinadas de upload/download; a chave administrativa permanece no ambiente Edge Function.
+- A senha mestra é verificada no servidor por PBKDF2-HMAC-SHA-256 (600.000 iterações) com comparação constante. O texto da senha não está no bundle; o código da função contém somente o verificador derivado. Há limitação de tentativas por instância.
+- O IndexedDB permanece como cache de trabalho local. Projetos vinculados à nuvem sincronizam alterações de arquivos enquanto a sessão mantém a senha em memória; após recarregar, desbloqueie novamente pela ação **Projetos na nuvem**.
+- Limitações ainda abertas: exclusões de arquivos podem deixar objetos órfãos no bucket; autenticação/rate-limit ainda precisam de teste de ponta a ponta; a sincronização ainda precisa ser validada no domínio de preview e em Safari iOS. Não considerar este recurso publicado.
