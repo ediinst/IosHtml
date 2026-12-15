@@ -253,3 +253,10 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - Dependências externas (scripts, estilos e imports remotos) são listadas e exigem consentimento explícito antes da execução. Recusar impede iniciar o preview, em vez de deixar o projeto preso em uma tela de carregamento.
 - O preview registra erros de carregamento/rejeições e apresenta diagnóstico quando uma tela de inicialização permanece ativa por 60 segundos.
 - Limitação: projetos que exigem Node/npm, build de framework, imports dinâmicos calculados ou ciclos de módulos precisam de bundle/runtime próprio; não são tratados como HTML estático.
+
+## Repositório remoto MCP
+- Área Ferramentas → Repositório na nuvem · MCP: conectar, listar projetos, importar para Arquivos, enviar projeto aberto e criar/revogar tokens.
+- Endpoint: `https://lwzydideaahmhjhopbnr.supabase.co/functions/v1/ioshtml-mcp`. Use `Authorization: Bearer <token MCP>`.
+- Tokens armazenados como SHA-256, escopos read/write/admin, revogação e auditoria. O segredo é exibido uma única vez e não é persistido no navegador.
+- Upload integral: até 1.000 arquivos, 200 MB total e 50 MB por arquivo; staging e publicação do manifesto após verificar todos os objetos. Revisões anteriores são preservadas.
+- Escritas pontuais: texto até 2 MB e assets Base64 até 5 MB. Painel importa arquivos remotos até 4 MB por arquivo nesta versão.

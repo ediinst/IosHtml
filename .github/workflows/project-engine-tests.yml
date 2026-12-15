@@ -11,6 +11,8 @@ on:
       - "modules/project-intelligence-core.js"
       - "modules/html-import.js"
       - "modules/preview-runtime.js"
+      - "modules/cloud-repository.js"
+      - "tests/cloud-repository.test.mjs"
       - "tests/preview-runtime.test.mjs"
       - "index.html"
       - "sw.js"
@@ -39,10 +41,11 @@ jobs:
           node-version: 22
       - run: node --experimental-default-type=module --check modules/project-engine.js
       - run: node --experimental-default-type=module --check modules/preview-runtime.js
+      - run: node --experimental-default-type=module --check modules/cloud-repository.js
       - run: node --experimental-default-type=module --check modules/advanced-workspace.js
       - run: node --experimental-default-type=module --check modules/project-intelligence.js
       - run: node --experimental-default-type=module --check modules/project-intelligence-core.js
-      - run: node --experimental-default-type=module --test tests/project-engine.test.mjs tests/preview-runtime.test.mjs
+      - run: node --experimental-default-type=module --test tests/project-engine.test.mjs tests/preview-runtime.test.mjs tests/cloud-repository.test.mjs
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium webkit
       - run: node --experimental-default-type=module --test tests/import-flow.e2e.mjs

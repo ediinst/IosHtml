@@ -331,3 +331,11 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - Dependências externas (scripts, estilos e imports remotos) são listadas e exigem consentimento explícito antes da execução. Recusar impede iniciar o preview, em vez de deixar o projeto preso em uma tela de carregamento.
 - O preview registra erros de carregamento/rejeições e apresenta diagnóstico quando uma tela de inicialização permanece ativa por 60 segundos.
 - Limitação: projetos que exigem Node/npm, build de framework, imports dinâmicos calculados ou ciclos de módulos precisam de bundle/runtime próprio; não são tratados como HTML estático.
+
+## Repositório MCP — 2026-12-14
+- [x] Tabelas de tokens, upload e auditoria criadas com RLS no Supabase.
+- [x] Edge Function `ioshtml-mcp` ACTIVE, versão 4, com autenticação Bearer própria.
+- [x] Ferramentas de projeto/arquivo, upload transacional, revisões, rollback e gestão de tokens.
+- [x] Painel integrado à aba Ferramentas; token proprietário mantido apenas em memória.
+- [ ] Validar chamadas JSON-RPC, upload assinado, importação e uso físico no iPhone.
+- Limite do painel de importação remota: 4 MB por arquivo; MCP aceita upload assinado até 50 MB por arquivo.

@@ -272,3 +272,12 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 2. Testar scripts CDN antigos com consentimento explícito e verificar o comportamento quando a rede/CDN falhar.
 3. Validar assets GLB/glTF referenciados por módulos, imports CSS complexos e ciclos de módulos; esses casos ainda não devem ser considerados cobertos sem teste próprio.
 4. Manter testes WebKit/Chromium e diferenciar essa evidência de execução no Safari iOS instalado.
+
+## Repositório MCP — validação
+1. Conectar painel com token proprietário e conferir projetos/tokens.
+2. Enviar projeto com HTML/CSS/JS/PNG/GLB; validar paths e tamanhos.
+3. Importar remoto em Arquivos e executar Preview.
+4. Testar cliente MCP com Bearer token, initialize, tools/list, read_file e write_file.
+5. Interromper upload e confirmar manifesto anterior; completar e confirmar revisão.
+6. Revogar token e testar bloqueio; testar rollback, Safari/PWA e WebKit.
+7. Painel importa arquivos remotos até 4 MB; arquivos maiores continuam acessíveis via MCP/Storage assinado.

@@ -239,3 +239,11 @@
 - Scripts/estilos/imports remotos agora exigem consentimento explícito. O iframe permanece isolado e sem `allow-same-origin`.
 - Adicionados relatórios de erro de carregamento e watchdog de 60 segundos para telas de inicialização persistentes.
 - Service worker atualizado para `ioshtml-shell-v30` e pré-carrega `modules/preview-runtime.js`.
+
+## 2026-12-14 — Repositório MCP
+- Painel de nuvem/MCP na aba Ferramentas.
+- Cliente para listar, enviar e importar projetos e gerenciar tokens.
+- Servidor MCP Streamable HTTP no Supabase para projetos, arquivos, assets, histórico e upload transacional.
+- Tabelas privadas de tokens hash, sessões de upload e auditoria com RLS.
+- Upload staging e manifesto publicado somente após verificação; snapshots de revisão para rollback.
+- Service worker atualizado para `ioshtml-shell-v31`.

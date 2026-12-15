@@ -281,8 +281,14 @@ var Cr=/\.(?:html?|css|scss|sass|less|(?:m|c)?js|jsx|tsx?|json|mdx?|txt|svg|xml|
 `;return i}function Nr(){let t=lt("#edText");if(!t||!P.file)return;let e=lt("#hl"),i=lt("#gut");e.innerHTML=Ue(t.value,Ce(P.file))+`
 `,i.textContent=Tr(t.value),e.scrollTop=t.scrollTop,e.scrollLeft=t.scrollLeft,i.scrollTop=t.scrollTop}function wr(t,e){t.setRangeText(e,t.selectionStart,t.selectionEnd,"end"),t.dispatchEvent(new Event("input",{bubbles:!0}))}function ta(t,e){return e?e.entry?`<div class="card"><h2>Preview</h2><div class="muted">${pt(e.entry)}</div><button class="btn primary" style="margin-top:10px" data-action="runPreview">Executar em tela cheia</button></div>`:'<div class="empty">Defina um ponto de entrada em Arquivos antes de executar.</div>':'<div class="empty">Abra um projeto em In\xEDcio para executar o preview.</div>'}function ea(t,e){let i=e&&e.entry?(()=>{try{let s=se(e.files,e.entry);return s.log.length?s.log.map(a=>`${a.kind}: ${a.ref}`).join(`
 `):"Nenhuma refer\xEAncia quebrada ou bloqueada."}catch(s){return"Erro: "+s.message}})():"Defina um ponto de entrada em Arquivos.",r=e?Object.values(e.files).reduce((s,a)=>s+a.content.length,0):0;return`
-  
-    <div class="card"><h2>Valida\xE7\xE3o de refer\xEAncias</h2><div class="log">${pt(i)}</div></div>
+<section class="card" id="cloudRepository"><h2>Repositório na nuvem · MCP</h2><p class="muted">O Storage privado é compartilhado com clientes MCP. O token proprietário fica apenas na memória desta sessão.</p>
+<label class="muted" for="cloudOwnerToken">Token proprietário</label><input type="password" id="cloudOwnerToken" placeholder="Cole o token proprietário" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="grid2" style="margin-top:8px"><button class="btn primary" data-cloud-action="connect">Conectar</button><button class="btn" data-cloud-action="refresh">Atualizar</button></div>
+<div class="muted" id="cloudStatus" role="status" style="margin-top:8px">Desconectado.</div><div class="row" style="margin-top:12px"><strong>Projetos remotos</strong></div><div id="cloudProjects" style="margin-top:6px"><div class="muted">Conecte para listar projetos.</div></div>
+<button class="btn" data-cloud-action="sync" style="margin-top:10px">Enviar projeto aberto para a nuvem</button>
+<div class="card" style="margin-top:18px"><h2>Endpoint MCP</h2><div class="muted" id="mcpEndpoint">https://lwzydideaahmhjhopbnr.supabase.co/functions/v1/ioshtml-mcp</div><button class="btn small" data-cloud-action="copyEndpoint" style="margin-top:8px">Copiar endpoint</button></div>
+<div class="card" style="margin-top:14px"><h2>Criar acesso para outra IA</h2><input type="text" id="cloudTokenLabel" placeholder="Nome do agente (ex.: Claude)"><div class="row" style="margin-top:8px;gap:14px;flex-wrap:wrap"><label class="muted"><input type="checkbox" data-cloud-scope value="read" checked> Leitura</label><label class="muted"><input type="checkbox" data-cloud-scope value="write" checked> Escrita</label></div><button class="btn primary" data-cloud-action="createToken" style="margin-top:8px">Gerar token</button><div id="cloudTokenOutput" style="margin-top:8px"></div><div id="cloudTokens" style="margin-top:8px"><div class="muted">Conecte para gerenciar tokens.</div></div></div></section>
+<div class="card"><h2>Valida\xE7\xE3o de refer\xEAncias</h2><div class="log">${pt(i)}</div></div>
   <div class="card"><h2>Projeto</h2><div class="muted">${e?`${Object.keys(e.files).length} arquivos \xB7 ${(r/1024).toFixed(1)} KB (texto e base64)`:"Nenhum projeto aberto."}</div>
     <div class="grid2" style="margin-top:10px"><button class="btn" data-action="exportZip" ${e?"":"disabled"}>Exportar ZIP</button></div></div>
   <div class="card"><h2>Depurar preview</h2>
@@ -401,5 +407,6 @@ jszip/dist/jszip.min.js:
 <script type="importmap">{"imports":{"react":"https://esm.sh/react@18.3.1","react/":"https://esm.sh/react@18.3.1/","react-dom":"https://esm.sh/react-dom@18.3.1","react-dom/":"https://esm.sh/react-dom@18.3.1/"}}</script>
 <script type="module" src="./modules/advanced-workspace.js"></script>
 <script type="module" src="./modules/project-intelligence.js"></script>
+<script type="module" src="./modules/cloud-repository.js"></script>
 </body>
 </html>

@@ -1,0 +1,4 @@
+import test from "node:test"; import assert from "node:assert/strict"; import {validateCloudPath,fileBytes,contentTypeForPath} from "../modules/cloud-repository.js";
+test("rejects unsafe project paths",()=>{assert.equal(validateCloudPath("assets/model.glb"),true);assert.equal(validateCloudPath("../secret"),false);assert.equal(validateCloudPath("/root/file"),false);assert.equal(validateCloudPath("a\\b"),false);assert.equal(validateCloudPath("a//b"),false)});
+test("preserves UTF-8 and binary bytes",()=>{assert.deepEqual([...fileBytes({encoding:"utf8",content:"ação"})],[97,195,167,195,163,111]);assert.deepEqual([...fileBytes({encoding:"base64",content:"AAEC/w=="})],[0,1,2,255])});
+test("maps common asset MIME types",()=>{assert.equal(contentTypeForPath("x.glb"),"model/gltf-binary");assert.equal(contentTypeForPath("x.png"),"image/png");assert.equal(contentTypeForPath("x.js"),"text/javascript")});

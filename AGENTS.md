@@ -209,3 +209,10 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Resolver módulos ES locais dentro do contexto isolado, com import maps e dependências locais. Não afirmar suporte universal a Node/npm, build Vite/Next ou backend.
 - Scripts, módulos e folhas de estilo externos exigem consentimento explícito por preview; a recusa deve cancelar a execução e explicar a dependência.
 - Manter tratamento visível de falha de carregamento e timeout da tela de inicialização. Atualizar `sw.js` e os testes sempre que o módulo de preview mudar.
+
+## Repositório remoto MCP
+- Preserve bucket privado `ioshtml-projects`; `ioshtml-mcp` compartilha manifestos e objetos com a infraestrutura de nuvem existente.
+- Nunca incluir service_role ou tokens privados no HTML, Git ou service worker.
+- Tokens armazenados como SHA-256, escopos mínimos, revogação e auditoria; não persistir segredo no navegador.
+- Upload integral usa staging e publica manifesto somente após validar objetos; preserve revisões anteriores.
+- Validar traversal, caminhos e limites; não executar arquivos recebidos automaticamente.
