@@ -246,6 +246,6 @@
 - Servidor MCP Streamable HTTP no Supabase para projetos, arquivos, assets, histórico e upload transacional.
 - Tabelas privadas de tokens hash, sessões de upload e auditoria com RLS.
 - Upload staging e manifesto publicado somente após verificação; snapshots de revisão para rollback.
-- Service worker atualizado para `ioshtml-shell-v31`.
+- Service worker atualizado para `ioshtml-shell-v32`.
 
 - Versão 7 do MCP: listagem de revisões e confirmação antes de substituir um projeto remoto.

@@ -336,6 +336,6 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - [x] Tabelas de tokens, upload e auditoria criadas com RLS no Supabase.
 - [x] Edge Function `ioshtml-mcp` ACTIVE, versão 7, com autenticação Bearer própria.
 - [x] Ferramentas de projeto/arquivo, download assinado, upload transacional, listagem de revisões, rollback e gestão de tokens.
-- [x] Painel integrado à aba Ferramentas; token proprietário mantido apenas em memória.
+- [x] Painel integrado à aba Ferramentas; token proprietário mantido apenas em memória. Cache PWA atualizado para v32 para invalidar o módulo cliente.
 - [ ] Validar chamadas JSON-RPC, upload assinado, importação e uso físico no iPhone.
 - Painel usa download assinado para importar assets até 50 MB por arquivo e 200 MB por projeto; teste físico no iPhone pendente.
