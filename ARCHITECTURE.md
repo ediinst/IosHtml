@@ -258,3 +258,5 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - Tabelas `ioshtml_mcp_tokens`, `ioshtml_mcp_uploads`, `ioshtml_mcp_audit`: hashes, sessões e auditoria; RLS e acesso service_role.
 - Bucket `ioshtml-projects` privado. Manifesto aponta para objetos imutáveis; upload staging só atualiza manifesto após validação; snapshots permitem rollback.
 - Limites: 1.000 arquivos/lote, 200 MB total, 50 MB por arquivo. O MCP não executa projetos; importe no IosHtml para Preview completo. A interface usa URLs assinadas para baixar assets binários sem limitar a leitura ao tamanho de resposta JSON.
+
+- Source of truth for the server: `supabase/functions/ioshtml-mcp/index.ts`; CLI deployment settings live in `supabase/config.toml`. The function is deployed with gateway JWT verification disabled and performs its own SHA-256 token lookup, scope checks, expiration and revocation checks.

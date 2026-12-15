@@ -260,3 +260,7 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - Tokens armazenados como SHA-256, escopos read/write/admin, revogação e auditoria. O segredo é exibido uma única vez e não é persistido no navegador.
 - Upload integral: até 1.000 arquivos, 200 MB total e 50 MB por arquivo; staging e publicação do manifesto após verificar todos os objetos. Revisões anteriores são preservadas.
 - Escritas pontuais: texto até 2 MB e assets Base64 até 5 MB. Painel baixa assets assinados até 50 MB por arquivo, respeitando limite local total de 200 MB.
+
+### MCP tools and limits
+- Tools: `list_projects`, `create_project`, `get_project_tree`, `read_file`, `get_file_download_url`, `write_file`, `upload_asset`, `move_file`, `delete_file`, `get_file_history`, `list_project_revisions`, `commit_project`, `begin_project_upload`, `commit_project_upload`, `abort_project_upload`, `restore_project_revision`, `get_preview_url`, and token administration.
+- Existing cloud project is replaced only after confirmation in the app; the prior manifest is retained as a revision.

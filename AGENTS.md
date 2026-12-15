@@ -216,3 +216,8 @@ Antes de mudar `viewport-fit`, safe areas, `100vh/100dvh`, `position:fixed` ou o
 - Tokens armazenados como SHA-256, escopos mínimos, revogação e auditoria; não persistir segredo no navegador.
 - Upload integral usa staging e publica manifesto somente após validar objetos; preserve revisões anteriores.
 - Validar traversal, caminhos e limites; não executar arquivos recebidos automaticamente.
+
+## Supabase MCP function source
+- The deployed source is versioned at `supabase/functions/ioshtml-mcp/index.ts`.
+- `supabase/config.toml` sets `verify_jwt = false` only for this function because it validates its own 256-bit Bearer tokens; never disable token validation.
+- Migration files must match the remote migration history names/versions. Do not merge or rename already-applied migrations.

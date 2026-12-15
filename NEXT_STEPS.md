@@ -281,3 +281,5 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 5. Interromper upload e confirmar manifesto anterior; completar e confirmar revisão.
 6. Revogar token e testar bloqueio; testar rollback, Safari/PWA e WebKit.
 7. Painel usa URLs assinadas para importar assets grandes; validar quota IndexedDB e memória no iPhone.
+
+- [ ] Validar que a confirmação impede substituição acidental e que `list_project_revisions` enumera snapshots.

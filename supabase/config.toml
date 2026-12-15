@@ -1,0 +1,4 @@
+project_id = "lwzydideaahmhjhopbnr"
+
+[functions.ioshtml-mcp]
+verify_jwt = false
