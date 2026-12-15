@@ -260,3 +260,13 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - Limites: 1.000 arquivos/lote, 200 MB total, 50 MB por arquivo. O MCP não executa projetos; importe no IosHtml para Preview completo. A interface usa URLs assinadas para baixar assets binários sem limitar a leitura ao tamanho de resposta JSON.
 
 - Source of truth for the server: `supabase/functions/ioshtml-mcp/index.ts`; CLI deployment settings live in `supabase/config.toml`. The function is deployed with gateway JWT verification disabled and performs its own SHA-256 token lookup, scope checks, expiration and revocation checks.
+
+
+## Repositório MCP remoto — 2026-12-14
+- Endpoint MCP remoto em Supabase Edge Functions (`/functions/v1/ioshtml-mcp`) com JSON-RPC, leitura/escrita de projetos, histórico de revisões, tokens revogáveis e auditoria.
+- Bucket `ioshtml-projects` privado; manifestos no Storage e metadados de tokens, auditoria e sessões de upload em tabelas próprias com RLS e acesso restrito a `service_role`.
+- Upload completo usa sessões temporárias, URLs assinadas, verificação de todos os objetos e publicação do manifesto somente após a transferência integral. Limites: 1.000 arquivos por lote, 50 MB por arquivo e 200 MB por projeto.
+- `modules/cloud-repository.js` conecta, lista projetos, sincroniza o projeto aberto e importa projetos remotos para Arquivos. O token proprietário deve permanecer privado; emitir tokens separados com escopos mínimos para agentes.
+- Upload assinado do Supabase exige HTTP PUT. `uploadSignedObject` centraliza esse método e o teste unitário confirma método, Content-Type e preservação de bytes binários.
+- Cache PWA atualizado para `ioshtml-shell-v33` para invalidar o módulo atualizado.
+- Limitação: o lote usa requisições concorrentes individuais, não TUS/resumable; uma falha de rede pode exigir reiniciar a sessão. Teste físico no iPhone permanece separado do CI.
