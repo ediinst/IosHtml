@@ -334,7 +334,7 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 
 ## Repositório MCP — 2026-12-14
 - [x] Tabelas de tokens, upload e auditoria criadas com RLS no Supabase.
-- [x] Edge Function `ioshtml-mcp` ACTIVE, versão 4, com autenticação Bearer própria.
+- [x] Edge Function `ioshtml-mcp` ACTIVE, versão 6, com autenticação Bearer própria.
 - [x] Ferramentas de projeto/arquivo, upload transacional, revisões, rollback e gestão de tokens.
 - [x] Painel integrado à aba Ferramentas; token proprietário mantido apenas em memória.
 - [ ] Validar chamadas JSON-RPC, upload assinado, importação e uso físico no iPhone.
