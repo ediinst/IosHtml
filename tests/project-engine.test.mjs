@@ -271,7 +271,8 @@ test("project intelligence module owns its DOM query and element helpers", () =>
 
 test("service worker precaches the HTML importer under a fresh shell version", () => {
   const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /ioshtml-shell-v30/);
+  assert.match(sw, /ioshtml-shell-v31/);
+  assert.match(sw, /\.\/modules\/cloud-repository\.js/);
   assert.match(sw, /"\.\/modules\/html-import\.js"/);
 });
 
