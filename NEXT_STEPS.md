@@ -280,4 +280,4 @@ Não aumentar limites de tamanho antes de concluir o armazenamento por arquivo e
 4. Testar cliente MCP com Bearer token, initialize, tools/list, read_file e write_file.
 5. Interromper upload e confirmar manifesto anterior; completar e confirmar revisão.
 6. Revogar token e testar bloqueio; testar rollback, Safari/PWA e WebKit.
-7. Painel importa arquivos remotos até 4 MB; arquivos maiores continuam acessíveis via MCP/Storage assinado.
+7. Painel usa URLs assinadas para importar assets grandes; validar quota IndexedDB e memória no iPhone.

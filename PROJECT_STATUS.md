@@ -338,4 +338,4 @@ Limitação: bibliotecas ESM avançadas dependem de esm.sh na primeira carga; fa
 - [x] Ferramentas de projeto/arquivo, upload transacional, revisões, rollback e gestão de tokens.
 - [x] Painel integrado à aba Ferramentas; token proprietário mantido apenas em memória.
 - [ ] Validar chamadas JSON-RPC, upload assinado, importação e uso físico no iPhone.
-- Limite do painel de importação remota: 4 MB por arquivo; MCP aceita upload assinado até 50 MB por arquivo.
+- Painel usa download assinado para importar assets até 50 MB por arquivo e 200 MB por projeto; teste físico no iPhone pendente.

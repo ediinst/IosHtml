@@ -259,4 +259,4 @@ Foi criada a rota isolada `/pwa-diagnostic/auto/`, com manifesto próprio, sem `
 - Endpoint: `https://lwzydideaahmhjhopbnr.supabase.co/functions/v1/ioshtml-mcp`. Use `Authorization: Bearer <token MCP>`.
 - Tokens armazenados como SHA-256, escopos read/write/admin, revogação e auditoria. O segredo é exibido uma única vez e não é persistido no navegador.
 - Upload integral: até 1.000 arquivos, 200 MB total e 50 MB por arquivo; staging e publicação do manifesto após verificar todos os objetos. Revisões anteriores são preservadas.
-- Escritas pontuais: texto até 2 MB e assets Base64 até 5 MB. Painel importa arquivos remotos até 4 MB por arquivo nesta versão.
+- Escritas pontuais: texto até 2 MB e assets Base64 até 5 MB. Painel baixa assets assinados até 50 MB por arquivo, respeitando limite local total de 200 MB.

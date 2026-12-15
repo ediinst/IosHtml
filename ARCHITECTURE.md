@@ -257,4 +257,4 @@ GitHub Actions run 77 aprovou 19 testes e validou sintaxe dos quatro módulos. C
 - Supabase Edge Function `ioshtml-mcp`: Streamable HTTP/JSON-RPC, operações de projeto/arquivo, upload assinado, tokens e rollback. Autenticação por Bearer token privado.
 - Tabelas `ioshtml_mcp_tokens`, `ioshtml_mcp_uploads`, `ioshtml_mcp_audit`: hashes, sessões e auditoria; RLS e acesso service_role.
 - Bucket `ioshtml-projects` privado. Manifesto aponta para objetos imutáveis; upload staging só atualiza manifesto após validação; snapshots permitem rollback.
-- Limites: 1.000 arquivos/lote, 200 MB total, 50 MB por arquivo. O MCP não executa projetos; importe no IosHtml para Preview completo.
+- Limites: 1.000 arquivos/lote, 200 MB total, 50 MB por arquivo. O MCP não executa projetos; importe no IosHtml para Preview completo. A interface usa URLs assinadas para baixar assets binários sem limitar a leitura ao tamanho de resposta JSON.
